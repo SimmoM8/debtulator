@@ -13,6 +13,7 @@ import {
 } from "@/src/features/debts/components/DebtSummaryHeader";
 import { useDebts } from "@/src/features/debts/hooks/useDebts";
 import { buildDebtsScreenModel } from "@/src/features/debts/model/DebtsScreenModel";
+import { openDebtDetails } from "@/src/features/debts/operations/openDebtDetails";
 import { useMembers } from "@/src/features/members/hooks/useMembers";
 
 export function DebtsScreen() {
@@ -56,7 +57,7 @@ export function DebtsScreen() {
       }
     >
       {showList ? (
-        <DebtsList items={filteredItems} />
+        <DebtsList items={filteredItems} onPressItem={openDebtDetails} />
       ) : (
         <ListState
           loading={debts.loading}

@@ -3,6 +3,10 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { formatMoney } from "@/src/features/currencies/utils/money";
 import type { DebtListItem } from "@/src/features/debts/model/DebtListItem";
 import {
+  debtAgreementLabel,
+  debtRelationshipLabel,
+} from "@/src/features/debts/utils/debtDisplay";
+import {
   getContentSurfaceAppearance,
   spacing,
   textStyles,
@@ -37,9 +41,7 @@ export function DebtListRow({
             { color: appearance.mutedContentColor },
           ]}
         >
-          {item.direction === "you_owe"
-            ? `You owe ${item.person}`
-            : `${item.person} owes you`}
+          {debtRelationshipLabel(item.direction, item.person)}
         </Text>
 
         {item.agreementStatus !== "private" ? (
@@ -49,7 +51,7 @@ export function DebtListRow({
               { color: agreementColor(item.agreementStatus, theme.colors) },
             ]}
           >
-            {agreementLabel(item.agreementStatus)}
+            {debtAgreementLabel(item.agreementStatus)}
           </Text>
         ) : null}
       </View>
@@ -73,19 +75,6 @@ export function DebtListRow({
       {content}
     </Pressable>
   );
-}
-
-function agreementLabel(status: DebtListItem["agreementStatus"]): string {
-  switch (status) {
-    case "agreed":
-      return "Agreed";
-    case "pending":
-      return "Pending agreement";
-    case "disagreed":
-      return "Not agreed";
-    case "private":
-      return "Private";
-  }
 }
 
 function agreementColor(

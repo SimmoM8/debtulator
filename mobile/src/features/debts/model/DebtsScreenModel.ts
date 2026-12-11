@@ -1,3 +1,4 @@
+import { displayDebtTitle } from "@/src/features/debts/utils/debtDisplay";
 import { isDueSoon } from "@/src/features/debts/utils/isDueSoon";
 import type { Member } from "@/src/features/members/model/Member";
 
@@ -25,7 +26,7 @@ export function buildDebtsScreenModel(
     ...buildDebtBalanceSummary(debts, baseCurrencyCode),
     items: debts.map((debt) => ({
       id: debt.id,
-      title: debt.title || "Untitled debt",
+      title: displayDebtTitle(debt.title),
       person: memberNames.get(debt.memberId) ?? "Unknown member",
       money: debt.money,
       direction: debt.direction,
