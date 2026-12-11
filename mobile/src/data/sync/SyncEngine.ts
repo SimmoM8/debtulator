@@ -208,11 +208,25 @@ export class SyncEngine {
       return mutation;
     }
 
-    await syncStore.updateBaseVersion(mutation.id, localVersion);
+    // An offline rename may have been queued before its member was created
+    // remotely. Once a version exists, createdAt is no longer writable.
+    let payloadJson = mutation.payloadJson;
+    if (
+      mutation.entityType === "member" &&
+      mutation.baseVersion === null &&
+      payloadJson !== null
+    ) {
+      const payload = JSON.parse(payloadJson);
+      delete payload.createdAt;
+      payloadJson = JSON.stringify(payload);
+    }
+
+    await syncStore.updateBaseVersion(mutation.id, localVersion, payloadJson);
 
     return {
       ...mutation,
       baseVersion: localVersion,
+      payloadJson,
     };
   }
 

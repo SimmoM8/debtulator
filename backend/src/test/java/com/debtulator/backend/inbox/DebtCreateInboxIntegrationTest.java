@@ -41,6 +41,7 @@ class DebtCreateInboxIntegrationTest {
     private UUID aliceUserId;
     private UUID bobUserId;
     private UUID aliceBobMemberId;
+    private UUID bobAliceMemberId;
 
     @BeforeEach
     void setUp() {
@@ -65,9 +66,10 @@ class DebtCreateInboxIntegrationTest {
                 "Bob",
                 bobUserId
         );
+        bobAliceMemberId = UUID.randomUUID();
         memberService.createLinked(
                 bobUserId,
-                UUID.randomUUID(),
+                bobAliceMemberId,
                 "Alice",
                 aliceUserId
         );
@@ -118,12 +120,35 @@ class DebtCreateInboxIntegrationTest {
                 .andExpect(jsonPath("$.payload.title").value("Dinner"))
                 .andExpect(jsonPath("$.payload.amount").value("125.5"));
 
+        String cursor = objectMapper.readTree(mockMvc.perform(
+                        get("/api/v1/sync/bootstrap")
+                                .with(jwt().jwt(jwt -> jwt.subject(bobUserId.toString())))
+                )
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString())
+                .get("cursor").asText();
+
         mockMvc.perform(
                         post("/api/v1/agreements/requests/{requestId}/accept", requestId)
                                 .with(jwt().jwt(jwt -> jwt.subject(bobUserId.toString())))
                 )
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("accepted"));
+
+        mockMvc.perform(
+                        get("/api/v1/sync/changes")
+                                .param("after", cursor)
+                                .with(jwt().jwt(jwt -> jwt.subject(bobUserId.toString())))
+                )
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.changes.length()").value(1))
+                .andExpect(jsonPath("$.changes[0].entityType").value("debt"))
+                .andExpect(jsonPath("$.changes[0].operation").value("upsert"))
+                .andExpect(jsonPath("$.changes[0].payload.ownerUserId").value(bobUserId.toString()))
+                .andExpect(jsonPath("$.changes[0].payload.memberId").value(bobAliceMemberId.toString()))
+                .andExpect(jsonPath("$.changes[0].payload.direction").value("you_owe"))
+                .andExpect(jsonPath("$.changes[0].payload.amount").value("125.5"))
+                .andExpect(jsonPath("$.changes[0].payload.agreementStatus").value("agreed"));
 
         mockMvc.perform(
                         get("/api/v1/inbox/requests")

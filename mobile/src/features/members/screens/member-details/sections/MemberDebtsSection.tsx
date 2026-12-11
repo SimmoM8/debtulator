@@ -4,6 +4,7 @@ import { Card } from "@/src/components/cards/Card";
 import { ListState } from "@/src/components/states/ListState";
 import { DebtsList } from "@/src/features/debts/components/DebtsList";
 import type { DebtListItem } from "@/src/features/debts/model/DebtListItem";
+import { openDebtDetails } from "@/src/features/debts/operations/openDebtDetails";
 import { spacing } from "@/src/theme";
 
 type MemberDebtsSectionProps = {
@@ -27,7 +28,11 @@ export function MemberDebtsSection({
     <View style={styles.section}>
       <Card variant="onBrand">
         {showList ? (
-          <DebtsList items={items} variant="onBrand" />
+          <DebtsList
+            items={items}
+            onPressItem={openDebtDetails}
+            variant="onBrand"
+          />
         ) : (
           <ListState
             loading={loading}

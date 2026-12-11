@@ -6,7 +6,6 @@ import { SqliteSyncStore } from "@/src/data/sync/SqliteSyncStore";
 import { requestSync } from "@/src/data/sync/syncSignal";
 import { SqliteMemberRepository } from "@/src/features/members/data/SqliteMemberRepository";
 import type { Member } from "@/src/features/members/model/Member";
-import { memberToCreateSyncPayload } from "@/src/features/members/utils/memberMapper";
 
 export async function renameMember(
   member: Member,
@@ -40,7 +39,7 @@ export async function renameMember(
       entityId: member.id,
       operation: "upsert",
       baseVersion: member.version,
-      payload: memberToCreateSyncPayload(updatedMember),
+      payload: { displayName: normalizedName },
       createdAt: now,
     });
   });

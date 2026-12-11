@@ -168,7 +168,7 @@ export class SqliteSyncStore {
       let payloadChanged = false;
       let recoverRejected = false;
 
-      if (row.entity_type === "member") {
+      if (row.entity_type === "member" && row.base_version !== null) {
         if (Object.prototype.hasOwnProperty.call(writablePayload, "createdAt")) {
           delete writablePayload.createdAt;
           payloadChanged = true;
@@ -185,10 +185,11 @@ export class SqliteSyncStore {
           writablePayload.createdAt.length > 0;
 
         if (!hasValidCreatedAt) {
-          const debt = await this.db.getFirstAsync<{ created_at: string }>(
+          const table = row.entity_type === "member" ? "members" : "debts";
+          const entity = await this.db.getFirstAsync<{ created_at: string }>(
             `
               SELECT created_at
-              FROM debts
+              FROM ${table}
               WHERE owner_user_id = ?
                 AND id = ?
               LIMIT 1
@@ -196,8 +197,8 @@ export class SqliteSyncStore {
             [ownerUserId, row.entity_id],
           );
 
-          if (debt?.created_at) {
-            writablePayload.createdAt = debt.created_at;
+          if (entity?.created_at) {
+            writablePayload.createdAt = entity.created_at;
             payloadChanged = true;
           }
         }
@@ -207,7 +208,8 @@ export class SqliteSyncStore {
           row.last_error_code === "INVALID_PAYLOAD" &&
           row.last_error?.includes("createdAt") === true &&
           row.last_error?.includes("must be a string") === true &&
-          typeof writablePayload.createdAt === "string";
+          typeof writablePayload.createdAt === "string" &&
+          writablePayload.createdAt.length > 0;
       }
 
       const recoverIdempotencyReuse =
@@ -223,6 +225,11 @@ export class SqliteSyncStore {
         recover ||
         row.status !== "pending" ||
         row.attempt_count > 0;
+      // A repaired member create can be a rename queued before the first
+      // create synced. Let prepareMutation check its version again.
+      const retryMemberCreate =
+        row.entity_type === "member" && row.base_version === null &&
+        (recover || row.status === "pending");
 
       await this.db.runAsync(
         `
@@ -230,26 +237,20 @@ export class SqliteSyncStore {
           SET
             id = ?,
             payload_json = ?,
-            status = CASE
-              WHEN ? = 1 THEN 'pending'
-              ELSE status
-            END,
-            last_error_code = CASE
-              WHEN ? = 1 THEN NULL
-              ELSE last_error_code
-            END,
-            last_error = CASE
-              WHEN ? = 1 THEN NULL
-              ELSE last_error
-            END
-          WHERE id = ?
+            attempt_count = ?,
+            status = ?,
+            last_error_code = ?,
+            last_error = ?
+          WHERE owner_user_id = ? AND id = ?
         `,
         [
           rotateMutationId ? Crypto.randomUUID() : row.id,
           JSON.stringify(writablePayload),
-          recover ? 1 : 0,
-          recover ? 1 : 0,
-          recover ? 1 : 0,
+          retryMemberCreate ? 0 : row.attempt_count,
+          recover ? "pending" : row.status,
+          recover ? null : row.last_error_code,
+          recover ? null : row.last_error,
+          ownerUserId,
           row.id,
         ],
       );
@@ -378,16 +379,20 @@ export class SqliteSyncStore {
     return row?.version ?? null;
   }
 
-  async updateBaseVersion(id: string, baseVersion: number): Promise<void> {
+  async updateBaseVersion(
+    id: string,
+    baseVersion: number,
+    payloadJson: string | null,
+  ): Promise<void> {
     await this.db.runAsync(
       `
         UPDATE sync_outbox
-        SET base_version = ?
+        SET base_version = ?, payload_json = ?
         WHERE id = ?
           AND attempt_count = 0
           AND status = 'pending'
       `,
-      [baseVersion, id],
+      [baseVersion, payloadJson, id],
     );
   }
 
@@ -407,6 +412,17 @@ export class SqliteSyncStore {
         `,
         [version, mutation.ownerUserId, mutation.entityId],
       );
+
+      if (
+        mutation.entityType === "member" &&
+        mutation.operation === "upsert" &&
+        mutation.baseVersion === null
+      ) {
+        await this.requeueDependentDebtCreates(
+          mutation.ownerUserId,
+          mutation.entityId,
+        );
+      }
     }
 
     await this.db.runAsync(
@@ -416,6 +432,39 @@ export class SqliteSyncStore {
       `,
       [mutation.id],
     );
+  }
+
+  // A member create can fail before its debts reach the server. Once it
+  // succeeds, retry only those unsynced creates with fresh idempotency keys.
+  private async requeueDependentDebtCreates(
+    ownerUserId: string,
+    memberId: string,
+  ): Promise<void> {
+    const rows = await this.db.getAllAsync<{ id: string }>(
+      `
+        SELECT o.id
+        FROM sync_outbox o
+        JOIN debts d ON d.owner_user_id = o.owner_user_id AND d.id = o.entity_id
+        WHERE o.owner_user_id = ? AND d.member_id = ? AND d.version IS NULL
+          AND o.entity_type = 'debt' AND o.operation = 'upsert'
+          AND o.base_version IS NULL AND o.status = 'rejected'
+          AND o.last_error_code = 'MEMBER_NOT_FOUND'
+          AND json_valid(o.payload_json)
+          AND json_extract(o.payload_json, '$.memberId') = d.member_id
+      `,
+      [ownerUserId, memberId],
+    );
+
+    for (const row of rows) {
+      await this.db.runAsync(
+        `
+          UPDATE sync_outbox
+          SET id = ?, status = 'pending', last_error_code = NULL, last_error = NULL
+          WHERE owner_user_id = ? AND id = ?
+        `,
+        [Crypto.randomUUID(), ownerUserId, row.id],
+      );
+    }
   }
 
   async rebaseMemberConflict(
