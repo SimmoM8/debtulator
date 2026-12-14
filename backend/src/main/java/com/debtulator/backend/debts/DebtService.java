@@ -7,6 +7,7 @@ import com.debtulator.backend.currencies.CurrencyService;
 import com.debtulator.backend.currencies.CurrencyServiceException;
 import com.debtulator.backend.members.Member;
 import com.debtulator.backend.members.MemberRepository;
+import com.debtulator.backend.payments.PaymentRepository;
 import com.debtulator.backend.sync.SyncChangeCommand;
 import com.debtulator.backend.sync.SyncChangeWriter;
 import com.debtulator.backend.sync.SyncEntityType;
@@ -31,6 +32,7 @@ public class DebtService {
     private static final int AMOUNT_MAX_INTEGER_DIGITS = 30;
     private static final Set<String> DIRECTIONS = Set.of("you_owe", "they_owe");
 
+    private final PaymentRepository paymentRepository;
     private final DebtRepository debtRepository;
     private final MemberRepository memberRepository;
     private final CurrencyService currencyService;
@@ -135,6 +137,7 @@ public class DebtService {
                 title
         );
 
+        requireIndependent(debt);
         boolean sameMember = debt.getMemberId().equals(memberId);
         if (!sameMember && (debt.getCollaborationId() != null || debt.getAgreedRevision() != null)) {
             throw new DebtServiceException(
@@ -144,11 +147,16 @@ public class DebtService {
             );
         }
 
-        boolean sameTerms = sameMember
+        boolean sameObligation = sameMember
                 && debt.getAmount().compareTo(amount) == 0
                 && debt.getCurrency().equals(selectedCurrency.getCode())
-                && debt.getDirection().equals(direction)
-                && Objects.equals(debt.getDueDate(), dueDate);
+                && debt.getDirection().equals(direction);
+        if (!sameMember || !debt.getCurrency().equals(selectedCurrency.getCode())
+                || !debt.getDirection().equals(direction) || paymentRepository.exceeds(ownerUserId, debtId, amount)) {
+            requireUnallocated(debt);
+        }
+
+        boolean sameTerms = sameObligation && Objects.equals(debt.getDueDate(), dueDate);
         // Linking a member later never opts their historical debts into sharing.
         boolean personalEdit = sameTerms || (sameMember && "private".equals(debt.getAgreementStatus()));
 
@@ -170,6 +178,20 @@ public class DebtService {
 
         recordUpsert(ownerUserId, debt, projection);
         return debt;
+    }
+
+    private void requireIndependent(Debt debt) {
+        if (paymentRepository.isReverseDebt(debt.getOwnerUserId(), debt.getId())) {
+            throw new DebtServiceException(DebtServiceException.Reason.PAYMENTS_EXIST,
+                    debt.getVersion(), "Change the original payment to edit this reverse debt.");
+        }
+    }
+
+    private void requireUnallocated(Debt debt) {
+        if (paymentRepository.hasAllocations(debt.getOwnerUserId(), debt.getId())) {
+            throw new DebtServiceException(DebtServiceException.Reason.PAYMENTS_EXIST,
+                    debt.getVersion(), "Review payments before changing this debt.");
+        }
     }
 
     public Long delete(
@@ -201,6 +223,8 @@ public class DebtService {
                 ));
 
         Instant now = Instant.now(clock);
+        requireIndependent(debt);
+        requireUnallocated(debt);
         debt.delete(now);
         debtRepository.flush();
 

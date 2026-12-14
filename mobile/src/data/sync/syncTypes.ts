@@ -1,4 +1,4 @@
-export type SyncEntityType = "member" | "debt";
+export type SyncEntityType = "member" | "debt" | "payment";
 export type SyncOperation = "upsert" | "delete";
 export type LocalSyncMutationStatus = "pending" | "conflict" | "rejected";
 export type RemoteSyncMutationStatus =
@@ -43,6 +43,7 @@ export type RemoteSyncChange = {
 };
 
 export type PullSyncResponse = {
+  paymentsEnabled?: boolean;
   changes: RemoteSyncChange[];
   nextCursor: string;
   hasMore: boolean;

@@ -31,38 +31,45 @@ public class SyncController {
     @PostMapping("/mutations")
     public PushSyncResponse pushMutations(
             @AuthenticationPrincipal Jwt jwt,
+            @RequestParam(defaultValue = "false") boolean payments,
             @Valid @RequestBody PushSyncRequest request
     ) {
         UUID userId = authenticatedUserProvider.from(jwt).id();
+        syncService.requireCompatibleClient(userId, payments);
         return syncService.push(userId, request);
     }
 
     @GetMapping("/changes")
     public PullSyncResponse pullChanges(
             @AuthenticationPrincipal Jwt jwt,
+            @RequestParam(defaultValue = "false") boolean payments,
             @RequestParam(defaultValue = "0") long after,
             @RequestParam(defaultValue = "500") int limit
     ) {
         UUID userId = authenticatedUserProvider.from(jwt).id();
+        syncService.requireCompatibleClient(userId, payments);
         return syncService.pull(userId, after, limit);
     }
 
     @GetMapping("/bootstrap")
     public BootstrapStartResponse startBootstrap(
-            @AuthenticationPrincipal Jwt jwt
+            @AuthenticationPrincipal Jwt jwt,
+            @RequestParam(defaultValue = "false") boolean payments
     ) {
         UUID userId = authenticatedUserProvider.from(jwt).id();
-        return syncService.startBootstrap(userId);
+        return payments ? syncService.startBootstrap(userId, true) : syncService.startBootstrap(userId);
     }
 
     @GetMapping("/bootstrap/{entityType}")
     public SyncBootstrapPageResponse bootstrapEntity(
             @AuthenticationPrincipal Jwt jwt,
+            @RequestParam(defaultValue = "false") boolean payments,
             @PathVariable String entityType,
             @RequestParam(required = false) UUID afterId,
             @RequestParam(defaultValue = "500") int limit
     ) {
         UUID userId = authenticatedUserProvider.from(jwt).id();
+        syncService.requireCompatibleClient(userId, payments);
         return syncService.bootstrap(userId, entityType, afterId, limit);
     }
 }

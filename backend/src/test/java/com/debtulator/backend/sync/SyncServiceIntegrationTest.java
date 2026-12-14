@@ -1,6 +1,7 @@
 package com.debtulator.backend.sync;
 
 import com.debtulator.backend.config.TestDatabaseConfiguration;
+import com.debtulator.backend.exceptions.InvalidSyncRequestException;
 import com.debtulator.backend.exceptions.SyncCursorExpiredException;
 import com.debtulator.backend.sync.dto.PushSyncRequest;
 import com.debtulator.backend.sync.dto.SyncMutationRequest;
@@ -53,6 +54,16 @@ class SyncServiceIntegrationTest {
 
         ownerUserId = UUID.randomUUID();
         jdbcTemplate.update("insert into auth.users (id) values (?)", ownerUserId);
+    }
+
+    @Test
+    void paymentWritesAreOffByDefaultAndLegacyBootstrapStillWorks() {
+        var mutation = new SyncMutationRequest(UUID.randomUUID(), "payment", UUID.randomUUID(),
+                "upsert", null, Map.of());
+        assertThatThrownBy(() -> syncService.push(ownerUserId, new PushSyncRequest(List.of(mutation))))
+                .isInstanceOf(InvalidSyncRequestException.class).hasMessageContaining("not enabled");
+        assertThat(syncMutationRepository.count()).isZero();
+        assertThat(syncService.startBootstrap(ownerUserId).entityTypes()).containsExactly("member", "debt");
     }
 
     @Test

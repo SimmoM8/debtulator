@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.interceptor.TransactionAspectSupport;
 
 import java.time.Clock;
 import java.time.Instant;
@@ -18,6 +19,7 @@ public class SyncMutationProcessor {
     private final SyncMutationRepository syncMutationRepository;
     private final SyncEntityHandlerRegistry handlerRegistry;
     private final SyncRequestHasher requestHasher;
+    private final DebtCorrectionHandler corrections;
     private final Clock clock;
 
     @Transactional(propagation = Propagation.REQUIRES_NEW)
@@ -80,7 +82,15 @@ public class SyncMutationProcessor {
         }
 
         SyncHandlerResult result = validateEnvelope(command);
-        if (result == null) {
+        if (result == null && entityType == SyncEntityType.DEBT && command.payload() != null
+                && command.payload().containsKey("paymentCorrections")) {
+            result = corrections.apply(ownerUserId, command);
+            if (result.status() != SyncMutationStatus.APPLIED) {
+                // Earlier payment writes and their requests must roll back with the debt.
+                TransactionAspectSupport.currentTransactionStatus().setRollbackOnly();
+                return SyncMutationResult.from(command, result, false);
+            }
+        } else if (result == null) {
             result = handlerRegistry
                     .get(entityType)
                     .applyMutation(ownerUserId, command);

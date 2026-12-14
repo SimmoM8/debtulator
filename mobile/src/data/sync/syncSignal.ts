@@ -1,4 +1,4 @@
-type SyncListener = () => void | Promise<void>;
+type SyncListener = () => void | Promise<void | boolean>;
 
 const listeners = new Set<SyncListener>();
 
@@ -16,6 +16,7 @@ export function requestSync(): void {
   }
 }
 
-export async function requestSyncAndWait(): Promise<void> {
-  await Promise.all(Array.from(listeners, (listener) => listener()));
+export async function requestSyncAndWait(): Promise<boolean> {
+  const results = await Promise.all(Array.from(listeners, (listener) => listener()));
+  return results.length > 0 && results.every(result => result !== false);
 }

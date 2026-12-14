@@ -19,6 +19,8 @@ import {
   cancelDebtRequest,
   rejectDebtRequest,
 } from "@/src/features/debts/operations/respondToDebtRequest";
+import { reviewIncomingPayment } from "@/src/features/payments/operations/reviewIncomingPayment";
+import { useAuth } from "@/src/features/auth/AuthProvider";
 import { useMembers } from "@/src/features/members/hooks/useMembers";
 import { formatDate, parseDateOnly } from "@/src/lib/dates";
 import { spacing, textStyles, useAppTheme } from "@/src/theme";
@@ -37,7 +39,10 @@ export function DebtRequestScreen() {
       ? params.name.trim()
       : null;
   const request = useDebtRequest(requestId);
+  const isPayment = request.data?.entityType === "payment";
   const members = useMembers();
+  const owner = useAuth().session?.user.id;
+  const payload = request.data?.payload;
   const [responding, setResponding] = useState(false);
 
   const counterpartyName = useMemo(() => {
@@ -63,7 +68,10 @@ export function DebtRequestScreen() {
 
     try {
       if (action === "accept") {
-        await acceptDebtRequest(backend, requestId);
+        const match = isPayment && request.data && owner
+          ? await reviewIncomingPayment(owner, request.data) : undefined;
+        if (match === null) return;
+        await acceptDebtRequest(backend, requestId, match);
       } else if (action === "reject") {
         await rejectDebtRequest(backend, requestId);
       } else {
@@ -76,7 +84,7 @@ export function DebtRequestScreen() {
         "Couldn’t update request",
         error instanceof BackendError
           ? error.message
-          : "The debt request couldn’t be updated. Try again.",
+          : "The request couldn’t be updated. Try again.",
       );
     } finally {
       setResponding(false);
@@ -85,8 +93,8 @@ export function DebtRequestScreen() {
 
   function confirmReject() {
     Alert.alert(
-      "Decline debt proposal?",
-      `Decline the debt proposed by ${counterpartyName}?`,
+      "Decline proposal?",
+      `Decline the proposal from ${counterpartyName}?`,
       [
         { text: "Cancel", style: "cancel" },
         {
@@ -102,7 +110,7 @@ export function DebtRequestScreen() {
 
   function confirmCancel() {
     Alert.alert(
-      "Cancel debt proposal?",
+      "Cancel proposal?",
       "The other user will no longer be able to accept this proposal.",
       [
         { text: "Keep request", style: "cancel" },
@@ -119,7 +127,7 @@ export function DebtRequestScreen() {
 
   return (
     <>
-      <Stack.Screen options={{ title: "Debt Request" }} />
+      <Stack.Screen options={{ title: isPayment ? "Payment Request" : "Debt Request" }} />
 
       <SolidScreen>
         <View style={styles.content}>
@@ -142,7 +150,7 @@ export function DebtRequestScreen() {
             <>
               <View style={styles.header}>
                 <Text style={[styles.title, { color: theme.colors.text }]}>
-                  {request.data.payload.title || "Debt proposal"}
+                  {request.data.payload.title || (isPayment ? "Payment" : "Debt proposal")}
                 </Text>
                 <Text
                   style={[
@@ -157,7 +165,7 @@ export function DebtRequestScreen() {
               <GroupedList>
                 <GroupedListSection title="Proposal" variant="default">
                   <GroupedListRow
-                    label="Amount"
+                    label={isPayment ? "For approval" : "Amount"}
                     value={formatMoney(
                       createMoney(
                         request.data.payload.amount,
@@ -166,6 +174,18 @@ export function DebtRequestScreen() {
                     )}
                     variant="default"
                   />
+                  {payload?.allocations?.map(row => (
+                    <GroupedListRow key={row.collaborationId} label={row.title || "Untitled debt"}
+                      value={formatMoney(createMoney(row.amount, payload.currency))} variant="default" />
+                  ))}
+                  {payload?.outside && payload.total && (
+                    <>
+                      <GroupedListRow label="Outside this request"
+                        value={formatMoney(createMoney(payload.outside, payload.currency))} variant="default" />
+                      <GroupedListRow label="Full transfer"
+                        value={formatMoney(createMoney(payload.total, payload.currency))} variant="default" />
+                    </>
+                  )}
                   <GroupedListRow
                     label="Direction"
                     value={relationshipLabel(
@@ -175,8 +195,8 @@ export function DebtRequestScreen() {
                     variant="default"
                   />
                   <GroupedListRow
-                    label="Due date"
-                    value={dueDateLabel(request.data.payload.dueDate)}
+                    label={isPayment ? "Paid on" : "Due date"}
+                    value={dueDateLabel(request.data.payload.paidOn ?? request.data.payload.dueDate)}
                     variant="default"
                   />
                 </GroupedListSection>
@@ -291,6 +311,11 @@ function proposalSummary(
   request: DebtRequest,
   counterpartyName: string,
 ): string {
+  if (request.entityType === "payment") {
+    const operation = { create: "recording a payment", update: "correcting a payment", delete: "removing a payment" };
+    const who = request.direction === "incoming" ? counterpartyName : "You";
+    return `${who} proposed ${operation[request.action]}. No money will move.`;
+  }
   const action =
     request.action === "create"
       ? "a new debt"
@@ -315,6 +340,9 @@ function relationshipLabel(
         : "you_owe"
       : creatorDirection;
 
+  if (request.entityType === "payment") {
+    return direction === "you_owe" ? `You paid ${counterpartyName}` : `${counterpartyName} paid you`;
+  }
   return direction === "you_owe"
     ? `You owe ${counterpartyName}`
     : `${counterpartyName} owes you`;

@@ -2,6 +2,7 @@ import type { Money } from "@/src/features/currencies/model/Money";
 import {
   addMoney,
   convertMoney,
+  isPositiveMoney,
   subtractMoney,
   zeroMoney,
 } from "@/src/features/currencies/utils/money";
@@ -26,7 +27,9 @@ export function buildDebtBalanceSummary(
   let theyOweCount = 0;
 
   for (const debt of debts) {
-    const converted = convertMoney(debt.money, baseCurrencyCode);
+    const balance = debt.remaining ?? debt.money;
+    if (!isPositiveMoney(balance)) continue;
+    const converted = convertMoney(balance, baseCurrencyCode);
 
     if (debt.direction === "you_owe") {
       youOwe = addMoney(youOwe, converted);

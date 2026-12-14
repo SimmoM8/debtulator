@@ -2,14 +2,13 @@ import { SymbolView } from "expo-symbols";
 import type { ComponentProps } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
-import { BalanceSummaryCard } from "@/src/components/cards/BalanceSummaryCard";
+import { MemberPayments } from "@/src/features/payments/components/MemberPayments";
 import {
   GroupedList,
   GroupedListRow,
   GroupedListSection,
 } from "@/src/components/lists/GroupedList";
-import type { DebtBalanceSummary } from "@/src/features/debts/model/DebtBalanceSummary";
-import type { Member } from "@/src/features/members/model/Member";
+import type { MemberLedgerData } from "@/src/features/payments/data/SqlitePaymentRepository";
 import { openLinkMember } from "@/src/features/members/operations/openLinkMember";
 import { spacing, textStyles, useAppTheme } from "@/src/theme";
 
@@ -23,26 +22,21 @@ const DISPLAY_NAME_CHEVRON: SymbolName = {
 };
 
 type MemberOverviewSectionProps = {
-  member: Member;
-  balance: DebtBalanceSummary;
+  data: MemberLedgerData;
   onEditDisplayName: () => void;
 };
 
 export function MemberOverviewSection({
-  member,
-  balance,
+  data,
   onEditDisplayName,
 }: MemberOverviewSectionProps) {
   const theme = useAppTheme();
+  const { member } = data;
   const linked = member.linkedUserId !== null;
 
   return (
     <View style={styles.section}>
-      <BalanceSummaryCard
-        memberName={member.displayName}
-        netBalance={balance.netBalance}
-        debtCount={balance.youOweCount + balance.theyOweCount}
-      />
+      <MemberPayments data={data} />
 
       <View style={styles.info}>
         <GroupedList>

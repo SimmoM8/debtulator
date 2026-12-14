@@ -78,17 +78,18 @@ function createToast(
       };
     }
 
-    if (payload.requestType === "debt") {
+    if (payload.requestType === "debt" || payload.requestType === "payment") {
+      const entity = payload.requestType;
       const subject =
         payload.action === "update"
-          ? "changes to a debt"
+          ? `changes to a ${entity}`
           : payload.action === "delete"
-            ? "removing a debt"
-            : "a new debt";
+            ? `removing a ${entity}`
+            : `a new ${entity}`;
 
       return {
         variant: "info" as const,
-        title: "Debt request",
+        title: entity === "payment" ? "Payment request" : "Debt request",
         message: `${payload.counterpartyName} proposed ${subject} with you.`,
         actionLabel: "View",
         onAction: () => {

@@ -53,7 +53,6 @@ Selecting a payment opens the same form used to record it, prefilled with the co
 - Deleting a debt releases its allocations. Reducing the debt below the amount already paid releases only the excess. Offer redistribution, credit or correction of a mistaken payment. Preserve unaffected allocations. Increasing a settled debt can reopen it.
 - Titles can change without approval. Changes to agreed amounts and due dates require renewed acceptance. A member can never be replaced after first approval, even after unlinking or disagreement. Before first approval, withdraw any pending request before reassignment. Guide changes to member, currency or direction through correction wherever existing payments are affected. Changes to agreed currency or direction also need renewed acceptance.
 - Either party can propose cancellation. Remove the debt privately at once. Rejection leaves the other ledger intact and the shared cancellation disputed. Preserve records of the original obligation.
-- Partial or full forgiveness reduces the balance separately from money paid. Only the creditor can propose shared forgiveness. The debtor can record forgiveness privately. Acceptance changes the shared balance.
 
 ## Linked members
 
@@ -66,16 +65,17 @@ Suggest possible duplicates using participants, direction, currency, amount, dat
 ## Proposed screen choices for review
 
 1. Put **Record payment** and **Settle up** under the member’s existing Overview balance. Keep Debts as the route to a specific debt. Show both directions when the net is zero and hide the zero-value settlement shortcut.
-2. On debt details, lead with the remaining amount and show the original amount below. Place **Record payment** and **Settle** together. Put edit, forgiveness and deletion in the overflow menu. Explain locked fields in context.
+2. On debt details, lead with the remaining amount and show the original amount below. Place **Record payment** and **Settle** together. Put edit, payment management and deletion in the overflow menu. Explain locked fields in context.
 3. Offer **Edit payment** on the confirmation screen as a shortcut for immediate corrections.
 4. Until conversion ships, show separate balances per currency and ask which to settle when necessary. Keep each credit in its original currency. Never use the current 1:1 conversion placeholder to allocate money.
 
-## Decisions still needed
+## Review and recovery
 
-- Decide what the recipient sees when a mixed payment includes credit or a reverse debt, or when no allocation is shared. Never describe an advance as repayment of a private debt.
-- Define how to handle a changed balance during review or sync, concurrent proposals and edits affecting payments that have since been corrected.
+Mixed proposals include the total outside the request, including any credit or reverse debt. A completely private transfer generates no new proposal. A change to a reviewed balance requires a fresh comparison. See [conflict recovery](REPAYMENT_PLAN.md#payment-conflict-recovery).
 
 ## Deferred
+
+[Future forgiveness idea #42](https://github.com/SimmoM8/debtulator/issues/42) · Partial or full forgiveness reduces the balance separately from money paid. Only the creditor can propose shared forgiveness. The debtor can record forgiveness privately. Acceptance changes the shared balance.
 
 Applying existing credit to debts or converting it into a reverse debt is deferred. This is separate from choosing how to record an excess amount at the time of payment.
 

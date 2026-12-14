@@ -71,10 +71,12 @@ public class AgreementController {
     @PostMapping("/requests/{requestId}/accept")
     public ResponseEntity<AgreementRequestResponse> accept(
             @AuthenticationPrincipal Jwt jwt,
-            @PathVariable UUID requestId
+            @PathVariable UUID requestId,
+            @RequestParam(required = false) UUID matchPaymentId
     ) {
         return noStore(ResponseEntity.ok()).body(
-                agreementService.accept(userId(jwt), requestId)
+                matchPaymentId == null ? agreementService.accept(userId(jwt), requestId)
+                        : agreementService.acceptPaymentMatch(userId(jwt), requestId, matchPaymentId)
         );
     }
 

@@ -4,9 +4,11 @@ import { requestSyncAndWait } from "@/src/data/sync/syncSignal";
 export async function acceptDebtRequest(
   backend: BackendClient,
   requestId: string,
+  matchPaymentId?: string,
 ): Promise<void> {
+  const match = matchPaymentId ? `?matchPaymentId=${encodeURIComponent(matchPaymentId)}` : "";
   await backend.postVoid(
-    `/api/v1/agreements/requests/${encodeURIComponent(requestId)}/accept`,
+    `/api/v1/agreements/requests/${encodeURIComponent(requestId)}/accept${match}`,
   );
   await requestSyncAndWait();
 }

@@ -22,6 +22,8 @@ import {
   debtTimestampLabel,
   displayDebtTitle,
 } from "@/src/features/debts/utils/debtDisplay";
+import { DebtPaymentActions } from "@/src/features/payments/components/DebtPaymentActions";
+import { openManagePayments } from "@/src/features/payments/operations/openPayment";
 import { spacing, textStyles, useAppTheme } from "@/src/theme";
 
 export function DebtDetailsScreen() {
@@ -45,7 +47,7 @@ export function DebtDetailsScreen() {
           text: "Delete", style: "destructive",
           onPress: async () => {
             try {
-              await commit({ action: "delete", before: debt });
+              if (!await commit({ action: "delete", before: debt })) return;
               if (router.canGoBack()) router.back();
               else router.replace("/(main)/(tabs)/debts");
             } catch (error) {
@@ -75,6 +77,11 @@ export function DebtDetailsScreen() {
             >
               Edit debt
             </Stack.Toolbar.MenuAction>
+            {state.details.paymentsEnabled && (
+              <Stack.Toolbar.MenuAction onPress={() => openManagePayments({ debtId: state.details.debt.id })}>
+                Manage payments
+              </Stack.Toolbar.MenuAction>
+            )}
             <Stack.Toolbar.MenuAction
               destructive
               disabled={isSaving}
@@ -133,7 +140,8 @@ function DebtDetailsContent({ details }: { details: DebtDetails }) {
 
   return (
     <>
-      <DebtDetailsHeader debt={debt} memberName={memberName} />
+      <DebtDetailsHeader debt={debt} remaining={details.remaining} memberName={memberName} />
+      {details.paymentsEnabled && <DebtPaymentActions details={details} />}
 
       <View style={styles.details}>
         <GroupedList>

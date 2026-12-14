@@ -7,8 +7,11 @@ August 2026.
 
 Flyway migrations under `backend/src/main/resources/db/migration` are the
 schema authority. The current model covers accounts, profiles, members, debts,
-sync, discovery, member linking, agreements, and debt collaboration. Payments,
-settlements, groups, and reminders are not in the schema yet.
+sync, discovery, member linking, agreements, debt collaboration and private
+payment records. [Stages 2–4](../REPAYMENT_PLAN.md#how-one-payment-works)
+add payments, allocations, revision snapshots and linked payment approvals.
+V17 stores the accepted payment version for each owner. V18 adds the accepted split, duplicate matches and reverse debt references. Payment writes are
+disabled by default. See the [test setup](../REPAYMENT_PLAN.md#how-to-try-an-individual-payment).
 
 ## Access
 

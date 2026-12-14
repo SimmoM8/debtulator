@@ -1,5 +1,7 @@
 import type { SQLiteDatabase } from "expo-sqlite";
 
+import { outboxSchema, paymentSchema } from "./paymentSchema";
+
 /**
  * Creates the current local schema for a brand-new installation.
  *
@@ -122,35 +124,8 @@ export async function createSchema(db: SQLiteDatabase): Promise<void> {
       ON debts(owner_user_id, due_date)
       WHERE due_date IS NOT NULL;
 
-    CREATE TABLE IF NOT EXISTS sync_outbox (
-      id TEXT PRIMARY KEY NOT NULL,
-      owner_user_id TEXT NOT NULL,
-      entity_type TEXT NOT NULL
-        CHECK (entity_type IN ('member', 'debt')),
-      entity_id TEXT NOT NULL,
-      operation TEXT NOT NULL
-        CHECK (operation IN ('upsert', 'delete')),
-      payload_json TEXT,
-      created_at TEXT NOT NULL,
-      attempt_count INTEGER NOT NULL DEFAULT 0,
-      last_error TEXT,
-      base_version INTEGER
-        CHECK (base_version IS NULL OR base_version >= 0),
-      status TEXT NOT NULL DEFAULT 'pending'
-        CHECK (status IN ('pending', 'conflict', 'rejected')),
-      last_error_code TEXT,
-      CHECK (
-        (operation = 'upsert' AND payload_json IS NOT NULL)
-        OR
-        (operation = 'delete' AND payload_json IS NULL)
-      )
-    );
-
-    CREATE INDEX IF NOT EXISTS sync_outbox_owner_created_idx
-      ON sync_outbox(owner_user_id, created_at);
-
-    CREATE INDEX IF NOT EXISTS sync_outbox_owner_status_created_idx
-      ON sync_outbox(owner_user_id, status, created_at);
+    ${paymentSchema}
+    ${outboxSchema}
 
     CREATE TABLE IF NOT EXISTS sync_state (
       owner_user_id TEXT PRIMARY KEY NOT NULL,
@@ -160,7 +135,8 @@ export async function createSchema(db: SQLiteDatabase): Promise<void> {
           AND last_remote_sequence NOT GLOB '*[^0-9]*'
         ),
       bootstrap_completed INTEGER NOT NULL DEFAULT 0
-        CHECK (bootstrap_completed IN (0, 1))
+        CHECK (bootstrap_completed IN (0, 1)),
+      payments_enabled INTEGER NOT NULL DEFAULT 0 CHECK (payments_enabled IN (0, 1))
     );
   `);
 }

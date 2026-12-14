@@ -9,7 +9,7 @@ import type { DebtSqlRow } from "./DebtSqlRow";
 export class SqliteDebtRepository implements DebtRepository {
   constructor(private readonly db: SQLiteDatabase) {}
 
-  async getAllByOwner(ownerUserId: string): Promise<Debt[]> {
+  async getAllByOwner(ownerUserId: string, memberId?: string): Promise<Debt[]> {
     const rows = await this.db.getAllAsync<DebtSqlRow>(
       `
         SELECT
@@ -29,9 +29,10 @@ export class SqliteDebtRepository implements DebtRepository {
           version
         FROM debts
         WHERE owner_user_id = ? AND deleted_at IS NULL
-        ORDER BY created_at DESC
+          ${memberId ? "AND member_id = ?" : ""}
+        ORDER BY created_at DESC, id
       `,
-      [ownerUserId],
+      memberId ? [ownerUserId, memberId] : [ownerUserId],
     );
 
     return rows.map(mapDebtRow);

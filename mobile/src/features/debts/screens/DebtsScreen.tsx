@@ -36,7 +36,7 @@ export function DebtsScreen() {
       return model.items.filter((item) => item.dueSoon);
     }
 
-    return model.items.filter((item) => item.direction === filter);
+    return model.items.filter((item) => item.money.amount !== "0" && item.direction === filter);
   }, [filter, model.items]);
 
   const showList =

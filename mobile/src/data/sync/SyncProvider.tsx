@@ -23,20 +23,19 @@ export function SyncProvider({ ownerUserId, children }: SyncProviderProps) {
   const [syncRevision, setSyncRevision] = useState(0);
 
   const runSync = useCallback(async () => {
-    if (!backend) {
-      return;
-    }
+    if (!backend) return false;
 
     try {
       const db = await openDatabase();
       const engine = getSyncEngine(db, ownerUserId, backend);
       await engine.sync(ownerUserId);
       setSyncError(null);
+      return true;
     } catch (error) {
       if (error instanceof SyncBlockedError) {
         setSyncError("One or more changes need your review before sync can continue.");
         console.warn("Sync requires attention", error.message);
-        return;
+        return false;
       }
 
       /*
@@ -46,6 +45,7 @@ export function SyncProvider({ ownerUserId, children }: SyncProviderProps) {
        */
       setSyncError("Could not reach or complete synchronization. Your unsent changes are still saved on this device.");
       console.warn("Sync failed", error);
+      return false;
     } finally {
       setSyncRevision((current) => current + 1);
     }
@@ -91,7 +91,7 @@ export function SyncProvider({ ownerUserId, children }: SyncProviderProps) {
         backend={backend}
         error={syncError}
         revision={syncRevision}
-        onRetry={runSync}
+        onRetry={async () => { await runSync(); }}
       />
     </View>
   );

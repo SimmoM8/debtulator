@@ -1,6 +1,7 @@
 export type DataResource =
   | "members"
   | "debts"
+  | "payments"
   | "currencies"
   | "profile"
   | "linkedAccounts";

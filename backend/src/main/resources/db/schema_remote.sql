@@ -1,5 +1,5 @@
 -- Debtulator remote PostgreSQL / Supabase schema
--- Effective schema after Flyway migrations V1 through V15.
+-- Effective schema after Flyway migrations V1 through V18.
 --
 -- Consolidated from:
 --   V1__create_initial_schema.sql
@@ -17,6 +17,9 @@
 --   V13__enable_rls_and_close_data_api.sql
 --   V14__revoke_default_public_function_execute.sql
 --   V15__retain_debt_revisions.sql
+--   V16__private_payments.sql
+--   V17__payment_agreements.sql
+--   V18__payment_distribution.sql
 --
 -- This is a current-schema snapshot for a fresh deployment. Historical ALTER,
 -- RENAME, DROP TYPE, and table-rebuild steps have been folded into the final
@@ -335,7 +338,7 @@ create table public.sync_changes (
 
     constraint sync_changes_entity_type_valid
         check (
-            entity_type in ('member', 'debt')
+            entity_type in ('member', 'debt', 'payment')
         ),
 
     constraint sync_changes_operation_valid
@@ -399,7 +402,7 @@ create table public.sync_mutations (
 
     constraint sync_mutations_entity_type_valid
         check (
-            entity_type in ('member', 'debt')
+            entity_type in ('member', 'debt', 'payment')
         ),
 
     constraint sync_mutations_operation_valid
@@ -1788,3 +1791,74 @@ create trigger retain_debt_revision
     after update of version on public.debts
     for each row when (old.version is distinct from new.version)
     execute function public.retain_debt_revision();
+
+-- Current transfer and active applications. Replacing a split does not change debt terms.
+create unique index debts_owner_id_unique on public.debts(owner_user_id, id);
+
+create table public.payments (
+    owner_user_id uuid not null references auth.users(id) on delete cascade,
+    id uuid not null,
+    member_id uuid not null,
+    direction text not null check (direction in ('sent', 'received')),
+    amount numeric(38, 8) not null check (amount > 0),
+    credit numeric(38, 8) not null check (credit >= 0 and credit <= amount),
+    currency text not null references public.currencies(code),
+    paid_on date not null,
+    note text not null,
+    created_at timestamptz not null,
+    updated_at timestamptz not null,
+    deleted_at timestamptz,
+    version bigint not null check (version >= 0),
+    primary key (owner_user_id, id),
+    foreign key (owner_user_id, member_id) references public.members(owner_user_id, id)
+);
+create index payments_member_idx on public.payments(owner_user_id, member_id);
+
+create table public.payment_allocations (
+    owner_user_id uuid not null,
+    payment_id uuid not null,
+    debt_id uuid not null,
+    amount numeric(38, 8) not null check (amount > 0),
+    primary key (owner_user_id, payment_id, debt_id),
+    foreign key (owner_user_id, payment_id) references public.payments(owner_user_id, id) on delete cascade,
+    foreign key (owner_user_id, debt_id) references public.debts(owner_user_id, id)
+);
+create index payment_allocations_debt_idx on public.payment_allocations(owner_user_id, debt_id);
+
+-- Full private transfer and split for every accepted version, including cancellations.
+create table public.payment_revisions (
+    owner_user_id uuid not null,
+    payment_id uuid not null,
+    version bigint not null,
+    recorded_at timestamptz not null,
+    deleted boolean not null,
+    snapshot jsonb not null,
+    primary key (owner_user_id, payment_id, version),
+    foreign key (owner_user_id, payment_id) references public.payments(owner_user_id, id) on delete cascade
+);
+
+alter table public.payments enable row level security;
+alter table public.payment_allocations enable row level security;
+alter table public.payment_revisions enable row level security;
+
+-- An accepted payment has two independent owner versions. Never overwrite
+-- a recipient's later correction just because the other copy was edited.
+create table public.payment_agreements (
+    owner_user_id uuid not null,
+    payment_id uuid not null,
+    collaboration_id uuid not null references public.debt_collaborations(id) on delete cascade,
+    agreed_version bigint not null check (agreed_version >= 0),
+    agreed_amount numeric(38, 8) not null check (agreed_amount > 0),
+    paid_on date not null,
+    primary key (owner_user_id, payment_id),
+    foreign key (owner_user_id, payment_id) references public.payments(owner_user_id, id) on delete cascade
+);
+alter table public.payment_agreements enable row level security;
+
+-- A reverse debt belongs to the payer's own ledger. A matched payment can
+-- have a different ID in each ledger. Retain the last mutually approved split.
+alter table public.payments add column reverse_debt_id uuid unique,
+    add constraint payments_reverse_debt_owner foreign key (owner_user_id, reverse_debt_id)
+        references public.debts(owner_user_id, id);
+alter table public.payment_agreements add column counterpart_payment_id uuid,
+    add column agreed_payload jsonb;

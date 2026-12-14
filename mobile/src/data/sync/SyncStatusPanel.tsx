@@ -17,6 +17,8 @@ import { syncPayloadToDebt } from "@/src/features/debts/utils/debtMapper";
 import { spacing, useAppTheme } from "@/src/theme";
 
 import { BackendSyncGateway } from "./BackendSyncGateway";
+import { PaymentConflictReview } from "./PaymentConflictReview";
+import { dismissRecovery, isPaymentChange, recoveryNotes } from "./paymentRecoveryQueue";
 import { SqliteSyncStore } from "./SqliteSyncStore";
 import {
   canReviewDebtConflict,
@@ -38,9 +40,10 @@ type QueueState = {
   pending: number;
   failedPending: number;
   blocked: SyncMutation[];
+  notes: Awaited<ReturnType<typeof recoveryNotes>>;
 };
 
-const EMPTY_QUEUE: QueueState = { pending: 0, failedPending: 0, blocked: [] };
+const EMPTY_QUEUE: QueueState = { pending: 0, failedPending: 0, blocked: [], notes: [] };
 
 function canCompare(mutation: SyncMutation) {
   return canReviewDebtConflict(mutation) || canWithdrawDebtDeletion(mutation);
@@ -58,7 +61,7 @@ export function SyncStatusPanel({ ownerUserId, backend, error, revision, onRetry
 
   const refresh = useCallback(async () => {
     const db = await openDatabase();
-    const [counts, blocked] = await Promise.all([
+    const [counts, blocked, notes] = await Promise.all([
       db.getFirstAsync<{ pending: number; failed_pending: number }>(
         `SELECT
            COUNT(*) AS pending,
@@ -67,11 +70,12 @@ export function SyncStatusPanel({ ownerUserId, backend, error, revision, onRetry
         [ownerUserId],
       ),
       new SqliteSyncStore(db).getBlockingFailures(ownerUserId),
+      recoveryNotes(db, ownerUserId),
     ]);
     setQueue({
       pending: counts?.pending ?? 0,
       failedPending: counts?.failed_pending ?? 0,
-      blocked,
+      blocked, notes,
     });
   }, [ownerUserId]);
 
@@ -176,42 +180,25 @@ export function SyncStatusPanel({ ownerUserId, backend, error, revision, onRetry
   }
 
   const blockedCount = queue.blocked.length;
-  const show = error !== null || queue.pending > 0 || blockedCount > 0;
+  const show = queue.notes.length > 0 || error !== null || queue.pending > 0 || blockedCount > 0;
   if (!show) return null;
 
   const status = blockedCount > 0
-    ? `${blockedCount} change${blockedCount === 1 ? "" : "s"} need review`
+    ? `${blockedCount} ${blockedCount === 1 ? "change needs" : "changes need"} review`
     : error
       ? "Sync failed — changes may not be shared"
+      : queue.notes.length ? "Payment changes set aside"
       : `${queue.pending} change${queue.pending === 1 ? "" : "s"} not yet synced`;
 
   return (
     <View style={[styles.container, { bottom: insets.bottom + 70 }]} pointerEvents="box-none">
       {expanded ? (
         <View style={[styles.details, { backgroundColor: theme.colors.surfaceContainer, borderColor: theme.colors.outline }]}>
-          <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
-            <Text style={[styles.heading, { color: theme.colors.text }]}>Sync status</Text>
-            <Text style={{ color: theme.colors.secondaryText }}>
-              {queue.pending} waiting to send. {blockedCount} need review. Changes remain on this device until the server accepts them. Do not delete the app or its data while changes are unsent.
-            </Text>
-            {error ? <Text style={[styles.note, { color: theme.colors.text }]}>{error}</Text> : null}
-            {queue.failedPending > 0 ? (
-              <Text style={{ color: theme.colors.text }}>
-                {queue.failedPending} queued change(s) had a failed attempt and will retry.
-              </Text>
-            ) : null}
-            {queue.blocked.map((item) => (
-              <Pressable key={item.id} accessibilityRole="button" style={styles.item} onPress={() => { void review(item); }}>
-                <Text style={[styles.itemTitle, { color: theme.colors.text }]}>
-                  {item.entityType === "debt" ? "Debt" : "Member"} · {item.status}
-                </Text>
-                <Text style={{ color: theme.colors.secondaryText }}>
-                  {item.lastError ?? "The server could not accept this change."}
-                </Text>
-                <Text style={{ color: theme.colors.text }}>Review saved change</Text>
-              </Pressable>
-            ))}
-            {selected ? (
+          <ScrollView key={selected?.id ?? "status"} style={styles.scroll} contentContainerStyle={styles.scrollContent}>
+            {selected && backend && isPaymentChange(selected) ? (
+              <PaymentConflictReview owner={ownerUserId} id={selected.id} backend={backend}
+                onResolved={async () => { setSelected(null); await onRetry(); await refresh(); }} />
+            ) : selected ? (
               <View style={[styles.review, { borderColor: theme.colors.outline }]}>
                 <Text style={[styles.itemTitle, { color: theme.colors.text }]}>Saved locally (not sent)</Text>
                 <Text selectable style={{ color: theme.colors.text }}>
@@ -245,7 +232,43 @@ export function SyncStatusPanel({ ownerUserId, backend, error, revision, onRetry
                   Other conflicts and rejected changes stay preserved for manual correction. Nothing is discarded automatically.
                 </Text>
               </View>
-            ) : null}
+            ) : (
+              <>
+                <Text style={[styles.heading, { color: theme.colors.text }]}>Sync status</Text>
+                <Text style={{ color: theme.colors.secondaryText }}>
+                  Unsent changes are stored on this device. Keep the app and its data until sync finishes.
+                </Text>
+                {error && !blockedCount ? <Text style={[styles.note, { color: theme.colors.text }]}>{error}</Text> : null}
+                {queue.failedPending > 0 ? (
+                  <Text style={{ color: theme.colors.text }}>
+                    {queue.failedPending} queued change(s) had a failed attempt and will retry.
+                  </Text>
+                ) : null}
+                {queue.notes.map(note => (
+                  <View key={note.id} style={styles.item}>
+                    <Text style={[styles.itemTitle, { color: theme.colors.text }]}>
+                      {note.restored ? "Set aside · check before re-entering" : "Restoring balances · finish sync before editing these records"}
+                    </Text>
+                    <Text selectable style={{ color: theme.colors.text }}>{note.summary}</Text>
+                    {note.restored ? <Pressable accessibilityRole="button" onPress={async () => {
+                      await dismissRecovery(await openDatabase(), ownerUserId, note.id);
+                      await refresh();
+                    }}><Text style={{ color: theme.colors.text }}>Dismiss saved details</Text></Pressable> : null}
+                  </View>
+                ))}
+                {queue.blocked.map((item) => (
+                  <Pressable key={item.id} accessibilityRole="button" style={styles.item} onPress={() => { void review(item); }}>
+                    <Text style={[styles.itemTitle, { color: theme.colors.text }]}>
+                      {item.entityType === "payment" ? "Payment" : item.entityType === "debt" ? "Debt" : "Member"} · {item.status}
+                    </Text>
+                    <Text style={{ color: theme.colors.secondaryText }}>
+                      {item.lastError ?? "The server could not accept this change."}
+                    </Text>
+                    <Text style={{ color: theme.colors.text }}>Review saved change</Text>
+                  </Pressable>
+                ))}
+              </>
+            )}
           </ScrollView>
         </View>
       ) : null}
@@ -254,8 +277,8 @@ export function SyncStatusPanel({ ownerUserId, backend, error, revision, onRetry
         <Pressable accessibilityRole="button" onPress={() => { setExpanded(!expanded); setSelected(null); }}>
           <Text style={{ color: theme.colors.text }}>{expanded ? "Close" : "Review"}</Text>
         </Pressable>
-        <Pressable accessibilityRole="button" onPress={() => { void onRetry(); }}>
-          <Text style={{ color: theme.colors.text }}>Retry</Text>
+        <Pressable accessibilityRole="button" onPress={() => { if (selected) setSelected(null); else void onRetry(); }}>
+          <Text style={{ color: theme.colors.text }}>{selected ? "Back" : "Retry"}</Text>
         </Pressable>
       </View>
     </View>

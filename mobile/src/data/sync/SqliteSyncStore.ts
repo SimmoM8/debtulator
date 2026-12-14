@@ -53,6 +53,20 @@ export class SqliteSyncStore {
     payload: unknown | null;
     createdAt: string;
   }): Promise<void> {
+    // While awaiting bootstrap only the set-aside records are stale. Other
+    // members and unrelated debts must remain editable offline.
+    if (input.entityType !== "member" && await this.db.getFirstAsync(
+      `SELECT 1 FROM payment_recovery r WHERE r.owner_user_id = ? AND r.restored = 0 AND (
+         EXISTS (SELECT 1 FROM json_each(r.changes_json) c
+                 WHERE c.value ->> 'entityType' = ? AND c.value ->> 'entityId' = ?)
+         OR EXISTS (SELECT 1 FROM json_each(r.revisions_json) v
+                    WHERE v.value ->> 'payment_id' IN (
+                      SELECT ? UNION ALL SELECT value ->> 'id' FROM json_each(?, '$.paymentCorrections')
+                    ))
+       ) LIMIT 1`,
+      [input.ownerUserId, input.entityType, input.entityId, input.entityId, JSON.stringify(input.payload ?? null)],
+    )) throw new Error("Finish restoring this record before editing it again.");
+
     await this.db.runAsync(
       `
         INSERT INTO sync_outbox (
@@ -102,21 +116,22 @@ export class SqliteSyncStore {
         FROM sync_outbox
         WHERE owner_user_id = ?
           AND status = 'pending'
-          AND (entity_type <> 'debt' OR NOT EXISTS (
+          AND (entity_type = 'member' OR NOT EXISTS (
             SELECT 1 FROM sync_outbox AS blocked
             WHERE blocked.owner_user_id = sync_outbox.owner_user_id
-              AND blocked.entity_type = 'debt' AND blocked.entity_id = sync_outbox.entity_id
+              AND (sync_outbox.entity_type = 'payment' OR blocked.entity_type = 'payment' OR
+                (blocked.entity_type = 'debt' AND blocked.entity_id = sync_outbox.entity_id))
               AND blocked.status IN ('conflict', 'rejected')
           ))
         ORDER BY
           CASE
             WHEN operation = 'upsert' AND entity_type = 'member' THEN 1
-            WHEN operation = 'upsert' AND entity_type = 'debt' THEN 2
-            WHEN operation = 'delete' AND entity_type = 'debt' THEN 3
-            WHEN operation = 'delete' AND entity_type = 'member' THEN 4
-            ELSE 5
+            -- A payment may be released before a later offline debt edit.
+            -- Keep those operations in transaction order, even after clock changes.
+            WHEN entity_type IN ('debt', 'payment') THEN 2
+            ELSE 3
           END,
-          created_at ASC,
+          CASE WHEN entity_type = 'member' THEN created_at END ASC,
           rowid ASC
         LIMIT ?
       `,
@@ -263,6 +278,14 @@ export class SqliteSyncStore {
     }
   }
 
+  async getFinancialQueue(owner: string) {
+    const rows = await this.db.getAllAsync<SyncMutationRow>(
+      "SELECT * FROM sync_outbox WHERE owner_user_id = ? AND entity_type IN ('debt','payment') ORDER BY rowid",
+      [owner],
+    );
+    return rows.map(mapMutationRow);
+  }
+
   async getBlockingFailures(
     ownerUserId: string,
   ): Promise<SyncMutation[]> {
@@ -390,7 +413,7 @@ export class SqliteSyncStore {
     entityType: SyncEntityType,
     entityId: string,
   ): Promise<number | null> {
-    const table = entityType === "member" ? "members" : "debts";
+    const table = entityType === "payment" ? "payments" : entityType === "member" ? "members" : "debts";
 
     const row = await this.db.getFirstAsync<{ version: number | null }>(
       `
@@ -427,7 +450,12 @@ export class SqliteSyncStore {
     mutation: SyncMutation,
     version: number | null,
   ): Promise<void> {
-    if (version !== null) {
+    // A later offline payment edit may already be visible. Never rewind it.
+    if (mutation.entityType === "payment") {
+      if (version !== (mutation.baseVersion ?? -1) + 1) {
+        throw new Error("Unexpected payment acknowledgement version.");
+      }
+    } else if (version !== null) {
       const table = mutation.entityType === "member" ? "members" : "debts";
 
       await this.db.runAsync(

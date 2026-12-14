@@ -1,6 +1,7 @@
 package com.debtulator.backend.members;
 
 import com.debtulator.backend.debts.DebtRepository;
+import com.debtulator.backend.payments.PaymentRepository;
 import com.debtulator.backend.sync.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -15,6 +16,7 @@ import java.util.UUID;
 @RequiredArgsConstructor
 @Transactional(noRollbackFor = MemberServiceException.class)
 public class MemberService {
+    private final PaymentRepository paymentRepository;
     private final MemberRepository memberRepository;
     private final DebtRepository debtRepository;
     private final MemberMapper memberMapper;
@@ -82,11 +84,12 @@ public class MemberService {
             );
         }
 
-        if (debtRepository.existsByOwnerUserIdAndMemberIdAndDeletedAtIsNull(ownerUserId, memberId)) {
+        if (debtRepository.existsByOwnerUserIdAndMemberIdAndDeletedAtIsNull(ownerUserId, memberId)
+                || paymentRepository.involvesMember(ownerUserId, memberId)) {
             throw new MemberServiceException(
                     MemberServiceException.Reason.IN_USE,
                     member.getVersion(),
-                    "The member has active debts and cannot be removed."
+                    "The member has active debts or payments and cannot be removed."
             );
         }
 

@@ -1,8 +1,9 @@
 import type { SQLiteDatabase } from "expo-sqlite";
 
 import { createSchema } from "./createSchema";
+import { outboxSchema, paymentSchema, recoverySchema } from "./paymentSchema";
 
-const DATABASE_VERSION = 7;
+const DATABASE_VERSION = 11;
 
 type UserVersionRow = {
   user_version: number;
@@ -82,6 +83,48 @@ export async function migrateDatabase(db: SQLiteDatabase): Promise<void> {
 
   if (version < 7) {
     await migrateToDebtSoftDeletion(db);
+  }
+
+  if (version < 8) {
+    await db.withExclusiveTransactionAsync(async (tx) => {
+      // SQLite cannot extend a CHECK in place. Copy named columns because
+      // older migrations appended columns in a different order.
+      const columns = `id, owner_user_id, entity_type, entity_id, operation,
+        payload_json, created_at, attempt_count, last_error, base_version, status, last_error_code`;
+      await tx.execAsync(`
+        ${paymentSchema}
+        ALTER TABLE sync_outbox RENAME TO sync_outbox_v7;
+        DROP INDEX IF EXISTS sync_outbox_owner_created_idx;
+        DROP INDEX IF EXISTS sync_outbox_owner_status_created_idx;
+        ${outboxSchema}
+        INSERT INTO sync_outbox (rowid, ${columns})
+          SELECT rowid, ${columns} FROM sync_outbox_v7;
+        DROP TABLE sync_outbox_v7;
+        PRAGMA user_version = 8;
+      `);
+    });
+  }
+
+  if (version < 9) {
+    await db.withExclusiveTransactionAsync(async (tx) => {
+      await addColumnIfMissing(tx, "sync_state", "payments_enabled",
+        "INTEGER NOT NULL DEFAULT 0 CHECK (payments_enabled IN (0, 1))");
+      await tx.execAsync("PRAGMA user_version = 9");
+    });
+  }
+
+  if (version < 10) {
+    await db.withExclusiveTransactionAsync(async (tx) => {
+      await addColumnIfMissing(tx, "payments", "reverse_json", "TEXT");
+      await tx.execAsync("PRAGMA user_version = 10");
+    });
+  }
+
+  if (version < 11) {
+    await db.withExclusiveTransactionAsync(async tx => {
+      await tx.execAsync(recoverySchema);
+      await tx.execAsync("PRAGMA user_version = 11");
+    });
   }
 
   await assertCurrentSchema(db);
@@ -702,6 +745,11 @@ async function assertCurrentSchema(db: SQLiteDatabase): Promise<void> {
       "deleted_at",
       "version",
     ],
+    payments: ["owner_user_id", "id", "member_id", "direction", "currency_code", "amount",
+      "credit", "paid_on", "note", "created_at", "updated_at", "version", "reverse_json"],
+    payment_allocations: ["owner_user_id", "payment_id", "debt_id", "amount"],
+    payment_recovery: ["owner_user_id", "mutation_id", "summary", "changes_json", "revisions_json", "restored", "dismissed"],
+    payment_revisions: ["owner_user_id", "payment_id", "version", "recorded_at", "snapshot", "deleted"],
     sync_outbox: [
       "id",
       "owner_user_id",
@@ -720,6 +768,7 @@ async function assertCurrentSchema(db: SQLiteDatabase): Promise<void> {
       "owner_user_id",
       "last_remote_sequence",
       "bootstrap_completed",
+      "payments_enabled",
     ],
   };
 

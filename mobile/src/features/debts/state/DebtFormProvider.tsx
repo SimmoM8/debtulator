@@ -35,7 +35,7 @@ type DebtFormContextValue = {
   canSave: boolean;
   original: Debt | null;
   beginEdit: (debt: Debt) => void;
-  save: () => Promise<void>;
+  save: () => Promise<boolean>;
   reset: () => void;
 };
 
@@ -80,7 +80,7 @@ export function DebtFormProvider({ children }: PropsWithChildren) {
 
   const save = useCallback(async () => {
     if (!canSave) throw new Error("Check the debt details before saving.");
-    await commit({
+    return commit({
       action: "save",
       before: original,
       fields: { memberId, direction, title, money: createMoney(amount, currency), dueDate: due },
