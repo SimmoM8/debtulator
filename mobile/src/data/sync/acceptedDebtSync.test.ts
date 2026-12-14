@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from "@jest/globals";
 import type { SQLiteDatabase } from "expo-sqlite";
-import initSqlJs, { type BindParams, type Database } from "sql.js";
+import initSqlJs, { type Database } from "sql.js";
+
+import { sqliteAdapter } from "@/src/data/sqlite/testDatabase";
 
 import { migrateDatabase } from "@/src/data/sqlite/migrateDatabase";
 import { createMoney } from "@/src/features/currencies/utils/money";
@@ -24,37 +26,6 @@ import type { SyncMutation } from "./syncTypes";
 jest.mock("expo-crypto", () => ({
   randomUUID: jest.requireActual<typeof import("node:crypto")>("node:crypto").randomUUID,
 }));
-
-// Use the app's schema and queries, replacing just the Expo native bridge.
-function sqliteAdapter(sqlite: Database): SQLiteDatabase {
-  function rows(sql: string, args: BindParams = []) {
-    const result = sqlite.exec(sql, args)[0];
-    return result?.values.map((row) =>
-      Object.fromEntries(result.columns.map((key, index) => [key, row[index]])),
-    ) ?? [];
-  }
-
-  const db = {
-    execAsync: async (sql: string) => sqlite.exec(sql),
-    runAsync: async (sql: string, args: BindParams) => {
-      sqlite.run(sql, args);
-      return { changes: sqlite.getRowsModified() };
-    },
-    getFirstAsync: async (sql: string, args: BindParams) => rows(sql, args)[0] ?? null,
-    getAllAsync: async (sql: string, args: BindParams) => rows(sql, args),
-    async withExclusiveTransactionAsync(task: (tx: SQLiteDatabase) => Promise<void>) {
-      sqlite.run("BEGIN");
-      try {
-        await task(db);
-        sqlite.run("COMMIT");
-      } catch (error) {
-        sqlite.run("ROLLBACK");
-        throw error;
-      }
-    },
-  } as unknown as SQLiteDatabase;
-  return db;
-}
 
 const createdAt = "2026-12-11T10:35:34.000Z";
 const member = {

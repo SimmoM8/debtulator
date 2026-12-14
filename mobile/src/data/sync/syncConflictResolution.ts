@@ -25,7 +25,7 @@ export function canReviewDebtConflict(mutation: SyncMutation): boolean {
     return (
       !!payload &&
       typeof payload === "object" &&
-      !Array.isArray(payload) &&
+      !Array.isArray(payload) && !("paymentCorrections" in payload) &&
       typeof (payload as Record<string, unknown>).amount === "string" &&
       typeof (payload as Record<string, unknown>).currency === "string" &&
       typeof (payload as Record<string, unknown>).title === "string"

@@ -41,7 +41,7 @@ export function DebtListRow({
             { color: appearance.mutedContentColor },
           ]}
         >
-          {debtRelationshipLabel(item.direction, item.person)}
+          {item.money.amount === "0" ? `Paid in full · ${item.person}` : debtRelationshipLabel(item.direction, item.person)}
         </Text>
 
         {item.agreementStatus !== "private" ? (

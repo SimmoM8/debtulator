@@ -7,12 +7,15 @@ import { syncPayloadToDebt } from "@/src/features/debts/utils/debtMapper";
 import { SqliteLinkedAccountSummaryRepository } from "@/src/features/members/data/SqliteLinkedAccountSummaryRepository";
 import { SqliteMemberRepository } from "@/src/features/members/data/SqliteMemberRepository";
 import { syncPayloadToMember } from "@/src/features/members/utils/memberMapper";
+import { SqlitePaymentRepository } from "@/src/features/payments/data/SqlitePaymentRepository";
+import { syncPayloadToPayment } from "@/src/features/payments/data/paymentMapper";
 import { SqliteProfileRepository } from "@/src/features/profile/data/SqliteProfileRepository";
 
 import {
   BackendSyncGateway,
   SyncCursorExpiredError,
 } from "./BackendSyncGateway";
+import { getCompleteBootstrap } from "./bootstrapItems";
 import { SqliteSyncStore } from "./SqliteSyncStore";
 import type {
   RemoteSyncChange,
@@ -196,7 +199,7 @@ export class SyncEngine {
     syncStore: SqliteSyncStore,
     mutation: SyncMutation,
   ): Promise<SyncMutation> {
-    if (mutation.attemptCount > 0) {
+    if (mutation.entityType === "payment" || mutation.attemptCount > 0) {
       return mutation;
     }
 
@@ -301,22 +304,31 @@ export class SyncEngine {
     const start = await this.remote.startBootstrap();
 
     const memberItems = start.entityTypes.includes("member")
-      ? await this.getCompleteBootstrap("member")
+      ? await getCompleteBootstrap(this.remote, "member")
       : [];
 
     const debtItems = start.entityTypes.includes("debt")
-      ? await this.getCompleteBootstrap("debt")
+      ? await getCompleteBootstrap(this.remote, "debt")
       : [];
+    const paymentItems = start.entityTypes.includes("payment")
+      ? await getCompleteBootstrap(this.remote, "payment")
+      : null;
 
     const changedResources = new Set<DataResource>();
 
     await this.db.withExclusiveTransactionAsync(async (tx) => {
+      const payments = new SqlitePaymentRepository(tx);
       const memberRepository = new SqliteMemberRepository(tx);
       const debtRepository = new SqliteDebtRepository(tx);
       const syncStore = new SqliteSyncStore(tx);
 
       if (await this.deferIncomingChanges(syncStore, ownerUserId)) return;
 
+      if (!paymentItems && await tx.getFirstAsync(
+        "SELECT 1 FROM payments WHERE owner_user_id = ? LIMIT 1", [ownerUserId],
+      )) throw new Error("This server cannot restore your payments.");
+      await tx.runAsync("DELETE FROM payment_allocations WHERE owner_user_id = ?", [ownerUserId]);
+      await tx.runAsync("DELETE FROM payments WHERE owner_user_id = ?", [ownerUserId]);
       await tx.runAsync("DELETE FROM debts WHERE owner_user_id = ?", [ownerUserId]);
       await tx.runAsync("DELETE FROM members WHERE owner_user_id = ?", [ownerUserId]);
 
@@ -350,35 +362,21 @@ export class SyncEngine {
         await debtRepository.save(debt);
       }
 
+      for (const item of paymentItems ?? []) {
+        const payment = syncPayloadToPayment(item.payload);
+        assertBootstrapIdentity("payment", ownerUserId, item, payment.id, payment.ownerUserId, payment.version);
+        await payments.save(payment);
+      }
+      await payments.validateBalances(ownerUserId);
+      changedResources.add("payments");
       await syncStore.completeBootstrap(ownerUserId, start.cursor);
+      await tx.runAsync("UPDATE payment_recovery SET restored = 1 WHERE owner_user_id = ? AND restored = 0", [ownerUserId]);
 
       changedResources.add("members");
       changedResources.add("debts");
     });
 
     emitChanges(changedResources);
-  }
-
-  private async getCompleteBootstrap(
-    entityType: SyncEntityType,
-  ): Promise<SyncBootstrapItem[]> {
-    const items: SyncBootstrapItem[] = [];
-    let afterId: string | null = null;
-
-    while (true) {
-      const page = await this.remote.getBootstrapPage(entityType, afterId);
-      items.push(...page.items);
-
-      if (!page.hasMore) {
-        return items;
-      }
-
-      if (!page.nextAfterId || page.nextAfterId === afterId) {
-        throw new Error("Backend returned an invalid bootstrap cursor.");
-      }
-
-      afterId = page.nextAfterId;
-    }
   }
 
   private async pull(ownerUserId: string): Promise<void> {
@@ -407,6 +405,16 @@ export class SyncEngine {
         });
       }
 
+      // Keep the last confirmed capability for offline use, scoped to this owner.
+      if (!response.hasMore && response.paymentsEnabled !== undefined) {
+        const enabled = response.paymentsEnabled ? 1 : 0;
+        const updated = await this.db.runAsync(
+          "UPDATE sync_state SET payments_enabled = ? WHERE owner_user_id = ? AND payments_enabled <> ?",
+          [enabled, ownerUserId, enabled],
+        );
+        if (updated.changes) emitDataChanged("debts");
+      }
+
       if (this.rerunRequested || !response.hasMore) {
         return;
       }
@@ -429,6 +437,7 @@ export class SyncEngine {
     const changedResources = new Set<DataResource>();
 
     await this.db.withExclusiveTransactionAsync(async (tx) => {
+      const payments = new SqlitePaymentRepository(tx);
       const memberRepository = new SqliteMemberRepository(tx);
       const debtRepository = new SqliteDebtRepository(tx);
       const syncStore = new SqliteSyncStore(tx);
@@ -458,6 +467,20 @@ export class SyncEngine {
             changedResources.add("members");
             break;
 
+          case "payment":
+            if (change.operation === "delete") {
+              await payments.delete(ownerUserId, change.entityId, change.changedAt);
+            } else {
+              if (!change.payload) throw new Error("Missing payment sync payload.");
+              const payment = syncPayloadToPayment(change.payload);
+              assertRemoteIdentity(ownerUserId, change.entityId, payment.id, payment.ownerUserId);
+              await payments.applyIncoming(payment);
+            }
+            changedResources.add("payments");
+            changedResources.add("debts");
+            changedResources.add("members");
+            break;
+
           case "debt":
             if (change.operation === "delete") {
               await debtRepository.delete(ownerUserId, change.entityId);
@@ -481,6 +504,7 @@ export class SyncEngine {
         }
       }
 
+      if (changedResources.has("debts")) await payments.validateBalances(ownerUserId);
       await syncStore.setLastRemoteSequence(ownerUserId, nextCursor);
     });
 

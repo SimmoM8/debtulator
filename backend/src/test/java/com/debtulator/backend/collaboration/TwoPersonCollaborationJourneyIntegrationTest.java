@@ -30,7 +30,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @Import(TestDatabaseConfiguration.class)
 @ActiveProfiles("test")
-@SpringBootTest
+@SpringBootTest(properties = "debtulator.payments.enabled=true")
 @AutoConfigureMockMvc
 class TwoPersonCollaborationJourneyIntegrationTest {
     @Autowired private MemberService members;
@@ -54,6 +54,7 @@ class TwoPersonCollaborationJourneyIntegrationTest {
         jdbc.update("delete from public.sync_mutations");
         jdbc.update("delete from public.sync_changes");
         jdbc.update("delete from public.debt_collaborations");
+        jdbc.update("delete from public.payments");
         jdbc.update("delete from public.debts");
         jdbc.update("delete from public.members");
         jdbc.update("delete from auth.users");
@@ -142,6 +143,77 @@ class TwoPersonCollaborationJourneyIntegrationTest {
         assertThat(jdbc.queryForObject(
                 "select count(*) from public.debts where owner_user_id = ?",
                 Integer.class, alice)).isEqualTo(3);
+    }
+
+    @Test
+    void bothPeopleRecordTheSameTransferThenLinkItAndDeclineACorrection() throws Exception {
+        UUID link = UUID.randomUUID();
+        createLinkOverHttp(link);
+        mockMvc.perform(post("/api/v1/member-linking/requests/{id}/accept", link)
+                        .with(jwt().jwt(token -> token.subject(bob.toString())))
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"useRequesterName\":true}"))
+                .andExpect(status().isOk());
+
+        UUID debt = UUID.randomUUID();
+        createDebtOverSync(debt, "you_owe", "500", "Shared taxi");
+        respond(bob, "accept");
+        UUID pair = jdbc.queryForObject("select collaboration_id from public.debts where id = ?", UUID.class, debt);
+        UUID mirror = jdbc.queryForObject("select id from public.debts where owner_user_id = ?", UUID.class, bob);
+        UUID bobMember = jdbc.queryForObject("select id from public.members where owner_user_id = ?", UUID.class, bob);
+        UUID sent = UUID.randomUUID();
+        UUID received = UUID.randomUUID();
+        record(alice, aliceMember, sent, debt, pair, "sent", "200", true);
+        record(bob, bobMember, received, mirror, pair, "received", "200", true);
+        mockMvc.perform(get("/api/v1/agreements/requests/incoming")
+                        .with(jwt().jwt(token -> token.subject(bob.toString()))))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].payload.amount").value("200"))
+                .andExpect(jsonPath("$[0].payload.note").doesNotExist());
+        UUID request = agreements.getIncoming(bob).getFirst().id();
+        mockMvc.perform(post("/api/v1/agreements/requests/{id}/accept", request)
+                        .param("matchPaymentId", received.toString())
+                        .with(jwt().jwt(token -> token.subject(bob.toString()))))
+                .andExpect(status().isOk());
+        assertThat(agreements.getIncoming(alice)).isEmpty();
+        verifyPayment(bob, received, "200");
+        record(alice, aliceMember, sent, debt, pair, "sent", "150", false);
+        respond(bob, "reject");
+        verifyPayment(bob, received, "200");
+        verifyPayment(alice, sent, "150");
+    }
+
+    private void respond(UUID actor, String decision) throws Exception {
+        UUID request = agreements.getIncoming(actor).getFirst().id();
+        mockMvc.perform(post("/api/v1/agreements/requests/{id}/{decision}", request, decision)
+                        .with(jwt().jwt(token -> token.subject(actor.toString()))))
+                .andExpect(status().isOk());
+    }
+
+    private void verifyPayment(UUID actor, UUID id, String amount) throws Exception {
+        mockMvc.perform(get("/api/v1/sync/bootstrap/payment").param("payments", "true")
+                        .with(jwt().jwt(token -> token.subject(actor.toString()))))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.items.length()").value(1))
+                .andExpect(jsonPath("$.items[0].entityId").value(id.toString()))
+                .andExpect(jsonPath("$.items[0].payload.amount").value(amount));
+    }
+
+    private void record(UUID actor, UUID member, UUID payment, UUID debt, UUID pair,
+                        String direction, String amount, boolean create) throws Exception {
+        String body = """
+                {"mutations":[{"id":"%s","entityType":"payment","entityId":"%s","operation":"upsert",
+                  "baseVersion":%s,"payload":{%s"memberId":"%s","direction":"%s","currency":"SEK",
+                  "amount":"%s","credit":"0","paidOn":"2026-12-14","note":"Private",
+                  "allocations":[{"debtId":"%s","amount":"%s","available":"500"}],
+                  "share":[{"collaborationId":"%s","agreedRevision":1}]}}]}
+                """.formatted(UUID.randomUUID(), payment, create ? "null" : "0",
+                create ? "\"createdAt\":\"" + Instant.now() + "\"," : "", member, direction, amount, debt, amount, pair);
+        mockMvc.perform(post("/api/v1/sync/mutations").param("payments", "true")
+                        .with(jwt().jwt(token -> token.subject(actor.toString())))
+                        .contentType(MediaType.APPLICATION_JSON).content(body))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.results[0].status").value("applied"));
     }
 
     private void createLinkOverHttp(UUID id) throws Exception {

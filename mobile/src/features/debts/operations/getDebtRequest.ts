@@ -15,8 +15,9 @@ export async function getDebtRequest(
 function parseDebtRequest(value: unknown): DebtRequest {
   const object = requireObject(value, "debt request");
 
-  if (requireString(object.entityType, "entityType") !== "debt") {
-    throw new Error("Backend returned a non-debt agreement request.");
+  const entityType = requireString(object.entityType, "entityType");
+  if (entityType !== "debt" && entityType !== "payment") {
+    throw new Error("Backend returned an unsupported agreement request.");
   }
 
   const action = requireAction(object.action);
@@ -26,16 +27,28 @@ function parseDebtRequest(value: unknown): DebtRequest {
     id: requireString(object.id, "id"),
     direction: requireDirection(object.direction),
     userId: requireString(object.userId, "userId"),
+    entityType,
     entityId: requireString(object.entityId, "entityId"),
     entityVersion: requireVersion(object.entityVersion),
     action,
     payload: {
-      memberId: requireString(payload.memberId, "payload.memberId"),
+      ...(entityType === "payment"
+        ? {
+            paidOn: requireString(payload.paidOn, "payload.paidOn"),
+            total: payload.total == null ? undefined : requireString(payload.total, "payload.total"),
+            outside: payload.outside == null ? undefined : requireString(payload.outside, "payload.outside"),
+            allocations: Array.isArray(payload.allocations) ? payload.allocations.map(item => {
+              const row = requireObject(item, "allocation");
+              return { title: requireString(row.title, "title"), amount: requireString(row.amount, "amount"),
+                collaborationId: requireString(row.collaborationId, "collaborationId") };
+            }) : undefined,
+          }
+        : { memberId: requireString(payload.memberId, "payload.memberId") }),
       direction: requireDebtDirection(payload.direction),
       amount: requireString(payload.amount, "payload.amount"),
       currency: requireString(payload.currency, "payload.currency"),
       title: requireString(payload.title, "payload.title"),
-      dueDate: optionalString(payload.dueDate, "payload.dueDate"),
+      dueDate: entityType === "payment" ? null : optionalString(payload.dueDate, "payload.dueDate"),
     },
     status: requireStatus(object.status),
     createdAt: requireString(object.createdAt, "createdAt"),

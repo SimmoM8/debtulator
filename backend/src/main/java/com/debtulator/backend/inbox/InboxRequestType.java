@@ -10,7 +10,8 @@ import java.util.Locale;
 @RequiredArgsConstructor
 public enum InboxRequestType {
     MEMBER_LINK("member_link"),
-    DEBT("debt");
+    DEBT("debt"),
+    PAYMENT("payment");
 
     private final String value;
 

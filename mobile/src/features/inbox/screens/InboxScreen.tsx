@@ -225,7 +225,7 @@ export function InboxScreen() {
                     </View>
                   ) : null}
 
-                  {item.type === "debt" ? (
+                  {item.type === "debt" || item.type === "payment" ? (
                     <Pressable
                       accessibilityRole="button"
                       onPress={() => {
@@ -293,6 +293,7 @@ function requestTypeLabel(type: string): string {
     return "Member link";
   }
 
+  if (type === "payment") return "Payment request";
   if (type === "debt") {
     return "Debt request";
   }
@@ -309,6 +310,14 @@ function requestMessage(item: RequestInboxItem): string {
     }
 
     return `Member link ${sentenceCase(item.status).toLowerCase()}.`;
+  }
+
+  if (item.type === "payment") {
+    const subject = item.action === "update" ? "Payment correction"
+      : item.action === "delete" ? "Payment removal" : "Payment";
+    return item.status === "pending"
+      ? `${subject} awaiting confirmation.`
+      : `${subject} ${sentenceCase(item.status).toLowerCase()}.`;
   }
 
   if (item.type === "debt") {

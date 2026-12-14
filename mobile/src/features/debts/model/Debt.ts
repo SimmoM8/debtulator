@@ -12,6 +12,8 @@ export type Debt = {
   memberId: string;
   direction: DebtDirection;
   money: Money;
+  /** Read-only balance on list projections. The original amount is always in money. */
+  remaining?: Money;
   title: string;
   dueDate: string | null;
   createdAt: string;

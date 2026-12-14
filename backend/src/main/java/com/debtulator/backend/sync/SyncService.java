@@ -2,6 +2,7 @@ package com.debtulator.backend.sync;
 
 import com.debtulator.backend.exceptions.InvalidSyncRequestException;
 import com.debtulator.backend.exceptions.SyncCursorExpiredException;
+import com.debtulator.backend.payments.PaymentRepository;
 import com.debtulator.backend.sync.dto.BootstrapStartResponse;
 import com.debtulator.backend.sync.dto.PullSyncResponse;
 import com.debtulator.backend.sync.dto.PushSyncRequest;
@@ -11,6 +12,7 @@ import com.debtulator.backend.sync.dto.SyncChangeResponse;
 import com.debtulator.backend.sync.dto.SyncMutationResult;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -24,10 +26,14 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class SyncService {
 
+    private final PaymentRepository paymentRepository;
     private final SyncMutationProcessor mutationProcessor;
     private final SyncChangeRepository syncChangeRepository;
     private final SyncMetadataRepository syncMetadataRepository;
     private final SyncEntityHandlerRegistry handlerRegistry;
+
+    @Value("${debtulator.payments.enabled:false}")
+    private boolean paymentWritesEnabled;
 
     public PushSyncResponse push(UUID ownerUserId, PushSyncRequest request) {
         if (request.mutations().size() > SyncLimits.MAX_PUSH_BATCH_SIZE) {
@@ -36,6 +42,11 @@ public class SyncService {
                             + SyncLimits.MAX_PUSH_BATCH_SIZE
                             + " mutations."
             );
+        }
+
+        if (!paymentWritesEnabled && request.mutations().stream().anyMatch(m -> "payment".equals(m.entityType()) ||
+                (m.payload() != null && m.payload().containsKey("paymentCorrections")))) {
+            throw new InvalidSyncRequestException("Payment recording is not enabled.");
         }
 
         List<SyncMutationResult> results = new ArrayList<>(request.mutations().size());
@@ -89,14 +100,28 @@ public class SyncService {
         return new PullSyncResponse(
                 changes,
                 Long.toString(nextCursor),
-                hasMore
+                hasMore,
+                paymentWritesEnabled
         );
     }
 
     @Transactional(readOnly = true)
     public BootstrapStartResponse startBootstrap(UUID ownerUserId) {
+        return startBootstrap(ownerUserId, false);
+    }
+
+    public void requireCompatibleClient(UUID owner, boolean supportsPayments) {
+        if (!supportsPayments && paymentRepository.hasPayments(owner)) {
+            throw new InvalidSyncRequestException("Update the app to sync this account's payments.");
+        }
+    }
+
+    @Transactional(readOnly = true)
+    public BootstrapStartResponse startBootstrap(UUID ownerUserId, boolean supportsPayments) {
+        requireCompatibleClient(ownerUserId, supportsPayments);
         long cursor = syncChangeRepository.findCurrentCursor();
         List<String> entityTypes = handlerRegistry.supportedEntityTypes().stream()
+                .filter(type -> supportsPayments || type != SyncEntityType.PAYMENT)
                 .map(SyncEntityType::getValue)
                 .toList();
 

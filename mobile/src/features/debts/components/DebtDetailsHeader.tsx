@@ -13,9 +13,10 @@ import { componentTokens, spacing, textStyles, useAppTheme } from "@/src/theme";
 type DebtDetailsHeaderProps = {
   debt: Debt;
   memberName: string;
+  remaining: Debt["money"];
 };
 
-export function DebtDetailsHeader({ debt, memberName }: DebtDetailsHeaderProps) {
+export function DebtDetailsHeader({ debt, memberName, remaining }: DebtDetailsHeaderProps) {
   const theme = useAppTheme();
   const directionIcon = debt.direction === "you_owe"
     ? { ios: "arrow.up.right", android: "arrow_upward" } as const
@@ -28,8 +29,14 @@ export function DebtDetailsHeader({ debt, memberName }: DebtDetailsHeaderProps) 
       </Text>
 
       <Text style={[styles.amount, { color: theme.colors.onHeroBackground }]}>
-        {formatMoney(debt.money)}
+        {formatMoney(remaining)}
       </Text>
+
+      {remaining.amount !== debt.money.amount && (
+        <Text style={{ ...textStyles.caption, color: theme.colors.onBrandMuted }}>
+          Original amount {formatMoney(debt.money)}
+        </Text>
+      )}
 
       <View style={styles.relationship}>
         <MemberAvatar
@@ -46,7 +53,7 @@ export function DebtDetailsHeader({ debt, memberName }: DebtDetailsHeaderProps) 
           style={[styles.relationshipText, { color: theme.colors.onBrandMuted }]}
           numberOfLines={2}
         >
-          {debtRelationshipLabel(debt.direction, memberName)}
+          {remaining.amount === "0" ? `Paid in full · ${memberName}` : debtRelationshipLabel(debt.direction, memberName)}
         </Text>
       </View>
     </View>

@@ -228,7 +228,7 @@ export function DebtFormScreen() {
     }
 
     try {
-      await draft.save();
+      if (!await draft.save()) return;
       if (!original) draft.reset();
       router.dismiss();
     } catch (error) {

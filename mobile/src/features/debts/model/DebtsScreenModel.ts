@@ -18,22 +18,26 @@ export function buildDebtsScreenModel(
   members: Member[],
   baseCurrencyCode: string,
 ): DebtsScreenModel {
+  return {
+    ...buildDebtBalanceSummary(debts, baseCurrencyCode),
+    items: buildDebtListItems(debts, members),
+  };
+}
+
+export function buildDebtListItems(debts: Debt[], members: Member[]): DebtListItem[] {
   const memberNames = new Map(
     members.map((member) => [member.id, member.displayName]),
   );
 
-  return {
-    ...buildDebtBalanceSummary(debts, baseCurrencyCode),
-    items: debts.map((debt) => ({
-      id: debt.id,
-      title: displayDebtTitle(debt.title),
-      person: memberNames.get(debt.memberId) ?? "Unknown member",
-      money: debt.money,
-      direction: debt.direction,
-      agreementStatus: debt.agreementStatus,
-      date: debt.createdAt,
-      dueDate: debt.dueDate,
-      dueSoon: isDueSoon(debt.dueDate),
-    })),
-  };
+  return debts.map((debt) => ({
+    id: debt.id,
+    title: displayDebtTitle(debt.title),
+    person: memberNames.get(debt.memberId) ?? "Unknown member",
+    money: debt.remaining ?? debt.money,
+    direction: debt.direction,
+    agreementStatus: debt.agreementStatus,
+    date: debt.createdAt,
+    dueDate: debt.dueDate,
+    dueSoon: debt.remaining?.amount !== "0" && isDueSoon(debt.dueDate),
+  }));
 }

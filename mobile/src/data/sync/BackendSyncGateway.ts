@@ -39,7 +39,7 @@ export class BackendSyncGateway {
       mutation.payloadJson === null ? null : JSON.parse(mutation.payloadJson);
 
     const response = await this.backend.post<{ results: unknown[] }>(
-      "/api/v1/sync/mutations",
+      "/api/v1/sync/mutations?payments=true",
       {
         mutations: [
           {
@@ -73,10 +73,11 @@ export class BackendSyncGateway {
     try {
       const response = await this.backend.get<{
         changes: unknown;
+        paymentsEnabled?: boolean;
         nextCursor: unknown;
         hasMore: unknown;
       }>(
-        `/api/v1/sync/changes?after=${encodeURIComponent(cursor)}&limit=${PAGE_SIZE}`,
+        `/api/v1/sync/changes?payments=true&after=${encodeURIComponent(cursor)}&limit=${PAGE_SIZE}`,
       );
 
       if (!Array.isArray(response.changes)) {
@@ -88,6 +89,7 @@ export class BackendSyncGateway {
 
       return {
         changes: response.changes.map(parseRemoteChange),
+        paymentsEnabled: response.paymentsEnabled === true,
         nextCursor,
         hasMore: requireBoolean(response.hasMore, "hasMore"),
       };
@@ -109,7 +111,7 @@ export class BackendSyncGateway {
     const response = await this.backend.get<{
       cursor: unknown;
       entityTypes: unknown;
-    }>("/api/v1/sync/bootstrap");
+    }>("/api/v1/sync/bootstrap?payments=true");
 
     const cursor = requireString(response.cursor, "cursor");
     assertCursor(cursor);
@@ -130,7 +132,7 @@ export class BackendSyncGateway {
     entityType: SyncEntityType,
     afterId: string | null,
   ): Promise<SyncBootstrapPageResponse> {
-    const query = new URLSearchParams({ limit: String(PAGE_SIZE) });
+    const query = new URLSearchParams({ payments: "true", limit: String(PAGE_SIZE) });
 
     if (afterId) {
       query.set("afterId", afterId);
@@ -275,7 +277,7 @@ function parseBootstrapItem(value: unknown): SyncBootstrapItem {
 function parseEntityType(value: unknown, field: string): SyncEntityType {
   const text = requireString(value, field);
 
-  if (text !== "member" && text !== "debt") {
+  if (text !== "member" && text !== "debt" && text !== "payment") {
     throw new Error(`Unsupported sync entity type '${text}'.`);
   }
 

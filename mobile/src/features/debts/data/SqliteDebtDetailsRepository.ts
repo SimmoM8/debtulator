@@ -1,11 +1,15 @@
 import type { SQLiteDatabase } from "expo-sqlite";
 
+import { applyAmount } from "@/src/features/payments/model/paymentLedger";
 import type { DebtSqlRow } from "@/src/features/debts/data/DebtSqlRow";
 import type { DebtDetails } from "@/src/features/debts/model/DebtDetails";
 import { mapDebtRow } from "@/src/features/debts/utils/debtMapper";
 
 type DebtDetailsSqlRow = DebtSqlRow & {
   member_display_name: string | null;
+  linked_user_id: string | null;
+  payments_enabled: number | null;
+  applied: string;
 };
 
 /** Signals broken local referential integrity, not an absent debt. */
@@ -38,7 +42,11 @@ export class SqliteDebtDetailsRepository {
           debt.collaboration_id,
           debt.agreed_revision,
           debt.version,
-          member.display_name AS member_display_name
+          member.display_name AS member_display_name,
+          member.linked_user_id,
+          (SELECT payments_enabled FROM sync_state WHERE owner_user_id = debt.owner_user_id) AS payments_enabled,
+          (SELECT json_group_array(amount) FROM payment_allocations
+           WHERE owner_user_id = debt.owner_user_id AND debt_id = debt.id) AS applied
         FROM debts AS debt
         LEFT JOIN members AS member
           ON member.owner_user_id = debt.owner_user_id
@@ -58,8 +66,14 @@ export class SqliteDebtDetailsRepository {
       throw new DebtMemberIntegrityError();
     }
 
+    const debt = mapDebtRow(row);
+    // Keep decimal strings intact. SQLite SUM would use floating point.
+    const applied: string[] = JSON.parse(row.applied ?? "[]");
     return {
-      debt: mapDebtRow(row),
+      debt,
+      remaining: applied.reduce(applyAmount, debt.money),
+      paymentsEnabled: row.payments_enabled === 1,
+      linked: !!row.linked_user_id,
       memberName: row.member_display_name,
     };
   }

@@ -4,7 +4,7 @@ import { openDatabase } from "@/src/data/sqlite/openDatabase";
 import { useAuth } from "@/src/features/auth/AuthProvider";
 
 import { subscribeToDataChanges } from "@/src/data/sqlite/dataChanges";
-import { SqliteDebtRepository } from "@/src/features/debts/data/SqliteDebtRepository";
+import { SqlitePaymentRepository } from "@/src/features/payments/data/SqlitePaymentRepository";
 import type { Debt } from "@/src/features/debts/model/Debt";
 import { useFocusEffect } from "expo-router";
 
@@ -30,9 +30,9 @@ export function useDebts() {
 
     try {
       const database = await openDatabase();
-      const repository = new SqliteDebtRepository(database);
+      const repository = new SqlitePaymentRepository(database);
 
-      const debts = await repository.getAllByOwner(ownerUserId);
+      const debts = await repository.debtsWithBalances(ownerUserId);
 
       setData(debts);
     } catch (error) {

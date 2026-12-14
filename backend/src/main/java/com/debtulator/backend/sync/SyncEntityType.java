@@ -10,7 +10,8 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public enum SyncEntityType {
     MEMBER("member"),
-    DEBT("debt");
+    DEBT("debt"),
+    PAYMENT("payment");
 
     private final String value;
 

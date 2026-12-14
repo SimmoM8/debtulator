@@ -223,7 +223,7 @@ public class DebtSyncHandler implements SyncEntityHandler {
                     SyncErrorCode.CURRENCY_NOT_SUPPORTED,
                     exception.getMessage()
             );
-            case MEMBER_LOCKED, INVALID_DIRECTION, INVALID_AMOUNT, INVALID_TITLE ->
+            case PAYMENTS_EXIST, MEMBER_LOCKED, INVALID_DIRECTION, INVALID_AMOUNT, INVALID_TITLE ->
                     SyncHandlerResult.rejected(
                             SyncErrorCode.INVALID_PAYLOAD,
                             exception.getMessage()

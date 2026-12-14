@@ -4,4 +4,7 @@ import type { Debt } from "./Debt";
 export type DebtDetails = {
   debt: Debt;
   memberName: string;
+  linked: boolean;
+  remaining: Debt["money"];
+  paymentsEnabled: boolean;
 };

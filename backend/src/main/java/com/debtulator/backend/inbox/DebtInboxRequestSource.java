@@ -18,8 +18,6 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class DebtInboxRequestSource implements InboxRequestSource {
 
-    private static final String ENTITY_TYPE = "debt";
-
     private final AgreementRepository agreementRepository;
     private final ProfileRepository profileRepository;
 
@@ -37,17 +35,17 @@ public class DebtInboxRequestSource implements InboxRequestSource {
         List<AgreementRequest> requests = switch (scope) {
             case NEEDS_ACTION -> agreementRepository.findPendingIncomingByEntity(
                     userId,
-                    ENTITY_TYPE,
+                    type().getValue(),
                     limit
             );
             case SENT -> agreementRepository.findPendingOutgoingByEntity(
                     userId,
-                    ENTITY_TYPE,
+                    type().getValue(),
                     limit
             );
             case HISTORY -> agreementRepository.findHistoryByEntity(
                     userId,
-                    ENTITY_TYPE,
+                    type().getValue(),
                     limit
             );
         };

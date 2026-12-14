@@ -13,6 +13,7 @@ import {
 import {
   debtToCreateSyncPayload, debtToUpdateSyncPayload,
 } from "@/src/features/debts/utils/debtMapper";
+import { correctPayments, type Correction } from "@/src/features/payments/operations/debtCorrection";
 import { SqliteMemberRepository } from "@/src/features/members/data/SqliteMemberRepository";
 
 import { SqliteDebtRepository } from "./SqliteDebtRepository";
@@ -32,6 +33,7 @@ export async function saveDebt(
   ownerUserId: string,
   input: DebtFields,
   before: Debt | null,
+  review?: Correction,
 ): Promise<void> {
   const money = createMoney(input.money.amount, input.money.currencyCode);
   if (!isPositiveMoney(money)) throw new Error("Debt amount must be greater than zero.");
@@ -71,25 +73,30 @@ export async function saveDebt(
       agreementStatus: nextAgreementStatus(before, fields, member.linkedUserId !== null),
     };
 
+    const corrections = before ? await correctPayments(tx, ownerUserId, before, fields, review, now) : [];
     await repository.save(debt);
     await new SqliteSyncStore(tx).enqueue({
       id: Crypto.randomUUID(), ownerUserId, entityType: "debt", entityId: debt.id,
       operation: "upsert", baseVersion: debt.version,
-      payload: before ? debtToUpdateSyncPayload(debt) : debtToCreateSyncPayload(debt),
+      payload: before ? { ...debtToUpdateSyncPayload(debt),
+        ...(corrections.length && { paymentCorrections: corrections }) } : debtToCreateSyncPayload(debt),
       createdAt: now,
     });
   });
 }
 
-export async function deleteDebt(db: SQLiteDatabase, ownerUserId: string, before: Debt) {
+export async function deleteDebt(db: SQLiteDatabase, ownerUserId: string, before: Debt, review?: Correction) {
   await db.withExclusiveTransactionAsync(async (tx) => {
     const repository = new SqliteDebtRepository(tx);
     await requireCurrent(repository, ownerUserId, before);
+    const now = new Date().toISOString();
+    const corrections = await correctPayments(tx, ownerUserId, before, null, review, now);
     await repository.delete(ownerUserId, before.id);
     await new SqliteSyncStore(tx).enqueue({
       id: Crypto.randomUUID(), ownerUserId, entityType: "debt", entityId: before.id,
-      operation: "delete", baseVersion: before.version, payload: null,
-      createdAt: new Date().toISOString(),
+      operation: corrections.length ? "upsert" : "delete", baseVersion: before.version,
+      payload: corrections.length ? { paymentCorrections: corrections, removeDebt: true } : null,
+      createdAt: now,
     });
   });
 }

@@ -3,7 +3,7 @@
 > **Document status:** Product requirements baseline  
 > **Purpose:** Define user-facing behaviour and product scope for Debtulator in a way that can guide product design, architecture, implementation, testing, and release planning.  
 > **Last updated:** 2026-09-18
-> **Implementation baseline:** Combined Mobile, Local-backend, and Remote implementation marks 37 stories `[PI]` and 3 stories `[FI]`; remaining stories are unimplemented or await complete end-to-end, integration, testing, or production requirements.
+> **Implementation baseline:** Combined Mobile, Local-backend, and Remote implementation marks 41 stories `[PI]` and 3 stories `[FI]`; remaining stories are unimplemented or await complete end-to-end, integration, testing, or production requirements.
 
 ---
 
@@ -181,7 +181,7 @@ A story must not be marked `[FI]` merely because a screen, route, database table
 
 Implementation status is evaluated per complete user story, not per individual technical component. A story with only some acceptance criteria satisfied should be `[PI]`, not `[FI]`.
 
-**Current baseline:** 37 stories are marked `[PI]` and 3 stories are marked `[FI]`. This baseline reconciles the latest Mobile and Remote implementation audits against the combined trunk candidate. Status remains story-level: partial technical infrastructure does not make a story fully implemented.
+**Current baseline:** 41 stories are marked `[PI]` and 3 stories are marked `[FI]`. This baseline reconciles the latest Mobile and Remote implementation audits against the combined trunk candidate. Status remains story-level: partial technical infrastructure does not make a story fully implemented.
 
 
 ## 4.10 Current Actor Coverage
@@ -948,7 +948,7 @@ History may include:
 
 **Actor:** Authenticated User  
 **Priority:** P0  
-**Implementation status:**
+**Implementation status:** [PI]
 
 **As an** **Authenticated User**,
 **I want** to record that some or all of a debt was paid outside Debtulator,  
@@ -968,13 +968,13 @@ History may include:
 
 **Actor:** Authenticated User  
 **Priority:** P1  
-**Implementation status:**
+**Implementation status:** [PI]
 
 **As an** **Authenticated User**,
 **I want** to record a payment involving a member without manually applying it to each debt,  
 **so that** I can reconcile our balance efficiently.
 
-The product should define clearly how a general payment is allocated across outstanding debts.
+Choose automatic, prioritised, proportional or custom allocation. Review the split before saving. Keep each currency separate and retain any excess as credit or a reverse debt.
 
 ---
 
@@ -982,7 +982,7 @@ The product should define clearly how a general payment is allocated across outs
 
 **Actor:** Authenticated User  
 **Priority:** P1  
-**Implementation status:**
+**Implementation status:** [PI]
 
 **As an** **Authenticated User**,
 **I want** to correct an incorrectly recorded payment,  
@@ -1008,7 +1008,7 @@ Corrections should remain auditable where appropriate.
 
 **Actor:** Authenticated User  
 **Priority:** P0  
-**Implementation status:**
+**Implementation status:** [PI]
 
 **As an** **Authenticated User**,
 **I want** to record that the remaining amount has been paid,  

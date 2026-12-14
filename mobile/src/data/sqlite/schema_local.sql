@@ -1,7 +1,7 @@
 -- Debtulator local SQLite schema
--- Effective schema version: 7
+-- Effective schema version: 10
 --
--- Consolidated end-state represented by migrateDatabase.ts after V1 -> V2 -> V3 -> V4 -> V5 -> V6 -> V7.
+-- Consolidated end-state represented by migrateDatabase.ts after V1 -> V2 -> V3 -> V4 -> V5 -> V6 -> V7 -> V8 -> V9 -> V10.
 -- This is a reference schema only; runtime upgrades must use migrateDatabase.ts.
 
 PRAGMA foreign_keys = ON;
@@ -90,10 +90,64 @@ CREATE INDEX debts_owner_due_date_idx
   ON debts(owner_user_id, due_date)
   WHERE due_date IS NOT NULL;
 
+CREATE UNIQUE INDEX debts_owner_id_unique ON debts(owner_user_id, id);
+
+CREATE TABLE payments (
+  owner_user_id TEXT NOT NULL,
+  id TEXT NOT NULL,
+  member_id TEXT NOT NULL,
+  direction TEXT NOT NULL CHECK (direction IN ('sent', 'received')),
+  currency_code TEXT NOT NULL REFERENCES currencies(code),
+  amount TEXT NOT NULL,
+  credit TEXT NOT NULL,
+  paid_on TEXT NOT NULL,
+  note TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL,
+  version INTEGER NOT NULL CHECK (version >= 0),
+  reverse_json TEXT,
+  PRIMARY KEY (owner_user_id, id),
+  FOREIGN KEY (owner_user_id, member_id) REFERENCES members(owner_user_id, id)
+);
+CREATE INDEX payments_member_idx ON payments(owner_user_id, member_id);
+
+CREATE TABLE payment_allocations (
+  owner_user_id TEXT NOT NULL,
+  payment_id TEXT NOT NULL,
+  debt_id TEXT NOT NULL,
+  amount TEXT NOT NULL,
+  PRIMARY KEY (owner_user_id, payment_id, debt_id),
+  FOREIGN KEY (owner_user_id, payment_id) REFERENCES payments(owner_user_id, id) ON DELETE CASCADE,
+  FOREIGN KEY (owner_user_id, debt_id) REFERENCES debts(owner_user_id, id)
+);
+CREATE INDEX payment_allocations_debt_idx ON payment_allocations(owner_user_id, debt_id);
+
+CREATE TABLE payment_recovery (
+  owner_user_id TEXT NOT NULL,
+  mutation_id TEXT NOT NULL,
+  summary TEXT NOT NULL,
+  changes_json TEXT NOT NULL,
+  revisions_json TEXT NOT NULL,
+  restored INTEGER NOT NULL DEFAULT 0,
+  dismissed INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (owner_user_id, mutation_id)
+);
+
+-- Snapshots survive replacing the active ledger during a bootstrap.
+CREATE TABLE payment_revisions (
+  owner_user_id TEXT NOT NULL,
+  payment_id TEXT NOT NULL,
+  version INTEGER NOT NULL,
+  recorded_at TEXT NOT NULL,
+  snapshot TEXT NOT NULL,
+  deleted INTEGER NOT NULL CHECK (deleted IN (0,1)),
+  PRIMARY KEY (owner_user_id, payment_id, version)
+);
+
 CREATE TABLE sync_outbox (
   id TEXT PRIMARY KEY NOT NULL,
   owner_user_id TEXT NOT NULL,
-  entity_type TEXT NOT NULL CHECK (entity_type IN ('member', 'debt')),
+  entity_type TEXT NOT NULL CHECK (entity_type IN ('member', 'debt', 'payment')),
   entity_id TEXT NOT NULL,
   operation TEXT NOT NULL CHECK (operation IN ('upsert', 'delete')),
   payload_json TEXT,
@@ -124,7 +178,8 @@ CREATE TABLE sync_state (
       AND last_remote_sequence NOT GLOB '*[^0-9]*'
     ),
   bootstrap_completed INTEGER NOT NULL DEFAULT 0
-    CHECK (bootstrap_completed IN (0, 1))
+    CHECK (bootstrap_completed IN (0, 1)),
+  payments_enabled INTEGER NOT NULL DEFAULT 0 CHECK (payments_enabled IN (0, 1))
 );
 
-PRAGMA user_version = 7;
+PRAGMA user_version = 11;

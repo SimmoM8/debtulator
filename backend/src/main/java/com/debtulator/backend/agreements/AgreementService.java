@@ -7,6 +7,8 @@ import com.debtulator.backend.debts.DebtMapper;
 import com.debtulator.backend.debts.DebtRepository;
 import com.debtulator.backend.members.Member;
 import com.debtulator.backend.members.MemberRepository;
+import com.debtulator.backend.payments.PaymentAgreements;
+import com.debtulator.backend.payments.PaymentRepository;
 import com.debtulator.backend.realtime.RealtimeEventPublisher;
 import com.debtulator.backend.realtime.RealtimeEventTypes;
 import com.debtulator.backend.sync.SyncChangeCommand;
@@ -32,6 +34,8 @@ public class AgreementService {
     private static final int MAX_REQUESTS = 100;
     private static final String DEBT = "debt";
 
+    private final PaymentRepository paymentRepository;
+    private final PaymentAgreements paymentAgreements;
     private final AgreementRepository agreementRepository;
     private final AgreementMapper agreementMapper;
     private final DebtCollaborationRepository collaborationRepository;
@@ -222,6 +226,37 @@ public class AgreementService {
         return projection;
     }
 
+    @Transactional(propagation = Propagation.MANDATORY)
+    public void replacePaymentProposal(UUID owner, UUID id, AgreementRequest proposal, Instant now) {
+        for (var previous : agreementRepository.supersedePendingForEntity(owner, "payment", id, now)) {
+            publishUpdated(previous, "superseded", previous.targetUserId());
+        }
+        if (proposal != null) {
+            agreementRepository.insert(proposal);
+            publishCreated(proposal);
+        }
+    }
+
+    @Transactional
+    public AgreementRequestResponse acceptPaymentMatch(UUID target, UUID requestId, UUID match) {
+        var request = agreementRepository.findForTarget(requestId, target).orElseThrow(this::notFound);
+        if (!"payment".equals(request.entityType())) throw notFound();
+        return resolvePayment(request, "accepted", match);
+    }
+
+    private AgreementRequestResponse resolvePayment(AgreementRequest preview, String status, UUID match) {
+        UUID target = preview.targetUserId();
+        var request = agreementRepository.findForTargetUpdate(preview.id(), target).orElseThrow(this::notFound);
+        if (status.equals(request.status())) return agreementMapper.toResponse(request, target);
+        requirePending(request);
+        Instant now = clock.instant();
+        if ("accepted".equals(status)) paymentAgreements.apply(request, now, match);
+        if (match != null) replacePaymentProposal(target, match, null, now);
+        agreementRepository.updateStatus(request.id(), status, now);
+        publishUpdated(request, status, request.requesterUserId());
+        return agreementMapper.toResponse(withStatus(request, status, now), target);
+    }
+
     @Transactional(noRollbackFor = AgreementException.class)
     public AgreementRequestResponse accept(UUID targetUserId, UUID requestId) {
         AgreementRequest preview = agreementRepository
@@ -232,6 +267,7 @@ public class AgreementService {
             return agreementMapper.toResponse(preview, targetUserId);
         }
         requirePending(preview);
+        if ("payment".equals(preview.entityType())) return resolvePayment(preview, "accepted", null);
 
         Debt lockedDebt = lockDebtForProposal(preview);
 
@@ -272,6 +308,7 @@ public class AgreementService {
             return agreementMapper.toResponse(preview, targetUserId);
         }
         requirePending(preview);
+        if ("payment".equals(preview.entityType())) return resolvePayment(preview, "rejected", null);
 
         Debt lockedDebt = lockDebtForProposal(preview);
 
@@ -327,6 +364,10 @@ public class AgreementService {
 
         Instant resolvedAt = Instant.now(clock);
         agreementRepository.updateStatus(request.id(), "cancelled", resolvedAt);
+        if (!DEBT.equals(request.entityType())) {
+            publishUpdated(request, "cancelled", request.targetUserId());
+            return;
+        }
 
         Debt debt = debtRepository
                 .findForUpdate(request.entityId(), requesterUserId)
@@ -356,6 +397,10 @@ public class AgreementService {
                         secondUserId
                 )) {
             agreementRepository.updateStatus(request.id(), "cancelled", now);
+            if (!DEBT.equals(request.entityType())) {
+                publishUpdated(request, "cancelled", request.targetUserId());
+                continue;
+            }
 
             Debt debt = debtRepository
                     .findForUpdate(request.entityId(), request.requesterUserId())
@@ -481,6 +526,12 @@ public class AgreementService {
 
         long nextRevision = collaboration.agreedRevision() + 1;
         boolean deleted = "delete".equals(request.action());
+        boolean affectsPayments = deleted || !targetDebt.getDirection().equals(invertDirection(requesterDebt.getDirection()))
+                || paymentRepository.exceeds(request.targetUserId(), targetDebtId, requesterDebt.getAmount())
+                || !targetDebt.getCurrency().equals(requesterDebt.getCurrency());
+        if (affectsPayments && paymentRepository.hasAllocations(request.targetUserId(), targetDebtId)) {
+            throw stale();
+        }
 
         if (deleted) {
             if (targetDebt.getDeletedAt() == null) {
@@ -612,6 +663,10 @@ public class AgreementService {
                         acceptedRequestId,
                         resolvedAt
                 )) {
+            if (!DEBT.equals(stale.entityType())) {
+                publishUpdated(stale, "superseded", stale.targetUserId());
+                continue;
+            }
             Debt staleDebt = debtRepository
                     .findForUpdate(stale.entityId(), stale.requesterUserId())
                     .orElse(null);
@@ -712,7 +767,7 @@ public class AgreementService {
             UUID counterpartyUserId
     ) {
         return Map.of(
-                "requestType", "debt",
+                "requestType", request.entityType(),
                 "requestId", request.id().toString(),
                 "action", request.action(),
                 "counterpartyName", agreementRepository.profileLabel(counterpartyUserId),

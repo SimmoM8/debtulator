@@ -51,6 +51,8 @@ function DebtModalNavigator() {
         }}
       />
 
+      <Stack.Screen name="payment" options={{ title: "Record payment" }} />
+      <Stack.Screen name="payments" options={{ title: "Manage payments" }} />
       <Stack.Screen name="edit" options={{ title: "Edit Debt" }} />
 
       <Stack.Screen
