@@ -92,6 +92,7 @@ export async function createSchema(db: SQLiteDatabase): Promise<void> {
       due_date TEXT,
       created_at TEXT NOT NULL,
       updated_at TEXT NOT NULL,
+      deleted_at TEXT,
       agreement_status TEXT NOT NULL DEFAULT 'private'
         CHECK (agreement_status IN ('private', 'pending', 'agreed', 'disagreed')),
       collaboration_id TEXT,

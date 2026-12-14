@@ -1,7 +1,7 @@
 -- Debtulator local SQLite schema
--- Effective schema version: 6
+-- Effective schema version: 7
 --
--- Consolidated end-state represented by migrateDatabase.ts after V1 -> V2 -> V3 -> V4 -> V5 -> V6.
+-- Consolidated end-state represented by migrateDatabase.ts after V1 -> V2 -> V3 -> V4 -> V5 -> V6 -> V7.
 -- This is a reference schema only; runtime upgrades must use migrateDatabase.ts.
 
 PRAGMA foreign_keys = ON;
@@ -65,6 +65,7 @@ CREATE TABLE debts (
   due_date TEXT,
   created_at TEXT NOT NULL,
   updated_at TEXT NOT NULL,
+  deleted_at TEXT,
   agreement_status TEXT NOT NULL DEFAULT 'private'
     CHECK (agreement_status IN ('private', 'pending', 'agreed', 'disagreed')),
   collaboration_id TEXT,
@@ -126,4 +127,4 @@ CREATE TABLE sync_state (
     CHECK (bootstrap_completed IN (0, 1))
 );
 
-PRAGMA user_version = 6;
+PRAGMA user_version = 7;

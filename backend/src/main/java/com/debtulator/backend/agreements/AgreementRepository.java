@@ -23,6 +23,30 @@ public class AgreementRepository {
     private final JdbcTemplate jdbcTemplate;
     private final ObjectMapper objectMapper;
 
+    // A personal rename advances the owner's row version only. Keep the
+    // pending request ID, its payload and the agreed revision unchanged.
+    public void advancePrivateVersion(UUID ownerId, UUID debtId, long previous, long version, Instant now) {
+        jdbcTemplate.update("""
+                update public.agreement_requests set entity_version = ?
+                where requester_user_id = ? and entity_type = 'debt' and entity_id = ?
+                  and status = 'pending' and entity_version = ?
+                """, version, ownerId, debtId, previous);
+        jdbcTemplate.update("""
+                update public.agreement_entity_states set entity_version = ?, updated_at = ?
+                where owner_user_id = ? and entity_type = 'debt' and entity_id = ?
+                """, version, timestamp(now), ownerId, debtId);
+    }
+
+    public Optional<String> previousSharedTitle(UUID ownerId, UUID debtId, UUID targetId) {
+        return jdbcTemplate.query("""
+                select payload ->> 'title' from public.agreement_requests
+                where requester_user_id = ? and entity_type = 'debt' and entity_id = ?
+                  and target_user_id = ? and action = 'create'
+                order by created_at desc limit 1
+                """, (rs, row) -> rs.getString(1), ownerId, debtId, targetId)
+                .stream().findFirst();
+    }
+
     public List<AgreementRequest> supersedePendingForEntity(
             UUID requesterUserId,
             String entityType,

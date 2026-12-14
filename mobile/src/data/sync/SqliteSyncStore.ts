@@ -102,6 +102,12 @@ export class SqliteSyncStore {
         FROM sync_outbox
         WHERE owner_user_id = ?
           AND status = 'pending'
+          AND (entity_type <> 'debt' OR NOT EXISTS (
+            SELECT 1 FROM sync_outbox AS blocked
+            WHERE blocked.owner_user_id = sync_outbox.owner_user_id
+              AND blocked.entity_type = 'debt' AND blocked.entity_id = sync_outbox.entity_id
+              AND blocked.status IN ('conflict', 'rejected')
+          ))
         ORDER BY
           CASE
             WHEN operation = 'upsert' AND entity_type = 'member' THEN 1
@@ -111,7 +117,7 @@ export class SqliteSyncStore {
             ELSE 5
           END,
           created_at ASC,
-          id ASC
+          rowid ASC
         LIMIT ?
       `,
       [ownerUserId, limit],
@@ -337,9 +343,30 @@ export class SqliteSyncStore {
               AND other.entity_type = sync_outbox.entity_type
               AND other.entity_id = sync_outbox.entity_id
               AND other.id <> sync_outbox.id
+              AND (other.status <> 'pending' OR other.attempt_count > 0
+                   OR other.rowid < sync_outbox.rowid)
           )
       `,
       [Crypto.randomUUID(), serverVersion, ownerUserId, mutationId],
+    );
+    return result.changes === 1;
+  }
+
+  /** Run in the same transaction as restoring the reviewed server snapshot. */
+  async withdrawStaleDeletion(ownerUserId: string, debtId: string, mutationId: string) {
+    const result = await this.db.runAsync(
+      `DELETE FROM sync_outbox
+       WHERE owner_user_id = ? AND entity_id = ? AND id = ?
+         AND entity_type = 'debt' AND operation = 'delete'
+         AND status = 'conflict' AND last_error_code = 'VERSION_CONFLICT'
+         AND base_version IS NOT NULL AND payload_json IS NULL
+         AND NOT EXISTS (
+           SELECT 1 FROM sync_outbox AS other
+           WHERE other.owner_user_id = sync_outbox.owner_user_id
+             AND other.entity_type = 'debt' AND other.entity_id = sync_outbox.entity_id
+             AND other.id <> sync_outbox.id
+         )`,
+      [ownerUserId, debtId, mutationId],
     );
     return result.changes === 1;
   }

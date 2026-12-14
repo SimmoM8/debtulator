@@ -55,13 +55,13 @@ public class DebtMapper {
         return payload;
     }
 
-    public Map<String, Object> toAgreementPayload(Debt debt) {
+    public Map<String, Object> toAgreementPayload(Debt debt, String sharedTitle) {
         Map<String, Object> payload = new LinkedHashMap<>();
         payload.put("memberId", debt.getMemberId().toString());
         payload.put("direction", debt.getDirection());
         payload.put("amount", formatAmount(debt.getAmount()));
         payload.put("currency", debt.getCurrency());
-        payload.put("title", debt.getTitle());
+        payload.put("title", sharedTitle);
         payload.put(
                 "dueDate",
                 debt.getDueDate() != null

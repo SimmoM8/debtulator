@@ -1,5 +1,5 @@
-import { Stack, useLocalSearchParams } from "expo-router";
-import { StyleSheet, Text, View } from "react-native";
+import { router, Stack, useLocalSearchParams } from "expo-router";
+import { Alert, StyleSheet, Text, View } from "react-native";
 
 import { SolidScreen } from "@/src/components/layout";
 import {
@@ -7,9 +7,13 @@ import {
   GroupedListRow,
   GroupedListSection,
 } from "@/src/components/lists/GroupedList";
+import { toolbarIcons } from "@/src/components/navigation/toolbarIcons";
 import { ListState } from "@/src/components/states/ListState";
 import { DebtDetailsHeader } from "@/src/features/debts/components/DebtDetailsHeader";
 import { useDebtDetails } from "@/src/features/debts/hooks/useDebtDetails";
+import { useDebtMutation } from "@/src/features/debts/hooks/useDebtMutation";
+import { hasApprovedMember } from "@/src/features/debts/model/debtEdit";
+import { openEditDebt } from "@/src/features/debts/operations/openEditDebt";
 import type { DebtDetails } from "@/src/features/debts/model/DebtDetails";
 import {
   debtAgreementDescription,
@@ -24,6 +28,35 @@ export function DebtDetailsScreen() {
   const params = useLocalSearchParams<{ debtId?: string }>();
   const debtId = typeof params.debtId === "string" ? params.debtId : null;
   const { state, refresh } = useDebtDetails(debtId);
+  const { commit, isSaving } = useDebtMutation();
+
+  function confirmDelete({ debt, memberName }: DebtDetails) {
+    const effect = hasApprovedMember(debt)
+      ? `If still linked, ${memberName} will receive a cancellation request. Their debt stays until they accept.`
+      : debt.agreementStatus === "pending"
+        ? "The pending request will be withdrawn."
+        : "This removes the debt from your ledger.";
+    Alert.alert(
+      `Delete “${displayDebtTitle(debt.title)}”?`,
+      `${effect} No payment will be recorded.`,
+      [
+        { text: "Cancel", style: "cancel" },
+        {
+          text: "Delete", style: "destructive",
+          onPress: async () => {
+            try {
+              await commit({ action: "delete", before: debt });
+              if (router.canGoBack()) router.back();
+              else router.replace("/(main)/(tabs)/debts");
+            } catch (error) {
+              Alert.alert("Couldn’t delete debt",
+                error instanceof Error ? error.message : "Try again.");
+            }
+          },
+        },
+      ],
+    );
+  }
 
   return (
     <>
@@ -32,6 +65,26 @@ export function DebtDetailsScreen() {
           title: state.status === "ready" ? displayDebtTitle(state.details.debt.title) : "Debt",
         }}
       />
+
+      {state.status === "ready" && (
+        <Stack.Toolbar placement="right">
+          <Stack.Toolbar.Menu icon={toolbarIcons.ellipsis}>
+            <Stack.Toolbar.MenuAction
+              disabled={isSaving}
+              onPress={() => openEditDebt(state.details.debt.id)}
+            >
+              Edit debt
+            </Stack.Toolbar.MenuAction>
+            <Stack.Toolbar.MenuAction
+              destructive
+              disabled={isSaving}
+              onPress={() => confirmDelete(state.details)}
+            >
+              Delete debt
+            </Stack.Toolbar.MenuAction>
+          </Stack.Toolbar.Menu>
+        </Stack.Toolbar>
+      )}
 
       <SolidScreen>
         {state.status === "ready" ? (

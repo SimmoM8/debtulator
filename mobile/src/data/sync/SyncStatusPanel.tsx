@@ -10,13 +10,17 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import type { BackendClient } from "@/src/data/backend/BackendClient";
+import { emitDataChanged } from "@/src/data/sqlite/dataChanges";
 import { openDatabase } from "@/src/data/sqlite/openDatabase";
+import { SqliteDebtRepository } from "@/src/features/debts/data/SqliteDebtRepository";
+import { syncPayloadToDebt } from "@/src/features/debts/utils/debtMapper";
 import { spacing, useAppTheme } from "@/src/theme";
 
 import { BackendSyncGateway } from "./BackendSyncGateway";
 import { SqliteSyncStore } from "./SqliteSyncStore";
 import {
   canReviewDebtConflict,
+  canWithdrawDebtDeletion,
   describeDebtValues,
   findServerDebt,
 } from "./syncConflictResolution";
@@ -37,6 +41,10 @@ type QueueState = {
 };
 
 const EMPTY_QUEUE: QueueState = { pending: 0, failedPending: 0, blocked: [] };
+
+function canCompare(mutation: SyncMutation) {
+  return canReviewDebtConflict(mutation) || canWithdrawDebtDeletion(mutation);
+}
 
 export function SyncStatusPanel({ ownerUserId, backend, error, revision, onRetry }: Props) {
   const theme = useAppTheme();
@@ -81,7 +89,7 @@ export function SyncStatusPanel({ ownerUserId, backend, error, revision, onRetry
     setSelected(mutation);
     setServerDebt(null);
     setReviewError(null);
-    if (!backend || !canReviewDebtConflict(mutation)) return;
+    if (!backend || !canCompare(mutation)) return;
 
     setLoadingReview(true);
     try {
@@ -98,8 +106,8 @@ export function SyncStatusPanel({ ownerUserId, backend, error, revision, onRetry
     }
   }
 
-  async function retryWithLocalValues() {
-    if (!selected || !serverDebt || !backend || !canReviewDebtConflict(selected)) return;
+  async function resolveReviewedChange() {
+    if (!selected || !serverDebt || !backend || !canCompare(selected)) return;
 
     setLoadingReview(true);
     try {
@@ -113,18 +121,28 @@ export function SyncStatusPanel({ ownerUserId, backend, error, revision, onRetry
         return;
       }
       const db = await openDatabase();
-      const retry = { requeued: false };
+      const resolution = { applied: false };
       await db.withExclusiveTransactionAsync(async (tx) => {
-        retry.requeued = await new SqliteSyncStore(tx).requeueReviewedDebtConflict(
+        const store = new SqliteSyncStore(tx);
+        if (canWithdrawDebtDeletion(selected)) {
+          const debt = syncPayloadToDebt(current.payload);
+          if (debt.id !== selected.entityId || debt.ownerUserId !== ownerUserId ||
+              debt.version !== current.version) return;
+          resolution.applied = await store.withdrawStaleDeletion(ownerUserId, debt.id, selected.id);
+          if (resolution.applied) await new SqliteDebtRepository(tx).save(debt);
+          return;
+        }
+        resolution.applied = await store.requeueReviewedDebtConflict(
           ownerUserId,
           selected.id,
           current.version,
         );
       });
-      if (!retry.requeued) {
+      if (!resolution.applied) {
         setReviewError("This change is no longer eligible for retry. Refresh and review the latest state.");
         return;
       }
+      if (canWithdrawDebtDeletion(selected)) emitDataChanged("debts");
       setSelected(null);
       await onRetry();
       await refresh();
@@ -135,13 +153,24 @@ export function SyncStatusPanel({ ownerUserId, backend, error, revision, onRetry
     }
   }
 
-  function confirmUseLocal() {
+  function confirmResolution() {
+    if (selected && canWithdrawDebtDeletion(selected)) {
+      Alert.alert(
+        "Keep the updated debt?",
+        "This cancels your unsent deletion and restores the server version shown here. You can review it again before deleting.",
+        [
+          { text: "Cancel", style: "cancel" },
+          { text: "Keep debt", onPress: () => { void resolveReviewedChange(); } },
+        ],
+      );
+      return;
+    }
     Alert.alert(
       "Use your local debt values?",
       "This will propose your local amount and details against the latest server version. It can replace a newer server edit in your private ledger. Linked members must still accept the new proposal. Continue only after comparing both versions.",
       [
         { text: "Cancel", style: "cancel" },
-        { text: "Use my values", onPress: () => { void retryWithLocalValues(); } },
+        { text: "Use my values", onPress: () => { void resolveReviewedChange(); } },
       ],
     );
   }
@@ -188,7 +217,9 @@ export function SyncStatusPanel({ ownerUserId, backend, error, revision, onRetry
                 <Text selectable style={{ color: theme.colors.text }}>
                   {selected.entityType === "debt" && selected.payloadJson
                     ? describeSavedDebt(selected.payloadJson)
-                    : selected.lastError ?? "This change requires attention."}
+                    : canWithdrawDebtDeletion(selected)
+                      ? "You deleted this debt, but its details changed on another device."
+                      : selected.lastError ?? "This change requires attention."}
                 </Text>
                 {loadingReview ? <Text style={{ color: theme.colors.secondaryText }}>Checking server version…</Text> : null}
                 {serverDebt ? (
@@ -200,12 +231,12 @@ export function SyncStatusPanel({ ownerUserId, backend, error, revision, onRetry
                   </>
                 ) : null}
                 {reviewError ? <Text style={{ color: theme.colors.text }}>{reviewError}</Text> : null}
-                {serverDebt && canReviewDebtConflict(selected) && !loadingReview ? (
-                  <Pressable accessibilityRole="button" onPress={confirmUseLocal} style={styles.item}>
-                    <Text style={{ color: theme.colors.text }}>Use my local values after review</Text>
+                {serverDebt && canCompare(selected) && !loadingReview ? (
+                  <Pressable accessibilityRole="button" onPress={confirmResolution} style={styles.item}>
+                    <Text style={{ color: theme.colors.text }}>{canWithdrawDebtDeletion(selected) ? "Keep updated debt and cancel deletion" : "Use my local values after review"}</Text>
                   </Pressable>
                 ) : null}
-                {!serverDebt && canReviewDebtConflict(selected) && !loadingReview ? (
+                {!serverDebt && canCompare(selected) && !loadingReview ? (
                   <Pressable accessibilityRole="button" onPress={() => { void review(selected); }} style={styles.item}>
                     <Text style={{ color: theme.colors.text }}>Reload server version</Text>
                   </Pressable>

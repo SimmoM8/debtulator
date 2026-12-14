@@ -22,18 +22,21 @@ import {
   StyleSheet,
   Text,
   TextInput,
+  useWindowDimensions,
   View,
 } from "react-native";
 
 import { SegmentedControl } from "@/src/components/controls";
 import { toolbarIcons } from "@/src/components/navigation/toolbarIcons";
+import { createMoney, formatMoney } from "@/src/features/currencies/utils/money";
 import { useCurrencyCatalogue } from "@/src/features/currencies/hooks/useCurrencyCatalogue";
 import type { Currency } from "@/src/features/currencies/model/Currency";
 import { SelectedMemberCard } from "@/src/features/debts/components/SelectedMemberCard";
 import type { DebtDirection } from "@/src/features/debts/model/Debt";
-import { useNewDebt } from "@/src/features/debts/state/NewDebtProvider";
+import { hasApprovedMember, nextAgreementStatus, sameTerms } from "@/src/features/debts/model/debtEdit";
+import { useDebtForm } from "@/src/features/debts/state/DebtFormProvider";
 import { useMembers } from "@/src/features/members/hooks/useMembers";
-import { formatDate, startOfToday } from "@/src/lib/dates";
+import { formatDate, startOfToday, toDateString } from "@/src/lib/dates";
 import { NativeThemeHost, textStyles, useAppTheme } from "@/src/theme";
 
 const DIRECTION_OPTIONS = [
@@ -48,16 +51,18 @@ const LATEST_ALLOWED_DUE_DATE = new Date(
   Date.now() + 5 * 365 * 24 * 60 * 60 * 1000,
 );
 
-export function NewDebtScreen() {
+export function DebtFormScreen() {
   const theme = useAppTheme();
-  const draft = useNewDebt();
-  const { currency, setCurrency, setMemberId } = draft;
+  const draft = useDebtForm();
+  const { currency, setCurrency, setMemberId, original } = draft;
+  const locked = original && hasApprovedMember(original);
+  const saveLabel = draft.isSaving ? "Saving debt" : original ? "Save debt" : "Create debt";
   const members = useMembers();
   const currencyCatalogue = useCurrencyCatalogue();
 
   const currencies = useMemo(
-    () => currencyCatalogue.data.filter((item) => item.enabled),
-    [currencyCatalogue.data],
+    () => currencyCatalogue.data.filter((item) => item.enabled || item.code === original?.money.currencyCode),
+    [currencyCatalogue.data, original],
   );
 
   const { memberId: initialMemberId } = useLocalSearchParams<{
@@ -74,20 +79,24 @@ export function NewDebtScreen() {
     [currencies, currency],
   );
 
-  const styles = useMemo(() => createStyles(theme.colors), [theme.colors]);
+  // Leave room for the due-date controls above the decimal keypad on short phones.
+  const compact = useWindowDimensions().height < 780;
+  const styles = useMemo(() => createStyles(theme.colors, compact), [theme.colors, compact]);
   const amountInputRef = useRef<TextInput>(null);
+  const currencyReady = selectedCurrency !== null;
   const hasAppliedInitialMemberRef = useRef(false);
   const [showAndroidDatePicker, setShowAndroidDatePicker] = useState(false);
   const [showAndroidCurrencyMenu, setShowAndroidCurrencyMenu] = useState(false);
 
   useEffect(() => {
     if (
+      !original &&
       currencies.length > 0 &&
       !currencies.some((item) => item.code === currency)
     ) {
       setCurrency(currencies[0].code);
     }
-  }, [currencies, currency, setCurrency]);
+  }, [currencies, currency, original, setCurrency]);
 
   useEffect(() => {
     if (hasAppliedInitialMemberRef.current) {
@@ -96,17 +105,18 @@ export function NewDebtScreen() {
 
     hasAppliedInitialMemberRef.current = true;
 
-    if (typeof initialMemberId === "string" && initialMemberId.length > 0) {
+    if (!original && typeof initialMemberId === "string" && initialMemberId.length > 0) {
       setMemberId(initialMemberId);
     }
-  }, [initialMemberId, setMemberId]);
+  }, [initialMemberId, original, setMemberId]);
 
   useFocusEffect(
     useCallback(() => {
+      if (!currencyReady) return;
       const frame = requestAnimationFrame(() => amountInputRef.current?.focus());
 
       return () => cancelAnimationFrame(frame);
-    }, []),
+    }, [currencyReady]),
   );
 
   function focusAmount() {
@@ -162,7 +172,7 @@ export function NewDebtScreen() {
   }
 
   function changeMember() {
-    if (draft.isCreating) {
+    if (draft.isSaving) {
       return;
     }
 
@@ -173,27 +183,58 @@ export function NewDebtScreen() {
   }
 
   function cancel() {
-    if (draft.isCreating) {
+    if (draft.isSaving) {
       return;
     }
 
-    draft.reset();
+    if (!original) draft.reset();
     router.dismiss();
   }
 
-  async function create() {
-    if (!draft.canCreate) {
+  function submit() {
+    if (!draft.canSave || !selectedMember) return;
+    if (!original) return void save();
+
+    const fields = {
+      memberId: draft.memberId,
+      direction: draft.direction,
+      money: createMoney(draft.amount, currency),
+      title: draft.title,
+      dueDate: draft.hasDueDate ? toDateString(draft.dueDate) : null,
+    };
+    if (sameTerms(original, fields)) return void save();
+    const memberChanged = original.memberId !== draft.memberId;
+    const pending = nextAgreementStatus(original, fields, !!selectedMember.linkedUserId) === "pending";
+    const changes = [
+      memberChanged && `Move this debt to ${selectedMember.displayName}.`,
+      original.direction !== draft.direction &&
+        (draft.direction === "you_owe" ? "You will owe them." : "They will owe you."),
+      (original.money.amount !== fields.money.amount || original.money.currencyCode !== currency) &&
+        `${formatMoney(original.money)} → ${formatMoney(fields.money)}`,
+      original.dueDate !== fields.dueDate &&
+        `Due date: ${original.dueDate ?? "None"} → ${fields.dueDate ?? "None"}`,
+      original.agreementStatus === "pending" && "The previous request will be withdrawn.",
+      pending && "Your ledger changes immediately. Shared changes require approval.",
+    ];
+    Alert.alert("Save debt changes?", changes.filter(Boolean).join("\n"), [
+      { text: "Cancel", style: "cancel" },
+      { text: "Save", onPress: () => void save() },
+    ]);
+  }
+
+  async function save() {
+    if (!draft.canSave) {
       return;
     }
 
     try {
-      await draft.create();
-      draft.reset();
+      await draft.save();
+      if (!original) draft.reset();
       router.dismiss();
     } catch (error) {
-      console.error("Failed to create debt", error);
+      console.error("Failed to save debt", error);
       Alert.alert(
-        "Couldn’t create debt",
+        "Couldn’t save debt",
         error instanceof Error
           ? error.message
           : "Your debt wasn’t saved. Your entered details have been kept so you can try again.",
@@ -206,8 +247,8 @@ export function NewDebtScreen() {
       <Stack.Toolbar placement="left">
         <Stack.Toolbar.Button
           icon={toolbarIcons.close}
-          accessibilityLabel="Cancel new debt"
-          disabled={draft.isCreating}
+          accessibilityLabel="Cancel debt form"
+          disabled={draft.isSaving}
           onPress={cancel}
         />
       </Stack.Toolbar>
@@ -215,18 +256,18 @@ export function NewDebtScreen() {
       <Stack.Toolbar placement="right">
         {Platform.OS === "ios" ? (
           <Stack.Toolbar.Button
-            accessibilityLabel={draft.isCreating ? "Creating debt" : "Create debt"}
-            disabled={!draft.canCreate || currencies.length === 0}
-            onPress={() => void create()}
+            accessibilityLabel={saveLabel}
+            disabled={!draft.canSave || !selectedMember || !selectedCurrency}
+            onPress={submit}
           >
-            {draft.isCreating ? "Creating…" : "Create"}
+            {draft.isSaving ? "Saving…" : original ? "Save" : "Create"}
           </Stack.Toolbar.Button>
         ) : (
           <Stack.Toolbar.Button
             icon={toolbarIcons.check}
-            accessibilityLabel={draft.isCreating ? "Creating debt" : "Create debt"}
-            disabled={!draft.canCreate || currencies.length === 0}
-            onPress={() => void create()}
+            accessibilityLabel={saveLabel}
+            disabled={!draft.canSave || !selectedMember || !selectedCurrency}
+            onPress={submit}
           />
         )}
       </Stack.Toolbar>
@@ -243,10 +284,21 @@ export function NewDebtScreen() {
           />
 
           <View style={styles.memberSection}>
-            <SelectedMemberCard
-              memberName={selectedMember?.displayName ?? "Select Member"}
-              onPress={changeMember}
-            />
+            {locked ? (
+              <View style={{ alignItems: "center" }}>
+                <Text style={{ ...textStyles.headline, color: theme.colors.text }}>
+                  {selectedMember?.displayName}
+                </Text>
+                <Text style={{ ...textStyles.caption, color: theme.colors.secondaryText }}>
+                  You can’t change who this approved debt is with.
+                </Text>
+              </View>
+            ) : (
+              <SelectedMemberCard
+                memberName={selectedMember?.displayName ?? "Select Member"}
+                onPress={changeMember}
+              />
+            )}
           </View>
 
           <View style={styles.titleRow}>
@@ -259,8 +311,8 @@ export function NewDebtScreen() {
               placeholder="Debt name (optional)"
               placeholderTextColor={theme.colors.placeholder}
               selectionColor={theme.colors.controlTint}
-              maxLength={80}
-              editable={!draft.isCreating}
+              maxLength={original ? 120 : 80}
+              editable={!draft.isSaving}
               style={styles.titleInput}
             />
           </View>
@@ -277,7 +329,7 @@ export function NewDebtScreen() {
                 placeholderTextColor={theme.colors.placeholder}
                 selectionColor={theme.colors.controlTint}
                 maxLength={39}
-                editable={!draft.isCreating && selectedCurrency !== null}
+                editable={!draft.isSaving && currencyReady}
                 style={styles.amountInput}
               />
 
@@ -320,7 +372,7 @@ export function NewDebtScreen() {
                       value={draft.dueDate}
                       mode="date"
                       display="compact"
-                      minimumDate={startOfToday()}
+                      minimumDate={draft.dueDate < startOfToday() ? draft.dueDate : startOfToday()}
                       accentColor={theme.colors.controlTint}
                       themeVariant={theme.scheme}
                       onValueChange={(_, value) => changeDate(value)}
@@ -349,7 +401,7 @@ export function NewDebtScreen() {
             <AndroidDatePickerDialog
               initialDate={draft.dueDate.toISOString()}
               selectableDates={{
-                start: startOfToday(),
+                start: draft.dueDate < startOfToday() ? draft.dueDate : startOfToday(),
                 end: LATEST_ALLOWED_DUE_DATE,
               }}
               color={theme.colors.controlTint}
@@ -414,7 +466,7 @@ function AndroidCurrencySelector({
   );
 }
 
-function createStyles(colors: ReturnType<typeof useAppTheme>["colors"]) {
+function createStyles(colors: ReturnType<typeof useAppTheme>["colors"], compact: boolean) {
   return StyleSheet.create({
     root: {
       flex: 1,
@@ -423,14 +475,14 @@ function createStyles(colors: ReturnType<typeof useAppTheme>["colors"]) {
     content: {
       flex: 1,
       paddingHorizontal: 20,
-      paddingTop: 18,
+      paddingTop: compact ? 8 : 18,
     },
     memberSection: {
-      marginTop: 16,
+      marginTop: compact ? 10 : 16,
     },
     titleRow: {
-      height: 58,
-      marginTop: 10,
+      height: compact ? 48 : 58,
+      marginTop: compact ? 4 : 10,
       justifyContent: "center",
     },
     titleInput: {
@@ -444,10 +496,10 @@ function createStyles(colors: ReturnType<typeof useAppTheme>["colors"]) {
     },
     amountSection: {
       alignItems: "center",
-      marginTop: 18,
+      marginTop: compact ? 2 : 18,
     },
     amountRow: {
-      height: 96,
+      height: compact ? 72 : 96,
       flexDirection: "row",
       alignItems: "center",
       justifyContent: "center",
@@ -455,10 +507,10 @@ function createStyles(colors: ReturnType<typeof useAppTheme>["colors"]) {
     amountInput: {
       minWidth: 110,
       maxWidth: 250,
-      height: 88,
+      height: compact ? 68 : 88,
       paddingHorizontal: 0,
       paddingVertical: 0,
-      fontSize: 62,
+      fontSize: compact ? 48 : 62,
       fontWeight: "400",
       color: colors.text,
       textAlign: "right",
@@ -470,7 +522,7 @@ function createStyles(colors: ReturnType<typeof useAppTheme>["colors"]) {
       justifyContent: "center",
     },
     dueDateRow: {
-      height: 60,
+      height: compact ? 50 : 60,
       flexDirection: "row",
       alignItems: "center",
       marginTop: 4,

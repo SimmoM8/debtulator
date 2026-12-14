@@ -28,7 +28,7 @@ export class SqliteDebtRepository implements DebtRepository {
           agreed_revision,
           version
         FROM debts
-        WHERE owner_user_id = ?
+        WHERE owner_user_id = ? AND deleted_at IS NULL
         ORDER BY created_at DESC
       `,
       [ownerUserId],
@@ -56,7 +56,7 @@ export class SqliteDebtRepository implements DebtRepository {
           agreed_revision,
           version
         FROM debts
-        WHERE owner_user_id = ?
+        WHERE owner_user_id = ? AND deleted_at IS NULL
           AND id = ?
         LIMIT 1
       `,
@@ -88,6 +88,7 @@ export class SqliteDebtRepository implements DebtRepository {
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 
         ON CONFLICT(id) DO UPDATE SET
+          deleted_at = NULL,
           member_id = excluded.member_id,
           direction = excluded.direction,
           amount = excluded.amount,
@@ -134,8 +135,8 @@ export class SqliteDebtRepository implements DebtRepository {
 
   async delete(ownerUserId: string, debtId: string): Promise<void> {
     await this.db.runAsync(
-      `DELETE FROM debts WHERE owner_user_id = ? AND id = ?`,
-      [ownerUserId, debtId],
+      `UPDATE debts SET deleted_at = ? WHERE owner_user_id = ? AND id = ? AND deleted_at IS NULL`,
+      [new Date().toISOString(), ownerUserId, debtId],
     );
   }
 }
