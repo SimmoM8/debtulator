@@ -13,6 +13,7 @@ import {
 
 import { AppButton, AppTextInput } from "@/src/components/controls";
 import { useAuth } from "@/src/features/auth/AuthProvider";
+import { AuthLogo } from "@/src/features/auth/components/AuthLogo";
 import { getPasswordResetErrorMessage } from "@/src/features/auth/utils/authErrorMessages";
 import { spacing, textStyles, useAppTheme } from "@/src/theme";
 
@@ -83,6 +84,7 @@ export function ResetPasswordScreen() {
         ]}
       >
         <View style={styles.confirmation}>
+          <AuthLogo />
           <Text style={[styles.confirmationTitle, { color: theme.colors.text }]}>Password updated</Text>
 
           <Text
@@ -120,6 +122,7 @@ export function ResetPasswordScreen() {
         ]}
       >
         <View style={styles.confirmation}>
+          <AuthLogo />
           <Text style={[styles.confirmationTitle, { color: theme.colors.text }]}>Invalid reset link</Text>
 
           <Text
@@ -163,6 +166,7 @@ export function ResetPasswordScreen() {
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={styles.content}
       >
+        <AuthLogo />
         <Text style={[styles.message, { color: theme.colors.secondaryText }]}>Choose a new password for your Debtulator account.</Text>
 
         <View style={styles.form}>
@@ -263,6 +267,8 @@ const styles = StyleSheet.create({
   },
   message: {
     ...textStyles.body,
+    marginTop: spacing.md,
+    textAlign: "center",
     lineHeight: 24,
   },
   form: {
@@ -287,6 +293,7 @@ const styles = StyleSheet.create({
   },
   confirmationTitle: {
     ...textStyles.title,
+    marginTop: spacing.lg,
     textAlign: "center",
   },
   confirmationMessage: {

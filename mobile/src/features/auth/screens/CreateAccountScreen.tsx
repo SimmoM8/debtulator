@@ -1,4 +1,3 @@
-import { Image } from "expo-image";
 import { router } from "expo-router";
 import { useMemo, useRef, useState } from "react";
 import {
@@ -15,6 +14,7 @@ import {
 
 import { AppButton, AppTextInput } from "@/src/components/controls";
 import { useAuth } from "@/src/features/auth/AuthProvider";
+import { AuthLogo } from "@/src/features/auth/components/AuthLogo";
 import {
   getCreateAccountErrorMessage,
   getResendConfirmationErrorMessage,
@@ -169,11 +169,7 @@ export function CreateAccountScreen() {
         contentInsetAdjustmentBehavior="automatic"
         contentContainerStyle={styles.confirmation}
       >
-        <Image
-          source={require("@/assets/images/debtulator_stone_flow_4096.png")}
-          contentFit="contain"
-          style={styles.confirmationFeature}
-        />
+        <AuthLogo />
 
         <Text
           style={[
@@ -256,12 +252,7 @@ export function CreateAccountScreen() {
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={styles.content}
       >
-        <Image
-          source={require("@/assets/images/debtulator_stone_flow_4096.png")}
-          contentFit="contain"
-          contentPosition="center"
-          style={styles.feature}
-        />
+        <AuthLogo />
 
         <Text style={[styles.message, { color: theme.colors.secondaryText }]}>
           Create an account to keep shared money clear and organised.
@@ -589,10 +580,6 @@ const styles = StyleSheet.create({
     paddingTop: spacing.md,
     paddingBottom: spacing.xl,
   },
-  feature: {
-    width: "100%",
-    height: 160,
-  },
   message: {
     ...textStyles.body,
     marginTop: spacing.md,
@@ -652,10 +639,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.xl,
-  },
-  confirmationFeature: {
-    width: "100%",
-    height: 180,
   },
   confirmationTitle: {
     ...textStyles.title,

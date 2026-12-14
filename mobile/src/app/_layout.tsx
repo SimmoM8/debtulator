@@ -1,3 +1,4 @@
+import { Image } from "expo-image";
 import { Stack } from "expo-router";
 import { StyleSheet, View } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
@@ -74,12 +75,24 @@ function AuthLoadingScreen() {
           backgroundColor: theme.colors.heroBackground,
         },
       ]}
-    />
+    >
+      <Image
+        source={require("@/assets/images/splash-icon.png")}
+        style={styles.logo}
+        accessible={false}
+      />
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   loading: {
     flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  logo: {
+    width: 200,
+    height: 200,
   },
 });

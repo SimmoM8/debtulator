@@ -1,17 +1,11 @@
 import { Image } from "expo-image";
 import { router } from "expo-router";
-import { SymbolView } from "expo-symbols";
 import { StyleSheet, Text, View, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { AppButton } from "@/src/components/controls";
 import { SplitBackgroundScreen } from "@/src/components/layout";
 import { spacing, textStyles, useAppTheme } from "@/src/theme";
-
-const BRAND_ICON = {
-  ios: "circle.grid.2x2.fill",
-  android: "account_balance_wallet",
-} as const;
 
 const ACTION_PANEL_HEIGHT = 176;
 
@@ -54,10 +48,11 @@ export function WelcomeScreen() {
             ]}
           >
             <View style={styles.brand}>
-              <SymbolView
-                name={BRAND_ICON}
-                size={24}
-                tintColor={theme.colors.onHeroBackground}
+              <Image
+                source={require("@/assets/brand/Debtulator-logo.png")}
+                contentFit="contain"
+                accessible={false}
+                style={styles.logo}
               />
 
               <Text
@@ -145,6 +140,10 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: spacing.sm,
     paddingHorizontal: spacing.lg,
+  },
+  logo: {
+    width: 48,
+    height: 25,
   },
   brandName: {
     ...textStyles.headline,
