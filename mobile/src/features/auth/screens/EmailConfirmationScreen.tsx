@@ -4,6 +4,7 @@ import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 
 import { AppButton } from "@/src/components/controls";
 import { useAuth } from "@/src/features/auth/AuthProvider";
+import { AuthLogo } from "@/src/features/auth/components/AuthLogo";
 import {
   getEmailConfirmationErrorMessage,
   isRetryableAuthError,
@@ -66,8 +67,9 @@ export function EmailConfirmationScreen() {
       ]}
     >
       <View style={styles.content}>
+        <AuthLogo />
         {confirming || (!error && tokenHash) ? (
-          <ActivityIndicator color={theme.colors.controlTint} />
+          <ActivityIndicator style={styles.progress} color={theme.colors.controlTint} />
         ) : null}
 
         <Text style={[styles.title, { color: theme.colors.text }]}>Confirm email</Text>
@@ -136,6 +138,9 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     paddingHorizontal: spacing.lg,
+  },
+  progress: {
+    marginTop: spacing.md,
   },
   title: {
     ...textStyles.title,

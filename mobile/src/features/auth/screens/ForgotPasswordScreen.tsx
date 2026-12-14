@@ -12,6 +12,7 @@ import {
 
 import { AppButton, AppTextInput } from "@/src/components/controls";
 import { useAuth } from "@/src/features/auth/AuthProvider";
+import { AuthLogo } from "@/src/features/auth/components/AuthLogo";
 import { getRecoveryRequestErrorMessage } from "@/src/features/auth/utils/authErrorMessages";
 import { spacing, textStyles, useAppTheme } from "@/src/theme";
 
@@ -71,6 +72,7 @@ export function ForgotPasswordScreen() {
         ]}
       >
         <View style={styles.confirmation}>
+          <AuthLogo />
           <Text
             style={[
               styles.confirmationTitle,
@@ -123,6 +125,7 @@ export function ForgotPasswordScreen() {
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={styles.content}
       >
+        <AuthLogo />
         <Text
           style={[
             styles.message,
@@ -207,6 +210,8 @@ const styles = StyleSheet.create({
   },
   message: {
     ...textStyles.body,
+    marginTop: spacing.md,
+    textAlign: "center",
     lineHeight: 24,
   },
   form: {
@@ -231,6 +236,7 @@ const styles = StyleSheet.create({
   },
   confirmationTitle: {
     ...textStyles.title,
+    marginTop: spacing.lg,
     textAlign: "center",
   },
   confirmationMessage: {

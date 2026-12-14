@@ -1,4 +1,3 @@
-import { Image } from "expo-image";
 import { router } from "expo-router";
 import { useRef, useState } from "react";
 import {
@@ -15,6 +14,7 @@ import {
 
 import { AppButton, AppTextInput } from "@/src/components/controls";
 import { useAuth } from "@/src/features/auth/AuthProvider";
+import { AuthLogo } from "@/src/features/auth/components/AuthLogo";
 import {
   getResendConfirmationErrorMessage,
   getSignInErrorMessage,
@@ -132,12 +132,7 @@ export function SignInScreen() {
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={styles.content}
       >
-        <Image
-          source={require("@/assets/images/debtulator_stone_flow_4096.png")}
-          contentFit="contain"
-          contentPosition="center"
-          style={styles.feature}
-        />
+        <AuthLogo />
 
         <Text
           style={[
@@ -305,10 +300,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
     paddingTop: spacing.md,
     paddingBottom: spacing.xl,
-  },
-  feature: {
-    width: "100%",
-    height: 180,
   },
   message: {
     ...textStyles.body,
