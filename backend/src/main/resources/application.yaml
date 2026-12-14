@@ -53,8 +53,6 @@ management:
       show-details: never
 
 debtulator:
-  payments:
-    enabled: ${DEBTULATOR_PAYMENTS_ENABLED:false}
   auth:
     supabase:
       base-url: ${SUPABASE_URL}

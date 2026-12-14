@@ -134,13 +134,10 @@ export class SqlitePaymentRepository {
 export async function readMemberLedger(db: SQLiteDatabase, owner: string, memberId: string, exclude?: string) {
   const member = await new SqliteMemberRepository(db).getById(owner, memberId);
   if (!member) throw new Error("Member unavailable.");
-  const enabled = !!await db.getFirstAsync(
-    "SELECT 1 FROM sync_state WHERE owner_user_id = ? AND payments_enabled = 1", [owner],
-  );
   const debts = await new SqliteDebtRepository(db).getAllByOwner(owner, memberId);
   const payments = await new SqlitePaymentRepository(db).getForMember(owner, memberId);
   const ledger = memberLedger(owner, memberId, debts, payments, exclude);
-  return { ledger, payments, enabled, member };
+  return { ledger, payments, member };
 }
 
 export type MemberLedgerData = Awaited<ReturnType<typeof readMemberLedger>>;
