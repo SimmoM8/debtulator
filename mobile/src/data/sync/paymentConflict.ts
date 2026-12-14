@@ -37,7 +37,6 @@ async function readServer(remote: Remote, owner: string) {
     }
   }
   return {
-    enabled: after.paymentsEnabled === true,
     debts: debts.map(row => syncPayloadToDebt(row.payload)),
     payments: payments.map(row => syncPayloadToPayment(row.payload)),
   };
@@ -58,7 +57,7 @@ async function quote(db: SQLiteDatabase, change: SyncMutation, local: Payment,
   server: Awaited<ReturnType<typeof readServer>>, ledger: ReturnType<typeof memberLedger>,
 ) {
   const current = server.payments.find(p => p.id === local.id);
-  if (!server.enabled || change.operation !== "upsert" || !change.payloadJson || change.lastErrorCode !== "VERSION_CONFLICT" ||
+  if (change.operation !== "upsert" || !change.payloadJson || change.lastErrorCode !== "VERSION_CONFLICT" ||
       (current?.version ?? null) !== change.baseVersion || local.reverse || current?.reverse) return;
   const currency = await new SqliteCurrencyRepository(db).getByCode(local.money.currencyCode);
   if (!currency?.enabled) return;

@@ -23,14 +23,13 @@ export async function planCorrection(
   const same = next && next.direction === debt.direction && next.memberId === debt.memberId &&
     next.money.currencyCode === debt.money.currencyCode;
   if (same && compareMoney(next.money, debt.money) >= 0) return null;
-  const { ledger, payments, enabled, member } = await readMemberLedger(db, owner, debt.memberId);
+  const { ledger, payments, member } = await readMemberLedger(db, owner, debt.memberId);
   const code = debt.money.currencyCode;
   const remaining = ledger.remaining.get(debt.id);
   if (!remaining) throw new Error("Debt unavailable.");
   const paid = subtractMoney(debt.money, remaining);
   let excess = same ? subtractMoney(paid, next.money) : paid;
   if (!isPositiveMoney(excess)) return null;
-  if (!enabled) throw new Error("Sync this account to correct payments.");
   const currency = await new SqliteCurrencyRepository(db).getByCode(code);
   if (!currency) throw new Error("Unknown currency.");
   const debts = [...ledger.eligible.values()];

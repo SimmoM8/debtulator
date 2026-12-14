@@ -405,16 +405,6 @@ export class SyncEngine {
         });
       }
 
-      // Keep the last confirmed capability for offline use, scoped to this owner.
-      if (!response.hasMore && response.paymentsEnabled !== undefined) {
-        const enabled = response.paymentsEnabled ? 1 : 0;
-        const updated = await this.db.runAsync(
-          "UPDATE sync_state SET payments_enabled = ? WHERE owner_user_id = ? AND payments_enabled <> ?",
-          [enabled, ownerUserId, enabled],
-        );
-        if (updated.changes) emitDataChanged("debts");
-      }
-
       if (this.rerunRequested || !response.hasMore) {
         return;
       }

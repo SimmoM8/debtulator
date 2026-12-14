@@ -53,12 +53,9 @@ describe("payment ledger", () => {
     return commitPayment(db, "bob", { action: "save", preview, before });
   }
 
-  it("unlocks the single-debt form after compatible sync and counts only the remainder", async () => {
+  it("records and edits payments offline before the first sync", async () => {
     const load = (paymentId?: string) => loadPaymentForm(db, "bob", { debtId: "hotel", paymentId, mode: paymentId ? "edit" : "record" });
-    await expect(load()).rejects.toThrow("Sync");
-    await new SyncEngine(db, { ...remote, getChangesAfter: async () => ({
-      ...await remote.getChangesAfter(), paymentsEnabled: true,
-    }) } as never).sync("bob");
+    await db.execAsync("DELETE FROM sync_state");
     const form = await load();
     const review = (amount: string) => calculatePayment(form, { ...initialEditor(form, draft.paidOn), amount, note: " Private " }, "reverse");
     expect(review("500.01").preview?.credit).toBe("0.01");
@@ -91,7 +88,6 @@ describe("payment ledger", () => {
     const agreed = syncPayloadToDebt({ ...hotel, direction: "they_owe", agreementStatus: "agreed",
       collaborationId: "pair", agreedRevision: 1 });
     await debts.save(agreed);
-    await db.execAsync("UPDATE sync_state SET payments_enabled = 1");
     const form = await loadPaymentForm(db, "bob", { debtId: "hotel", mode: "record" });
     const result = calculatePayment(form, { ...initialEditor(form, draft.paidOn), amount: "125" }, "reverse");
     const preview = result.preview!;
@@ -110,7 +106,6 @@ describe("payment ledger", () => {
 
   it("settles the net only, proposes an exact match and preserves the whole split on edit", async () => {
     const debts = new SqliteDebtRepository(db);
-    await db.execAsync("UPDATE sync_state SET payments_enabled = 1");
     await debts.save(syncPayloadToDebt({ ...hotel, dueDate: "2026-12-10" }));
     await debts.save(syncPayloadToDebt({ ...hotel, id: "dinner", amount: "200", dueDate: "2026-12-01" }));
     await debts.save(syncPayloadToDebt({ ...hotel, id: "tickets", amount: "100" }));
@@ -141,7 +136,6 @@ describe("payment ledger", () => {
 
   it("distributes fractional shares deterministically and respects deselected debts", async () => {
     const debts = new SqliteDebtRepository(db);
-    await db.execAsync("UPDATE sync_state SET payments_enabled = 1");
     for (const id of ["a", "b"]) await debts.save(syncPayloadToDebt({ ...hotel, id }));
     const form = await loadPaymentForm(db, "bob", { memberId: "sarah", mode: "record", currency: "SEK" });
     const initial = initialEditor(form, draft.paidOn);
@@ -159,7 +153,6 @@ describe("payment ledger", () => {
   });
 
   it("distinguishes fresh credit, an advance, and an independently repayable reverse debt", async () => {
-    await db.execAsync("UPDATE sync_state SET payments_enabled = 1");
     const load = () => loadPaymentForm(db, "bob", { memberId: "sarah", mode: "record", currency: "SEK" });
     const form = await load();
     const input = { ...initialEditor(form, draft.paidOn), amount: "600" };
@@ -177,7 +170,6 @@ describe("payment ledger", () => {
   });
 
   it("corrects a settled debt atomically and preserves unrelated allocations", async () => {
-    await db.execAsync("UPDATE sync_state SET payments_enabled = 1");
     const debts = new SqliteDebtRepository(db);
     await debts.save(syncPayloadToDebt({ ...hotel, id: "dinner", amount: "250" }));
     const id = await save({ ...draft, money: createMoney("550", "SEK"), allocations: [
@@ -203,9 +195,29 @@ describe("payment ledger", () => {
     expect(JSON.parse(queue[2].payloadJson!).paymentCorrections).toHaveLength(1);
   });
 
+  it("removes the v11 switch without losing sync progress or offline payments", async () => {
+    const id = await save();
+    const queued = await store.getPending("bob");
+    await db.execAsync(`
+      ALTER TABLE sync_state ADD COLUMN payments_enabled INTEGER NOT NULL DEFAULT 0
+        CHECK (payments_enabled IN (0, 1));
+      INSERT INTO sync_state VALUES ('alice', '23', 1, 1);
+      PRAGMA user_version = 11;
+    `);
+    await migrateDatabase(db);
+    await migrateDatabase(db);
+    expect(await db.getAllAsync("SELECT * FROM sync_state ORDER BY owner_user_id")).toEqual([
+      { owner_user_id: "alice", last_remote_sequence: "23", bootstrap_completed: 1 },
+      { owner_user_id: "bob", last_remote_sequence: "10", bootstrap_completed: 1 },
+    ]);
+    expect(await store.getPending("bob")).toEqual(queued);
+    const form = await loadPaymentForm(db, "bob", { memberId: "sarah", mode: "record", currency: "SEK" });
+    expect(form.ledger.remaining.get("hotel")?.amount).toBe("300");
+    expect(form.payments[0].id).toBe(id);
+  });
+
   it("preserves v7 debt amounts, row order and failed outbox entries across upgrade", async () => {
     await db.execAsync(`
-      ALTER TABLE sync_state DROP COLUMN payments_enabled;
       DROP TABLE payment_allocations;
       DROP TABLE payments;
       DROP TABLE payment_revisions;

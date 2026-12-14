@@ -3,7 +3,7 @@ import type { SQLiteDatabase } from "expo-sqlite";
 import { createSchema } from "./createSchema";
 import { outboxSchema, paymentSchema, recoverySchema } from "./paymentSchema";
 
-const DATABASE_VERSION = 11;
+const DATABASE_VERSION = 12;
 
 type UserVersionRow = {
   user_version: number;
@@ -105,14 +105,7 @@ export async function migrateDatabase(db: SQLiteDatabase): Promise<void> {
     });
   }
 
-  if (version < 9) {
-    await db.withExclusiveTransactionAsync(async (tx) => {
-      await addColumnIfMissing(tx, "sync_state", "payments_enabled",
-        "INTEGER NOT NULL DEFAULT 0 CHECK (payments_enabled IN (0, 1))");
-      await tx.execAsync("PRAGMA user_version = 9");
-    });
-  }
-
+  // Version 9 only cached the rollout switch removed in version 12.
   if (version < 10) {
     await db.withExclusiveTransactionAsync(async (tx) => {
       await addColumnIfMissing(tx, "payments", "reverse_json", "TEXT");
@@ -124,6 +117,15 @@ export async function migrateDatabase(db: SQLiteDatabase): Promise<void> {
     await db.withExclusiveTransactionAsync(async tx => {
       await tx.execAsync(recoverySchema);
       await tx.execAsync("PRAGMA user_version = 11");
+    });
+  }
+
+  if (version < 12) {
+    await db.withExclusiveTransactionAsync(async tx => {
+      if (await hasColumn(tx, "sync_state", "payments_enabled")) {
+        await tx.execAsync("ALTER TABLE sync_state DROP COLUMN payments_enabled");
+      }
+      await tx.execAsync("PRAGMA user_version = 12");
     });
   }
 
@@ -768,7 +770,6 @@ async function assertCurrentSchema(db: SQLiteDatabase): Promise<void> {
       "owner_user_id",
       "last_remote_sequence",
       "bootstrap_completed",
-      "payments_enabled",
     ],
   };
 

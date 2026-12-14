@@ -8,7 +8,6 @@ import { mapDebtRow } from "@/src/features/debts/utils/debtMapper";
 type DebtDetailsSqlRow = DebtSqlRow & {
   member_display_name: string | null;
   linked_user_id: string | null;
-  payments_enabled: number | null;
   applied: string;
 };
 
@@ -44,7 +43,6 @@ export class SqliteDebtDetailsRepository {
           debt.version,
           member.display_name AS member_display_name,
           member.linked_user_id,
-          (SELECT payments_enabled FROM sync_state WHERE owner_user_id = debt.owner_user_id) AS payments_enabled,
           (SELECT json_group_array(amount) FROM payment_allocations
            WHERE owner_user_id = debt.owner_user_id AND debt_id = debt.id) AS applied
         FROM debts AS debt
@@ -72,7 +70,6 @@ export class SqliteDebtDetailsRepository {
     return {
       debt,
       remaining: applied.reduce(applyAmount, debt.money),
-      paymentsEnabled: row.payments_enabled === 1,
       linked: !!row.linked_user_id,
       memberName: row.member_display_name,
     };

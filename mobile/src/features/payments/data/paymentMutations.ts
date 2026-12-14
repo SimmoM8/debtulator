@@ -34,7 +34,7 @@ export async function writePayment(
   if (current?.version !== change.before?.version) throw new Error("This payment changed. Review it again.");
   const memberId = change.action === "save" ? change.preview.memberId : current!.memberId;
   const data = await readMemberLedger(tx, owner, memberId, id);
-  if (form && (!data.enabled || fingerprint(data) !== fingerprint(form))) {
+  if (form && fingerprint(data) !== fingerprint(form)) {
     throw new Error("The debt changed. Reopen this form to review the latest balance.");
   }
   if (change.action === "delete") {

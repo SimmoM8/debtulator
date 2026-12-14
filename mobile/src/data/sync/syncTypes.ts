@@ -43,7 +43,6 @@ export type RemoteSyncChange = {
 };
 
 export type PullSyncResponse = {
-  paymentsEnabled?: boolean;
   changes: RemoteSyncChange[];
   nextCursor: string;
   hasMore: boolean;

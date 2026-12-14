@@ -77,11 +77,9 @@ export function DebtDetailsScreen() {
             >
               Edit debt
             </Stack.Toolbar.MenuAction>
-            {state.details.paymentsEnabled && (
-              <Stack.Toolbar.MenuAction onPress={() => openManagePayments({ debtId: state.details.debt.id })}>
-                Manage payments
-              </Stack.Toolbar.MenuAction>
-            )}
+            <Stack.Toolbar.MenuAction onPress={() => openManagePayments({ debtId: state.details.debt.id })}>
+              Manage payments
+            </Stack.Toolbar.MenuAction>
             <Stack.Toolbar.MenuAction
               destructive
               disabled={isSaving}
@@ -141,7 +139,7 @@ function DebtDetailsContent({ details }: { details: DebtDetails }) {
   return (
     <>
       <DebtDetailsHeader debt={debt} remaining={details.remaining} memberName={memberName} />
-      {details.paymentsEnabled && <DebtPaymentActions details={details} />}
+      <DebtPaymentActions details={details} />
 
       <View style={styles.details}>
         <GroupedList>

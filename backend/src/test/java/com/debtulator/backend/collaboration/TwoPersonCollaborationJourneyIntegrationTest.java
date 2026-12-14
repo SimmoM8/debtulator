@@ -6,6 +6,7 @@ import com.debtulator.backend.debts.DebtService;
 import com.debtulator.backend.members.MemberRepository;
 import com.debtulator.backend.members.MemberService;
 import com.debtulator.backend.profiles.ProfileService;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,7 +31,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @Import(TestDatabaseConfiguration.class)
 @ActiveProfiles("test")
-@SpringBootTest(properties = "debtulator.payments.enabled=true")
+@SpringBootTest
 @AutoConfigureMockMvc
 class TwoPersonCollaborationJourneyIntegrationTest {
     @Autowired private MemberService members;
@@ -45,6 +46,12 @@ class TwoPersonCollaborationJourneyIntegrationTest {
     private UUID bob;
     private UUID aliceMember;
 
+    // The shared test context needs allocations removed before other suites reset debts.
+    @AfterEach
+    void clearPayments() {
+        jdbc.update("delete from public.payments where owner_user_id in (?, ?)", alice, bob);
+    }
+
     @BeforeEach
     void setUp() {
         jdbc.update("delete from public.agreement_entity_states");
@@ -54,7 +61,6 @@ class TwoPersonCollaborationJourneyIntegrationTest {
         jdbc.update("delete from public.sync_mutations");
         jdbc.update("delete from public.sync_changes");
         jdbc.update("delete from public.debt_collaborations");
-        jdbc.update("delete from public.payments");
         jdbc.update("delete from public.debts");
         jdbc.update("delete from public.members");
         jdbc.update("delete from auth.users");
@@ -177,6 +183,10 @@ class TwoPersonCollaborationJourneyIntegrationTest {
                 .andExpect(status().isOk());
         assertThat(agreements.getIncoming(alice)).isEmpty();
         verifyPayment(bob, received, "200");
+        mockMvc.perform(get("/api/v1/sync/changes").param("payments", "true")
+                        .with(jwt().jwt(token -> token.subject(bob.toString()))))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.paymentsEnabled").value(true));
         record(alice, aliceMember, sent, debt, pair, "sent", "150", false);
         respond(bob, "reject");
         verifyPayment(bob, received, "200");

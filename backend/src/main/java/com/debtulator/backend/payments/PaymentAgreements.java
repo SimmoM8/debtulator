@@ -13,7 +13,6 @@ import com.debtulator.backend.sync.SyncEntityType;
 import com.debtulator.backend.sync.SyncOperation;
 import com.debtulator.backend.sync.SyncPayloads;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -33,8 +32,6 @@ public class PaymentAgreements {
     private final DebtCollaborationRepository collaborations;
     private final DebtRepository debts;
     private final SyncChangeWriter changes;
-    @Value("${debtulator.payments.enabled:false}")
-    private boolean enabled;
 
     // Share only the explicitly reviewed revisions. A single stale item invalidates the whole proposal.
     AgreementRequest build(UUID owner, UUID id, long version, PaymentInput input, Instant now) {
@@ -118,7 +115,6 @@ public class PaymentAgreements {
     }
 
     public void apply(AgreementRequest request, Instant now, UUID match) {
-        if (!enabled) throw stale();
         UUID owner = request.requesterUserId();
         UUID target = request.targetUserId();
         UUID id = request.entityId();
