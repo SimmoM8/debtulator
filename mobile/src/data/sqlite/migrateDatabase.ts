@@ -2,7 +2,7 @@ import type { SQLiteDatabase } from "expo-sqlite";
 
 import { createSchema } from "./createSchema";
 
-const DATABASE_VERSION = 6;
+const DATABASE_VERSION = 7;
 
 type UserVersionRow = {
   user_version: number;
@@ -80,7 +80,18 @@ export async function migrateDatabase(db: SQLiteDatabase): Promise<void> {
     version = 6;
   }
 
+  if (version < 7) {
+    await migrateToDebtSoftDeletion(db);
+  }
+
   await assertCurrentSchema(db);
+}
+
+async function migrateToDebtSoftDeletion(db: SQLiteDatabase): Promise<void> {
+  await db.withExclusiveTransactionAsync(async (tx) => {
+    await addColumnIfMissing(tx, "debts", "deleted_at", "TEXT");
+    await tx.execAsync("PRAGMA user_version = 7");
+  });
 }
 
 async function migrateToBackendSync(db: SQLiteDatabase): Promise<void> {
@@ -688,6 +699,7 @@ async function assertCurrentSchema(db: SQLiteDatabase): Promise<void> {
       "agreement_status",
       "collaboration_id",
       "agreed_revision",
+      "deleted_at",
       "version",
     ],
     sync_outbox: [

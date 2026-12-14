@@ -2,21 +2,21 @@ import { router, Stack } from "expo-router";
 
 import { SolidNavHeader } from "@/src/components/layout/SolidNavHeader";
 import {
-  NewDebtProvider,
-  useNewDebt,
-} from "@/src/features/debts/state/NewDebtProvider";
+  DebtFormProvider,
+  useDebtForm,
+} from "@/src/features/debts/state/DebtFormProvider";
 import { NewMemberProvider } from "@/src/features/members/state/NewMemberProvider";
 
 export default function DebtModalLayout() {
   return (
-    <NewDebtProvider>
+    <DebtFormProvider>
       <DebtModalFlow />
-    </NewDebtProvider>
+    </DebtFormProvider>
   );
 }
 
 function DebtModalFlow() {
-  const debtDraft = useNewDebt();
+  const debtDraft = useDebtForm();
 
   return (
     <NewMemberProvider
@@ -26,7 +26,11 @@ function DebtModalFlow() {
       onCreated={(member) => {
         debtDraft.setMemberId(member.id);
 
-        router.dismissTo("/(main)/(modals)/debt/new");
+        if (debtDraft.original) {
+          router.dismiss(2);
+        } else {
+          router.dismissTo("/(main)/(modals)/debt/new");
+        }
       }}
     >
       <DebtModalNavigator />
@@ -46,6 +50,8 @@ function DebtModalNavigator() {
           animationTypeForReplace: "pop",
         }}
       />
+
+      <Stack.Screen name="edit" options={{ title: "Edit Debt" }} />
 
       <Stack.Screen
         name="select-member"

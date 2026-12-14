@@ -6,7 +6,7 @@ import { StyleSheet, View } from "react-native";
 import { toolbarIcons } from "@/src/components/navigation/toolbarIcons";
 import { ListState } from "@/src/components/states/ListState";
 
-import { useNewDebt } from "@/src/features/debts/state/NewDebtProvider";
+import { useDebtForm } from "@/src/features/debts/state/DebtFormProvider";
 
 import { useMembers } from "@/src/features/members/hooks/useMembers";
 import { openNewMember } from "@/src/features/members/operations/openNewMember";
@@ -14,7 +14,7 @@ import { openNewMember } from "@/src/features/members/operations/openNewMember";
 import { NativeThemeHost, useAppTheme } from "@/src/theme";
 
 export function SelectMemberScreen() {
-  const draft = useNewDebt();
+  const draft = useDebtForm();
 
   const members = useMembers();
 

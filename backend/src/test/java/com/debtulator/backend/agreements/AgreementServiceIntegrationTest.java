@@ -4,6 +4,7 @@ import com.debtulator.backend.config.TestDatabaseConfiguration;
 import com.debtulator.backend.debts.Debt;
 import com.debtulator.backend.debts.DebtRepository;
 import com.debtulator.backend.debts.DebtService;
+import com.debtulator.backend.debts.DebtServiceException;
 import com.debtulator.backend.members.MemberService;
 import com.debtulator.backend.profiles.ProfileService;
 import com.debtulator.backend.sync.SyncChangeRepository;
@@ -17,9 +18,11 @@ import org.springframework.test.context.ActiveProfiles;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 @Import(TestDatabaseConfiguration.class)
 @ActiveProfiles("test")
@@ -234,6 +237,107 @@ class AgreementServiceIntegrationTest {
                 agreementService.getStates(aliceUserId).getFirst().status()
         ).isEqualTo("private");
         assertThat(agreementService.getIncoming(bobUserId)).isEmpty();
+    }
+
+    @Test
+    void privateTitlesSurviveApprovalIncludingRenamesWhileWaiting() {
+        Debt original = dinner();
+        var initial = agreementService.getIncoming(bobUserId).getFirst();
+        Debt renamed = rename(original, "Alice only");
+        var proposal = agreementService.getIncoming(bobUserId).getFirst();
+        assertThat(proposal.id()).isEqualTo(initial.id());
+        assertThat(proposal.payload()).containsEntry("title", "Dinner");
+        agreementService.accept(bobUserId, initial.id());
+
+        Debt bob = debtRepository.findAll().stream()
+                .filter(row -> row.getOwnerUserId().equals(bobUserId)).findFirst().orElseThrow();
+        assertThat(bob.getTitle()).isEqualTo("Dinner");
+        rename(bob, "Bob only");
+        assertThat(agreementService.getIncoming(aliceUserId)).isEmpty();
+
+        LocalDate due = LocalDate.of(2027, 1, 10);
+        Debt edited = debtService.update(aliceUserId, original.getId(), renamed.getVersion(),
+                aliceBobMemberId, "they_owe", BigDecimal.TEN, "SEK", "Alice only", due);
+        var change = agreementService.getIncoming(bobUserId).getFirst();
+        assertThat(change.payload()).containsEntry("title", "Dinner");
+        rename(edited, "My new label");
+        assertThat(agreementService.getIncoming(bobUserId)).extracting(r -> r.id())
+                .containsExactly(change.id());
+        agreementService.accept(bobUserId, change.id());
+
+        Debt aliceAfter = debtRepository.findById(original.getId()).orElseThrow();
+        Debt bobAfter = debtRepository.findById(bob.getId()).orElseThrow();
+        assertThat(aliceAfter.getTitle()).isEqualTo("My new label");
+        assertThat(bobAfter.getTitle()).isEqualTo("Bob only");
+        assertThat(bobAfter.getDueDate()).isEqualTo(due);
+        assertThat(aliceAfter.getAgreedRevision()).isEqualTo(2L);
+        assertThat(jdbcTemplate.queryForList("""
+                select snapshot ->> 'title' from public.debt_revisions
+                where debt_id = ? order by version
+                """, String.class, original.getId()))
+                .containsExactly("Dinner", "Alice only", "Alice only");
+    }
+
+    @Test
+    void keepsPreLinkEditsPrivateAndLocksMemberAfterApproval() {
+        UUID other = UUID.randomUUID();
+        memberService.create(aliceUserId, other, "Other", Instant.now());
+        Debt historical = debtService.create(aliceUserId, UUID.randomUUID(), other,
+                "you_owe", BigDecimal.ONE, "SEK", "Old", null, Instant.now());
+        // Simulate a pre-link private debt on the now linked member.
+        jdbcTemplate.update("update public.debts set member_id = ? where id = ?",
+                aliceBobMemberId, historical.getId());
+        debtService.update(aliceUserId, historical.getId(), historical.getVersion(),
+                aliceBobMemberId, "you_owe", BigDecimal.TEN, "SEK", "Old", null);
+        assertThat(agreementService.getIncoming(bobUserId)).isEmpty();
+
+        Debt debt = dinner();
+        agreementService.accept(bobUserId, agreementService.getIncoming(bobUserId).getFirst().id());
+        assertThatThrownBy(() -> debtService.update(aliceUserId, debt.getId(), debt.getVersion(),
+                other, "they_owe", BigDecimal.TEN, "SEK", "Dinner", null))
+                .isInstanceOfSatisfying(DebtServiceException.class, error ->
+                        assertThat(error.getReason()).isEqualTo(DebtServiceException.Reason.MEMBER_LOCKED));
+    }
+
+    @Test
+    void rejectingCancellationKeepsTheRecipientsDebtAndMarksTheDispute() {
+        Debt alice = dinner();
+        agreementService.accept(bobUserId, agreementService.getIncoming(bobUserId).getFirst().id());
+        Debt edited = rename(alice, "My private title");
+        debtService.delete(aliceUserId, alice.getId(), edited.getVersion());
+        var cancellation = agreementService.getIncoming(bobUserId).getFirst();
+        assertThat(cancellation.action()).isEqualTo("delete");
+        assertThat(cancellation.payload()).containsEntry("title", "Dinner");
+        agreementService.reject(bobUserId, cancellation.id());
+        assertThat(debtRepository.findById(alice.getId()).orElseThrow().getDeletedAt()).isNotNull();
+        Debt bob = debtRepository.findAll().stream()
+                .filter(row -> row.getOwnerUserId().equals(bobUserId)).findFirst().orElseThrow();
+        assertThat(bob.getDeletedAt()).isNull();
+        assertThat(bob.getAmount()).isEqualByComparingTo("10");
+        assertThat(bob.getAgreementStatus()).isEqualTo("disagreed");
+    }
+
+    @Test
+    void acceptingCancellationRemovesBothDebtsAndRetainsTheirVersions() {
+        Debt alice = dinner();
+        agreementService.accept(bobUserId, agreementService.getIncoming(bobUserId).getFirst().id());
+        debtService.delete(aliceUserId, alice.getId(), alice.getVersion());
+        assertThat(debtRepository.findAll()).filteredOn(d -> d.getDeletedAt() == null).hasSize(1);
+        agreementService.accept(bobUserId, agreementService.getIncoming(bobUserId).getFirst().id());
+        assertThat(debtRepository.findAll()).hasSize(2).allMatch(d -> d.getDeletedAt() != null);
+        assertThat(jdbcTemplate.queryForObject("select count(*) from public.debt_revisions", Integer.class))
+                .isEqualTo(2);
+    }
+
+    private Debt dinner() {
+        return debtService.create(aliceUserId, UUID.randomUUID(), aliceBobMemberId,
+                "they_owe", BigDecimal.TEN, "SEK", "Dinner", null, Instant.now());
+    }
+
+    private Debt rename(Debt debt, String title) {
+        return debtService.update(debt.getOwnerUserId(), debt.getId(), debt.getVersion(),
+                debt.getMemberId(), debt.getDirection(), debt.getAmount(), debt.getCurrency(),
+                title, debt.getDueDate());
     }
 
     private UUID createUser(String email, String name) {

@@ -1,1 +1,1 @@
-export { NewDebtScreen as default } from "@/src/features/debts/screens/NewDebtScreen";
+export { DebtFormScreen as default } from "@/src/features/debts/screens/DebtFormScreen";

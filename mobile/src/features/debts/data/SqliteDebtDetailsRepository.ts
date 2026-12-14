@@ -44,7 +44,7 @@ export class SqliteDebtDetailsRepository {
           ON member.owner_user_id = debt.owner_user_id
           AND member.id = debt.member_id
         WHERE debt.owner_user_id = ?
-          AND debt.id = ?
+          AND debt.id = ? AND debt.deleted_at IS NULL
         LIMIT 1
       `,
       [ownerUserId, debtId],

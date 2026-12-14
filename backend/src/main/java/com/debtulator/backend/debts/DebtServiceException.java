@@ -22,6 +22,7 @@ public class DebtServiceException extends RuntimeException {
         INVALID_DIRECTION,
         INVALID_AMOUNT,
         INVALID_TITLE,
+        MEMBER_LOCKED,
         MEMBER_NOT_FOUND,
         CURRENCY_NOT_SUPPORTED,
         ALREADY_EXISTS,

@@ -106,6 +106,17 @@ public class AgreementService {
     }
 
     @Transactional(propagation = Propagation.MANDATORY)
+    public AgreementProjection recordPrivateEdit(Debt debt, long previousVersion) {
+        agreementRepository.advancePrivateVersion(
+                debt.getOwnerUserId(), debt.getId(), previousVersion,
+                debt.getVersion(), debt.getUpdatedAt()
+        );
+        return new AgreementProjection(
+                debt.getAgreementStatus(), debt.getCollaborationId(), debt.getAgreedRevision()
+        );
+    }
+
+    @Transactional(propagation = Propagation.MANDATORY)
     public void recordDeletedDebt(
             UUID ownerUserId,
             Member member,
@@ -171,6 +182,18 @@ public class AgreementService {
             return projection;
         }
 
+        String sharedTitle;
+        if (collaboration != null) {
+            sharedTitle = collaboration.agreedTitle();
+        } else if ("create".equals(action)) {
+            sharedTitle = debt.getTitle();
+        } else {
+            // A replacement proposal must not reveal a later private rename.
+            sharedTitle = agreementRepository.previousSharedTitle(
+                    ownerUserId, debt.getId(), member.getLinkedUserId()
+            ).orElse("");
+        }
+
         UUID requestId = UUID.randomUUID();
         AgreementRequest request = new AgreementRequest(
                 requestId,
@@ -182,7 +205,7 @@ public class AgreementService {
                 collaboration != null ? collaboration.id() : null,
                 collaboration != null ? collaboration.agreedRevision() : null,
                 collaboration == null ? "create" : action,
-                debtMapper.toAgreementPayload(debt),
+                debtMapper.toAgreementPayload(debt, sharedTitle),
                 "pending",
                 now,
                 null
@@ -274,6 +297,17 @@ public class AgreementService {
 
         persistProjection(lockedDebt, projection, null, resolvedAt);
         recordProjectionSync(lockedDebt, projection);
+        if ("delete".equals(request.action()) && request.collaborationId() != null) {
+            // Their copy stays active. Do not overwrite an independent pending edit.
+            collaborationRepository.findByIdForUpdate(request.collaborationId())
+                    .filter(pair -> Objects.equals(request.baseAgreedRevision(), pair.agreedRevision()))
+                    .flatMap(pair -> debtRepository.findForUpdate(pair.debtIdFor(targetUserId), targetUserId))
+                    .filter(target -> target.getDeletedAt() == null && "agreed".equals(target.getAgreementStatus()))
+                    .ifPresent(target -> {
+                        persistProjection(target, projection, null, resolvedAt);
+                        recordProjectionSync(target, projection);
+                    });
+        }
         publishUpdated(request, "rejected", request.requesterUserId());
 
         return agreementMapper.toResponse(
@@ -364,7 +398,7 @@ public class AgreementService {
                 invertDirection(requesterDebt.getDirection()),
                 requesterDebt.getAmount(),
                 requesterDebt.getCurrency(),
-                requesterDebt.getTitle(),
+                (String) request.payload().get("title"),
                 requesterDebt.getDueDate(),
                 resolvedAt,
                 resolvedAt
@@ -390,7 +424,7 @@ public class AgreementService {
                 parties.creditorUserId(),
                 requesterDebt.getAmount(),
                 requesterDebt.getCurrency(),
-                requesterDebt.getTitle(),
+                (String) request.payload().get("title"),
                 requesterDebt.getDueDate(),
                 request.id(),
                 resolvedAt,
@@ -459,7 +493,7 @@ public class AgreementService {
                     invertDirection(requesterDebt.getDirection()),
                     requesterDebt.getAmount(),
                     requesterDebt.getCurrency(),
-                    requesterDebt.getTitle(),
+                    targetDebt.getTitle(),
                     requesterDebt.getDueDate(),
                     resolvedAt
             );
@@ -482,7 +516,7 @@ public class AgreementService {
                 parties.creditorUserId(),
                 requesterDebt.getAmount(),
                 requesterDebt.getCurrency(),
-                requesterDebt.getTitle(),
+                collaboration.agreedTitle(),
                 requesterDebt.getDueDate(),
                 request.id(),
                 resolvedAt
@@ -563,7 +597,6 @@ public class AgreementService {
                 && collaboration.agreedCreditorUserId().equals(parties.creditorUserId())
                 && collaboration.agreedAmount().compareTo(debt.getAmount()) == 0
                 && collaboration.agreedCurrency().equals(debt.getCurrency())
-                && collaboration.agreedTitle().equals(debt.getTitle())
                 && Objects.equals(collaboration.agreedDueDate(), debt.getDueDate());
     }
 

@@ -20,6 +20,7 @@ import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 
@@ -134,6 +135,23 @@ public class DebtService {
                 title
         );
 
+        boolean sameMember = debt.getMemberId().equals(memberId);
+        if (!sameMember && (debt.getCollaborationId() != null || debt.getAgreedRevision() != null)) {
+            throw new DebtServiceException(
+                    DebtServiceException.Reason.MEMBER_LOCKED,
+                    debt.getVersion(),
+                    "An approved debt cannot move to another member."
+            );
+        }
+
+        boolean sameTerms = sameMember
+                && debt.getAmount().compareTo(amount) == 0
+                && debt.getCurrency().equals(selectedCurrency.getCode())
+                && debt.getDirection().equals(direction)
+                && Objects.equals(debt.getDueDate(), dueDate);
+        // Linking a member later never opts their historical debts into sharing.
+        boolean personalEdit = sameTerms || (sameMember && "private".equals(debt.getAgreementStatus()));
+
         Instant now = Instant.now(clock);
         debt.update(
                 memberId,
@@ -146,12 +164,9 @@ public class DebtService {
         );
         debtRepository.flush();
 
-        AgreementProjection projection = agreementService.recordDebtMutation(
-                ownerUserId,
-                member,
-                debt,
-                "update"
-        );
+        AgreementProjection projection = personalEdit
+                ? agreementService.recordPrivateEdit(debt, expectedVersion)
+                : agreementService.recordDebtMutation(ownerUserId, member, debt, "update");
 
         recordUpsert(ownerUserId, debt, projection);
         return debt;

@@ -20,7 +20,7 @@ export function mapDebtRow(row: DebtSqlRow): Debt {
   };
 }
 
-export function debtToCreateSyncPayload(
+export function debtToUpdateSyncPayload(
   debt: Debt,
 ): Record<string, unknown> {
   return {
@@ -30,6 +30,12 @@ export function debtToCreateSyncPayload(
     currency: debt.money.currencyCode,
     title: debt.title,
     dueDate: debt.dueDate,
+  };
+}
+
+export function debtToCreateSyncPayload(debt: Debt): Record<string, unknown> {
+  return {
+    ...debtToUpdateSyncPayload(debt),
     createdAt: debt.createdAt,
   };
 }

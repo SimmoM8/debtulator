@@ -1,6 +1,13 @@
 import type { BackendSyncGateway } from "./BackendSyncGateway";
 import type { SyncBootstrapItem, SyncMutation } from "./syncTypes";
 
+/** A stale delete can be withdrawn, never retried against unseen terms. */
+export function canWithdrawDebtDeletion(mutation: SyncMutation): boolean {
+  return mutation.entityType === "debt" && mutation.operation === "delete" &&
+    mutation.status === "conflict" && mutation.lastErrorCode === "VERSION_CONFLICT" &&
+    mutation.baseVersion !== null && mutation.payloadJson === null;
+}
+
 /** Only an explicitly reviewed, stale debt UPDATE is eligible for a new attempt. */
 export function canReviewDebtConflict(mutation: SyncMutation): boolean {
   const eligible = (

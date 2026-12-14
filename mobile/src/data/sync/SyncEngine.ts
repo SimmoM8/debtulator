@@ -85,6 +85,7 @@ export class SyncEngine {
 
     if (!(await syncStore.isBootstrapCompleted(ownerUserId))) {
       await this.bootstrap(ownerUserId);
+      if (this.rerunRequested) return;
     }
 
     try {
@@ -96,6 +97,7 @@ export class SyncEngine {
 
       await syncStore.requireBootstrap(ownerUserId);
       await this.bootstrap(ownerUserId);
+      if (this.rerunRequested) return;
       await this.pull(ownerUserId);
     }
   }
@@ -208,11 +210,18 @@ export class SyncEngine {
       return mutation;
     }
 
-    // An offline rename may have been queued before its member was created
+    // A manually reviewed conflict can have a newer base than the local row.
+    // Only advance versions after earlier local writes have been acknowledged.
+    if (mutation.entityType === "debt" && mutation.baseVersion !== null &&
+        mutation.baseVersion > localVersion) {
+      return mutation;
+    }
+
+    // An offline edit may have been queued before its record was created
     // remotely. Once a version exists, createdAt is no longer writable.
     let payloadJson = mutation.payloadJson;
     if (
-      mutation.entityType === "member" &&
+      mutation.operation === "upsert" &&
       mutation.baseVersion === null &&
       payloadJson !== null
     ) {
@@ -306,6 +315,8 @@ export class SyncEngine {
       const debtRepository = new SqliteDebtRepository(tx);
       const syncStore = new SqliteSyncStore(tx);
 
+      if (await this.deferIncomingChanges(syncStore, ownerUserId)) return;
+
       await tx.runAsync("DELETE FROM debts WHERE owner_user_id = ?", [ownerUserId]);
       await tx.runAsync("DELETE FROM members WHERE owner_user_id = ?", [ownerUserId]);
 
@@ -396,10 +407,18 @@ export class SyncEngine {
         });
       }
 
-      if (!response.hasMore) {
+      if (this.rerunRequested || !response.hasMore) {
         return;
       }
     }
+  }
+
+  // A local save can land while a pull or bootstrap is in flight. Push it
+  // before replacing SQLite rows or advancing the cursor, even after restart.
+  private async deferIncomingChanges(store: SqliteSyncStore, ownerUserId: string) {
+    if (!(await store.getPending(ownerUserId, 1)).length) return false;
+    this.rerunRequested = true;
+    return true;
   }
 
   private async applyChangeBatch(
@@ -413,6 +432,8 @@ export class SyncEngine {
       const memberRepository = new SqliteMemberRepository(tx);
       const debtRepository = new SqliteDebtRepository(tx);
       const syncStore = new SqliteSyncStore(tx);
+
+      if (await this.deferIncomingChanges(syncStore, ownerUserId)) return;
 
       for (const change of changes) {
         switch (change.entityType) {
