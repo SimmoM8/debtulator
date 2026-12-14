@@ -74,7 +74,7 @@ Each stage is a separate review point. Keep unfinished actions unavailable until
 
 ## How to try an individual payment
 
-Use a test server with migrations through [Flyway V18](../backend/src/main/resources/db/migration/V18__payment_distribution.sql) and `DEBTULATOR_PAYMENTS_ENABLED=true`. Sync the test account once. [SQLite v11](../mobile/src/data/sqlite/migrateDatabase.ts) remembers the server setting per account so the form can work offline. A missing setting from an older server disables recording.
+Start the backend normally with migrations through [Flyway V18](../backend/src/main/resources/db/migration/V18__payment_distribution.sql). Payment recording is available as soon as the member and currency are available locally, even offline.
 
 1. Open a 500 kr debt. **Record payment** starts empty and **Settle** fills in the outstanding amount. Both open [PaymentScreen](../mobile/src/features/payments/screens/PaymentScreen.tsx) with the keypad focused. Enter the amount that actually changed hands. The direction comes from who owes whom. The form prioritises this debt and shows where any excess goes in the same currency.
 2. Enter 200 kr. **Review** shows 300 kr remaining, the payment date and who will be asked to confirm. [paymentEditor](../mobile/src/features/payments/model/paymentEditor.ts) proposes the split and validates it through the ledger. Confirmation rechecks the reviewed debt and saves locally.
@@ -109,7 +109,8 @@ If the transfer itself changed, the debt disappeared or the split no longer fits
 
 - [Flyway V16](../backend/src/main/resources/db/migration/V16__private_payments.sql) adds owner-scoped tables. [SQLite v8](../mobile/src/data/sqlite/migrateDatabase.ts) also widens the queue to accept payments, preserving existing order, retries and conflicts. Older builds capped at v7 cannot open an upgraded database.
 - Payment-aware clients send `payments=true` on sync calls. Legacy clients keep the existing bootstrap list for accounts without payments. Once an account has payment history, the server requires a compatible client. An offline legacy install can still display stale amounts.
-- The server switch defaults to off. A conflicting payment blocks incoming sync until reviewed. Verify with two connected devices before a general rollout. The list, member summary and debt details use the outstanding amount. The debt editor keeps the original amount.
+- [SQLite v12](../mobile/src/data/sqlite/migrateDatabase.ts) removes the old per-account setting while retaining the sync cursor and pending changes. The server still returns `paymentsEnabled: true` so previous builds keep their payment controls. Current builds ignore that field.
+- A conflicting payment blocks incoming sync until reviewed. The list, member summary and debt details use the outstanding amount. The debt editor keeps the original amount.
 - Correcting an amount within the remaining capacity preserves allocations. When money must be released, review redistribution or keep the remainder as credit. An existing reverse debt takes any further remainder on that payment. The approved member lock still applies.
 
 ## Still open

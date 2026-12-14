@@ -178,8 +178,7 @@ CREATE TABLE sync_state (
       AND last_remote_sequence NOT GLOB '*[^0-9]*'
     ),
   bootstrap_completed INTEGER NOT NULL DEFAULT 0
-    CHECK (bootstrap_completed IN (0, 1)),
-  payments_enabled INTEGER NOT NULL DEFAULT 0 CHECK (payments_enabled IN (0, 1))
+    CHECK (bootstrap_completed IN (0, 1))
 );
 
-PRAGMA user_version = 11;
+PRAGMA user_version = 12;

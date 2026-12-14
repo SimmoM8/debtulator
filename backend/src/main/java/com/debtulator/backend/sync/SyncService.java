@@ -12,7 +12,6 @@ import com.debtulator.backend.sync.dto.SyncChangeResponse;
 import com.debtulator.backend.sync.dto.SyncMutationResult;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -32,9 +31,6 @@ public class SyncService {
     private final SyncMetadataRepository syncMetadataRepository;
     private final SyncEntityHandlerRegistry handlerRegistry;
 
-    @Value("${debtulator.payments.enabled:false}")
-    private boolean paymentWritesEnabled;
-
     public PushSyncResponse push(UUID ownerUserId, PushSyncRequest request) {
         if (request.mutations().size() > SyncLimits.MAX_PUSH_BATCH_SIZE) {
             throw new InvalidSyncRequestException(
@@ -42,11 +38,6 @@ public class SyncService {
                             + SyncLimits.MAX_PUSH_BATCH_SIZE
                             + " mutations."
             );
-        }
-
-        if (!paymentWritesEnabled && request.mutations().stream().anyMatch(m -> "payment".equals(m.entityType()) ||
-                (m.payload() != null && m.payload().containsKey("paymentCorrections")))) {
-            throw new InvalidSyncRequestException("Payment recording is not enabled.");
         }
 
         List<SyncMutationResult> results = new ArrayList<>(request.mutations().size());
@@ -100,8 +91,7 @@ public class SyncService {
         return new PullSyncResponse(
                 changes,
                 Long.toString(nextCursor),
-                hasMore,
-                paymentWritesEnabled
+                hasMore
         );
     }
 

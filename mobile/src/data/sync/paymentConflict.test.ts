@@ -29,7 +29,6 @@ function server(payments: typeof snapshot[] = [], cursor = "10") {
   const entityTypes: SyncEntityType[] = ["member", "debt", "payment"];
   return {
     ...remote,
-    getChangesAfter: async () => ({ ...await remote.getChangesAfter(), paymentsEnabled: true }),
     startBootstrap: async () => ({ cursor, entityTypes }),
     getBootstrapPage: async (entityType: SyncEntityType) => ({
       entityType, hasMore: false, nextAfterId: null,
@@ -58,7 +57,6 @@ describe("reviewing blocked payments", () => {
     await migrateDatabase(db);
     store = new SqliteSyncStore(db);
     await store.completeBootstrap("bob", "10");
-    await db.execAsync("UPDATE sync_state SET payments_enabled = 1");
     await new SqliteMemberRepository(db).save(member);
     await new SqliteDebtRepository(db).save(syncPayloadToDebt(hotel));
     repo = new SqlitePaymentRepository(db);

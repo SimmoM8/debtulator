@@ -55,6 +55,10 @@ npm run ios
 
 The phone has to be able to open `EXPO_PUBLIC_API_URL`. Sign-up goes through Supabase Auth. When the project requires email confirmation, open the confirmation link on the phone so `debtulator://auth/confirm` returns to the app.
 
+### Recorded payments
+
+Open a debt or a member’s Overview to record a payment or settle a balance. Payments work offline and sync when connected. See the [repayment guide](docs/REPAYMENT_PLAN.md#how-to-try-an-individual-payment).
+
 ### Checks
 
 ```bash
@@ -64,7 +68,7 @@ cd backend && ./mvnw -B test
 
 ## Known gaps
 
-- Overview is a placeholder screen. Payments, repayments, settlements, groups, reminders, and receipt attachments are still ahead of this build.
+- Overview is a placeholder screen. Groups, reminders, and receipt attachments are still ahead of this build.
 - This checkout has no database password, Auth key, or Apple signing identity. Filling `.env` and signing the iOS build are local steps.
 - Schema changes belong in Flyway. `supabase/config.toml` leaves the Supabase CLI migration path disabled, so `npm run supabase:reset` does not build this database.
 - `npx expo-doctor` reports a Hermes V1 memory regression in Expo SDK 56. The repair it suggests is an upgrade to Expo SDK 57, which is outside this change.

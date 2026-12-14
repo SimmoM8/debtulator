@@ -9,6 +9,7 @@ import com.debtulator.backend.exceptions.InvalidSyncRequestException;
 import com.debtulator.backend.sync.dto.PushSyncRequest;
 import com.debtulator.backend.sync.dto.SyncMutationRequest;
 import com.debtulator.backend.sync.dto.SyncMutationResult;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,7 +31,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 @Import(TestDatabaseConfiguration.class)
 @ActiveProfiles("test")
-@SpringBootTest(properties = "debtulator.payments.enabled=true")
+@SpringBootTest
 class PaymentSyncIntegrationTest {
     @Autowired private SyncService sync;
     @Autowired private MemberService members;
@@ -149,6 +150,12 @@ class PaymentSyncIntegrationTest {
     private final UUID hotel = UUID.randomUUID();
     private final UUID payment = UUID.randomUUID();
     private final String created = Instant.now().toString();
+
+    // The shared test context needs allocations removed before other suites reset debts.
+    @AfterEach
+    void clearPayments() {
+        jdbc.update("delete from public.payments where owner_user_id in (?, ?)", owner, recipient);
+    }
 
     @BeforeEach
     void seed() {

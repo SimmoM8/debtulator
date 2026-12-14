@@ -17,7 +17,6 @@ export async function loadPaymentForm(db: SQLiteDatabase, owner: string, route: 
     throw new Error("Payment unavailable.");
   }
   const data = await readMemberLedger(db, owner, memberId, paymentId);
-  if (!data.enabled) throw new Error("Sync this account to enable payments.");
   const payment = data.payments.find(p => p.id === paymentId) ?? null;
   if (paymentId && (!payment || (debtId && !payment.allocations.some(a => a.debtId === debtId)))) {
     throw new Error("Payment unavailable.");

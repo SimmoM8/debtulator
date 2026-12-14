@@ -73,7 +73,6 @@ export class BackendSyncGateway {
     try {
       const response = await this.backend.get<{
         changes: unknown;
-        paymentsEnabled?: boolean;
         nextCursor: unknown;
         hasMore: unknown;
       }>(
@@ -89,7 +88,6 @@ export class BackendSyncGateway {
 
       return {
         changes: response.changes.map(parseRemoteChange),
-        paymentsEnabled: response.paymentsEnabled === true,
         nextCursor,
         hasMore: requireBoolean(response.hasMore, "hasMore"),
       };

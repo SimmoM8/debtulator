@@ -10,7 +10,7 @@ import { spacing, textStyles, useAppTheme } from "@/src/theme";
 export function MemberPayments({ data }: { data: MemberLedgerData }) {
   const { colors } = useAppTheme();
   const base = useBaseCurrencyCode();
-  const { member, ledger, enabled, payments } = data;
+  const { member, ledger, payments } = data;
   const balances = [...ledger.net.values()];
   if (!balances.length) balances.push(zeroMoney(base));
   return (
@@ -26,20 +26,18 @@ export function MemberPayments({ data }: { data: MemberLedgerData }) {
                 {p.direction === "sent" ? "Your credit" : "Their credit"} · {formatMoney({ amount: p.credit, currencyCode: currency })}
               </Text>
             ))}
-            {enabled && (
-              <View style={styles.row}>
-                {(["record", "settle"] as const).map(mode => mode === "settle" && net.amount === "0" ? null : (
-                  <Pressable key={mode} accessibilityRole="button"
-                    onPress={() => openPayment({ memberId: member.id, currency, mode })}
-                    style={[styles.action, { borderColor: colors.onBrandMuted,
-                      backgroundColor: mode === "record" ? colors.onHeroBackground : "transparent" }]}>
-                    <Text style={{ ...textStyles.headline, color: mode === "record" ? colors.mainBackground : colors.onHeroBackground }}>
-                      {mode === "record" ? "Record payment" : "Settle up"}
-                    </Text>
-                  </Pressable>
-                ))}
-              </View>
-            )}
+            <View style={styles.row}>
+              {(["record", "settle"] as const).map(mode => mode === "settle" && net.amount === "0" ? null : (
+                <Pressable key={mode} accessibilityRole="button"
+                  onPress={() => openPayment({ memberId: member.id, currency, mode })}
+                  style={[styles.action, { borderColor: colors.onBrandMuted,
+                    backgroundColor: mode === "record" ? colors.onHeroBackground : "transparent" }]}>
+                  <Text style={{ ...textStyles.headline, color: mode === "record" ? colors.mainBackground : colors.onHeroBackground }}>
+                    {mode === "record" ? "Record payment" : "Settle up"}
+                  </Text>
+                </Pressable>
+              ))}
+            </View>
           </View>
         );
       })}

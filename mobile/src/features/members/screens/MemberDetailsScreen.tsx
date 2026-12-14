@@ -93,7 +93,7 @@ export function MemberDetailsScreen() {
     <>
       <Stack.Screen options={{ title: member?.displayName ?? "Member" }} />
 
-      {memberId && data?.enabled && (
+      {memberId && data && (
         <Stack.Toolbar placement="right">
           <Stack.Toolbar.Menu icon={toolbarIcons.ellipsis}>
             <Stack.Toolbar.MenuAction onPress={() => openManagePayments({ memberId })}>

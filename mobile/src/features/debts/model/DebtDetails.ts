@@ -6,5 +6,4 @@ export type DebtDetails = {
   memberName: string;
   linked: boolean;
   remaining: Debt["money"];
-  paymentsEnabled: boolean;
 };
