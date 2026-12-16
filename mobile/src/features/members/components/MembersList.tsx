@@ -17,6 +17,7 @@ export function MembersList({ items, onPressItem }: MembersListProps) {
       {items.map((item) => (
         <Pressable
           key={item.id}
+          accessibilityRole={onPressItem ? "button" : undefined}
           disabled={!onPressItem}
           onPress={() => {
             onPressItem?.(item.id);
