@@ -1,0 +1,332 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1584" height="492" viewBox="0 0 792 246">
+<title>Morning Light water artwork</title>
+<desc>Quiet Folds on Home above Mirror Water for empty states. Light mode on the left and dark mode on the right.</desc>
+<svg viewBox="0 0 390 117" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0" y="0" width="390" height="117" overflow="hidden">
+      <defs>
+        <linearGradient id="foldsDay-water" x1="0" x2="1" y1="0" y2=".19">
+          <stop stop-color="#9FBFEB"></stop>
+          <stop offset=".46" stop-color="#C3D6F1"></stop>
+          <stop offset=".76" stop-color="#FFF1C9"></stop>
+          <stop offset="1" stop-color="#9FBFEB"></stop>
+        </linearGradient>
+        <linearGradient id="foldsDay-tide" x1="0" y1="0" x2=".95" y2=".32">
+          <stop stop-color="#719BD9"></stop><stop offset=".65" stop-color="#9FBFEB"></stop><stop offset="1" stop-color="#C3D6F1"></stop>
+        </linearGradient>
+        <linearGradient id="foldsDay-lip" x1=".3" y1="1" x2=".2" y2="0">
+          <stop stop-color="#3D69B6"></stop><stop offset=".88" stop-color="#719BD9"></stop>
+        </linearGradient>
+        <linearGradient id="foldsDay-hem" x1=".85" y1="0" x2=".9" y2="1">
+          <stop stop-color="#FFF1C9"></stop><stop offset="1" stop-color="#F8A875"></stop>
+        </linearGradient>
+        <linearGradient id="foldsDay-sun" x1=".5" y1="0" x2=".5" y2="1">
+          <stop stop-color="#F8A875"></stop><stop offset="1" stop-color="#FFF1C9"></stop>
+        </linearGradient>
+        <radialGradient id="foldsDay-halo">
+          <stop stop-color="#FFF1C9" stop-opacity=".65"></stop><stop offset="1" stop-color="#FFF1C9" stop-opacity="0"></stop>
+        </radialGradient>
+        <filter id="foldsDay-sh" x="-35%" y="-200%" width="170%" height="500%"><feGaussianBlur stdDeviation="1.65"></feGaussianBlur></filter>
+        <filter id="foldsDay-paper" x="0%" y="0%" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency=".94" numOctaves="3" stitchTiles="stitch" seed="41"></feTurbulence>
+          <feColorMatrix type="saturate" values="0"></feColorMatrix>
+        </filter>
+        <linearGradient id="foldsDay-glass" x1="0" x2="0" y1="0" y2="1">
+          <stop stop-color="#FFF0DF"></stop><stop offset=".29" stop-color="#C3D6F1"></stop><stop offset=".68" stop-color="#9FBFEB"></stop><stop offset="1" stop-color="#719BD9"></stop>
+        </linearGradient>
+        <linearGradient id="foldsDay-light" x1="0" x2="0" y1="0" y2="1">
+          <stop stop-color="#FFF1C9"></stop><stop offset=".55" stop-color="#F8A875" stop-opacity=".5"></stop><stop offset="1" stop-color="#FFF1C9" stop-opacity="0"></stop>
+        </linearGradient>
+        <linearGradient id="foldsDay-dissolve" x1="0" x2="0" y1="0" y2="1">
+          <stop stop-color="white"></stop><stop offset="1" stop-color="white" stop-opacity="0"></stop>
+        </linearGradient>
+        <mask id="foldsDay-mirror" maskUnits="userSpaceOnUse" x="-80" y="0" width="160" height="32">
+          <rect x="-80" y="2" width="160" height="30" fill="url(#foldsDay-dissolve)"></rect>
+          <path d="M-78 6h156M-78 11h156M-78 18h156M-78 23h156" stroke="black" stroke-width="1.45"></path>
+        </mask>
+        <filter id="foldsDay-wet" x="-10%" y="-30%" width="120%" height="160%">
+          <feTurbulence type="fractalNoise" baseFrequency=".025 .28" numOctaves="2" seed="3" result="wave"></feTurbulence>
+          <feDisplacementMap in="SourceGraphic" in2="wave" scale="4" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+          <feGaussianBlur stdDeviation=".65 .25"></feGaussianBlur>
+        </filter>
+      <linearGradient id="foldsDaySky" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="-41.76" y2="117"><stop stop-color="#D7E8FC"></stop><stop offset="1" stop-color="#FFF0DF"></stop></linearGradient><radialGradient id="foldsDayWarm" gradientUnits="userSpaceOnUse" cx="0" cy="0" r=".97" gradientTransform="translate(292.5 117) scale(257.4 100.8)"><stop stop-color="#FFDEBA" stop-opacity="1"></stop><stop offset="1" stop-color="#FFDEBA" stop-opacity="0"></stop></radialGradient></defs><rect width="390" height="117" fill="url(#foldsDaySky)"></rect><rect width="390" height="117" fill="url(#foldsDayWarm)"></rect>
+      <g>
+        <ellipse cx="296" cy="68" rx="81" ry="43" fill="url(#foldsDay-halo)"></ellipse>
+        <circle cx="296" cy="69" r="20" fill="url(#foldsDay-sun)"></circle>
+      </g>
+      <g>
+      <g>
+        <path d="M0 68C66 65 96 81 173 79S301 62 390 70V117H0Z" fill="url(#foldsDay-water)" opacity=".58"></path>
+        <path d="M0 68C66 65 96 81 173 79S301 62 390 70" fill="none" stroke="#FFFFF7" stroke-width=".8" opacity=".45"></path>
+      </g>
+      <path d="M0 75C73 83 105 71 181 76S300 88 390 59V117H0Z" fill="url(#foldsDay-water)"></path>
+      <path d="M0 75C73 83 105 71 181 76S300 88 390 59" fill="none" stroke="#FFFFF7" stroke-width=".85" opacity=".71"></path>
+      <path d="M0 75C73 83 105 71 181 76S300 88 390 59V117H0Z" fill="url(#foldsDay-glass)" opacity=".42"></path>
+      <g opacity=".87"><g style="opacity: 1;">
+        <ellipse cx="296" cy="75" rx="69" ry="34" fill="url(#foldsDay-halo)" opacity=".83"></ellipse>
+        <path d="M277 70Q270 74 315 74L310 76H278L285 80H309L313 83H274L285 86H307L304 89H284L279 92H315L301 94H285L292 98H308L284 101L300 105L291 110L315 115L296 118L275 114L301 109L280 104L287 101L275 99L301 96L290 89L272 87L307 81L283 80L311 71Z" fill="url(#foldsDay-light)" opacity=".66"></path>
+        <path d="M274 72h42m-55 3h7m9 0h22m4 0h21M288 78h17m-36 4h27m18 0h5m-38 4h28m-19 5h16m-26 4h21m-5 5h12m-25 6h7" fill="none" stroke="#FFF1C9" stroke-linecap="round" stroke-width="1.5"></path>
+      </g></g>
+      <g opacity=".66">
+      <g fill="none" stroke-linecap="round">
+        <path d="M-2 78q29 1 63 0m-24 7h17m129-7h62m-33 3h26m102-5h48M60 96h33m120-5h32m76-1h43M8 106h46m12 0h7m77 3h26m5 0h29m127-5h63" stroke="#FFFFF7" stroke-opacity=".41" stroke-width="1.05"></path>
+        <path d="M-8 92q26-1 49 1m169 7h46m-111 13h63M312 98h41m7 0h20M82 103h15" stroke="#3D69B6" opacity=".24" stroke-width="1.2"></path>
+      </g>
+</g>
+      </g>
+      <g mask="url(#foldsDay-mirror)" transform="translate(125 85)" style="opacity: 0.46; display: inline;">
+        <g filter="url(#foldsDay-wet)"><g transform="translate(-1 2) scale(1 -.60) rotate(-3) translate(-39 -37.596) scale(0.0975)"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="100 266 800 420"><defs><clipPath id="foldsDayEchoclip"><path d="M129.26 410.31Q112 387 140.57 391.99L293.37 418.7Q318 423 342.79 426.27L378.87 431.03Q388.65 432.32 394.44 424.34L488.41 294.96Q500 279 511.59 294.96L605.56 424.34Q611.35 432.32 621.13 431.03L657.21 426.27Q682 423 706.63 418.7L859.43 391.99Q888 387 870.74 410.31L706.77 631.75Q694 649 672.66 651.31L546.13 665.01Q500 670 453.87 665.01L327.34 651.31Q306 649 293.23 631.75Z"></path></clipPath><linearGradient id="foldsDayEchoback" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#BE99C0"></stop><stop offset="1" stop-color="#886694"></stop></linearGradient><linearGradient id="foldsDayEchopeak" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#FFD598"></stop><stop offset="1" stop-color="#F39A60"></stop></linearGradient><linearGradient id="foldsDayEchopeakL" x1="22%" y1="0%" x2="72%" y2="100%"><stop stop-color="#FFF3D1"></stop><stop offset="1" stop-color="#FFBC86"></stop></linearGradient><linearGradient id="foldsDayEcholeft" x1="22%" y1="0%" x2="72%" y2="100%"><stop stop-color="#FFE6D1"></stop><stop offset="1" stop-color="#F6B492"></stop></linearGradient><linearGradient id="foldsDayEchoright" x1="80%" y1="10%" x2="15%" y2="100%"><stop stop-color="#FFFEF6"></stop><stop offset="1" stop-color="#FFEBD4"></stop></linearGradient><linearGradient id="foldsDayEchobaseL" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#E1BBCA"></stop><stop offset="1" stop-color="#B89ACA"></stop></linearGradient><linearGradient id="foldsDayEchobaseR" x1="80%" y1="10%" x2="15%" y2="100%"><stop stop-color="#FFE2C9"></stop><stop offset="1" stop-color="#E5B8C2"></stop></linearGradient></defs><g clip-path="url(#foldsDayEchoclip)"><rect x="100" y="256" width="800" height="440" rx="0" fill="url(#foldsDayEchoback)"></rect><path d="M500 279 699 553 500 584 301 553Z" fill="url(#foldsDayEchopeak)" fill-rule="evenodd"></path><path d="M500 279 500 584 301 553Z" fill="url(#foldsDayEchopeakL)" fill-rule="evenodd"></path><path d="M112 387 500 545 600 610 550 720 280 720Z" fill="url(#foldsDayEcholeft)" fill-rule="evenodd"></path><path d="M500 545L528.29 533.51Q532 532 535.94 532.69L561.5 537.15Q565.44 537.84 567.78 534.6L582.99 513.57Q585.33 510.33 589.27 511.02L614.83 515.49Q618.77 516.18 621.11 512.94L636.33 491.91Q638.67 488.67 642.61 489.36L668.17 493.82Q672.11 494.51 674.45 491.27L689.66 470.24Q692 467 695.94 467.69L721.5 472.15Q725.44 472.84 727.78 469.6L742.99 448.57Q745.33 445.33 749.27 446.02L774.83 450.49Q778.77 451.18 781.11 447.94L796.33 426.91Q798.67 423.67 802.61 424.36L828.17 428.82Q832.11 429.51 834.45 426.27L849.66 405.24Q852 402 855.69 400.46L888 387L735 720H500Z" fill="url(#foldsDayEchoright)" fill-rule="evenodd"></path><path d="M306 649 500 545 500 700 280 700Z" fill="url(#foldsDayEchobaseL)" fill-rule="evenodd"></path><path d="M500 545 694 649 720 700 500 700Z" fill="url(#foldsDayEchobaseR)" fill-rule="evenodd"></path><g transform="translate(660 544) rotate(-22.1)"><g opacity=".63"><rect x="-51" y="-6" width="115" height="7" rx="1.8" fill="#AB8496"></rect><rect x="-51" y="17" width="75" height="7" rx="1.8" fill="#AB8496"></rect></g></g><path d="M112 387 500 545 M500 545L528.29 533.51Q532 532 535.94 532.69L561.5 537.15Q565.44 537.84 567.78 534.6L582.99 513.57Q585.33 510.33 589.27 511.02L614.83 515.49Q618.77 516.18 621.11 512.94L636.33 491.91Q638.67 488.67 642.61 489.36L668.17 493.82Q672.11 494.51 674.45 491.27L689.66 470.24Q692 467 695.94 467.69L721.5 472.15Q725.44 472.84 727.78 469.6L742.99 448.57Q745.33 445.33 749.27 446.02L774.83 450.49Q778.77 451.18 781.11 447.94L796.33 426.91Q798.67 423.67 802.61 424.36L828.17 428.82Q832.11 429.51 834.45 426.27L849.66 405.24Q852 402 855.69 400.46L888 387 M500 279V545" stroke="#FFFDF1" stroke-width="4" opacity="0.72" stroke-linecap="round" stroke-linejoin="round" fill="none"></path></g></svg></g></g>
+      </g>
+      <g transform="translate(125 85)">
+        <ellipse cx="0" cy="1" rx="32" ry="2.75" fill="#3D69B6" opacity=".55" filter="url(#foldsDay-sh)"></ellipse>
+        <path d="M-25 1Q-9 0 24 1Q9 4-25 1Z" fill="#3D69B6" opacity=".6"></path>
+        <g transform="rotate(-3) translate(-39 -37.596) scale(0.0975)"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="100 266 800 420"><defs><clipPath id="foldsDayMarkclip"><path d="M129.26 410.31Q112 387 140.57 391.99L293.37 418.7Q318 423 342.79 426.27L378.87 431.03Q388.65 432.32 394.44 424.34L488.41 294.96Q500 279 511.59 294.96L605.56 424.34Q611.35 432.32 621.13 431.03L657.21 426.27Q682 423 706.63 418.7L859.43 391.99Q888 387 870.74 410.31L706.77 631.75Q694 649 672.66 651.31L546.13 665.01Q500 670 453.87 665.01L327.34 651.31Q306 649 293.23 631.75Z"></path></clipPath><linearGradient id="foldsDayMarkback" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#BE99C0"></stop><stop offset="1" stop-color="#886694"></stop></linearGradient><linearGradient id="foldsDayMarkpeak" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#FFD598"></stop><stop offset="1" stop-color="#F39A60"></stop></linearGradient><linearGradient id="foldsDayMarkpeakL" x1="22%" y1="0%" x2="72%" y2="100%"><stop stop-color="#FFF3D1"></stop><stop offset="1" stop-color="#FFBC86"></stop></linearGradient><linearGradient id="foldsDayMarkleft" x1="22%" y1="0%" x2="72%" y2="100%"><stop stop-color="#FFE6D1"></stop><stop offset="1" stop-color="#F6B492"></stop></linearGradient><linearGradient id="foldsDayMarkright" x1="80%" y1="10%" x2="15%" y2="100%"><stop stop-color="#FFFEF6"></stop><stop offset="1" stop-color="#FFEBD4"></stop></linearGradient><linearGradient id="foldsDayMarkbaseL" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#E1BBCA"></stop><stop offset="1" stop-color="#B89ACA"></stop></linearGradient><linearGradient id="foldsDayMarkbaseR" x1="80%" y1="10%" x2="15%" y2="100%"><stop stop-color="#FFE2C9"></stop><stop offset="1" stop-color="#E5B8C2"></stop></linearGradient></defs><g clip-path="url(#foldsDayMarkclip)"><rect x="100" y="256" width="800" height="440" rx="0" fill="url(#foldsDayMarkback)"></rect><path d="M500 279 699 553 500 584 301 553Z" fill="url(#foldsDayMarkpeak)" fill-rule="evenodd"></path><path d="M500 279 500 584 301 553Z" fill="url(#foldsDayMarkpeakL)" fill-rule="evenodd"></path><path d="M112 387 500 545 600 610 550 720 280 720Z" fill="url(#foldsDayMarkleft)" fill-rule="evenodd"></path><path d="M500 545L528.29 533.51Q532 532 535.94 532.69L561.5 537.15Q565.44 537.84 567.78 534.6L582.99 513.57Q585.33 510.33 589.27 511.02L614.83 515.49Q618.77 516.18 621.11 512.94L636.33 491.91Q638.67 488.67 642.61 489.36L668.17 493.82Q672.11 494.51 674.45 491.27L689.66 470.24Q692 467 695.94 467.69L721.5 472.15Q725.44 472.84 727.78 469.6L742.99 448.57Q745.33 445.33 749.27 446.02L774.83 450.49Q778.77 451.18 781.11 447.94L796.33 426.91Q798.67 423.67 802.61 424.36L828.17 428.82Q832.11 429.51 834.45 426.27L849.66 405.24Q852 402 855.69 400.46L888 387L735 720H500Z" fill="url(#foldsDayMarkright)" fill-rule="evenodd"></path><path d="M306 649 500 545 500 700 280 700Z" fill="url(#foldsDayMarkbaseL)" fill-rule="evenodd"></path><path d="M500 545 694 649 720 700 500 700Z" fill="url(#foldsDayMarkbaseR)" fill-rule="evenodd"></path><g transform="translate(660 544) rotate(-22.1)"><g opacity=".63"><rect x="-51" y="-6" width="115" height="7" rx="1.8" fill="#AB8496"></rect><rect x="-51" y="17" width="75" height="7" rx="1.8" fill="#AB8496"></rect></g></g><path d="M112 387 500 545 M500 545L528.29 533.51Q532 532 535.94 532.69L561.5 537.15Q565.44 537.84 567.78 534.6L582.99 513.57Q585.33 510.33 589.27 511.02L614.83 515.49Q618.77 516.18 621.11 512.94L636.33 491.91Q638.67 488.67 642.61 489.36L668.17 493.82Q672.11 494.51 674.45 491.27L689.66 470.24Q692 467 695.94 467.69L721.5 472.15Q725.44 472.84 727.78 469.6L742.99 448.57Q745.33 445.33 749.27 446.02L774.83 450.49Q778.77 451.18 781.11 447.94L796.33 426.91Q798.67 423.67 802.61 424.36L828.17 428.82Q832.11 429.51 834.45 426.27L849.66 405.24Q852 402 855.69 400.46L888 387 M500 279V545" stroke="#FFFDF1" stroke-width="4" opacity="0.72" stroke-linecap="round" stroke-linejoin="round" fill="none"></path></g></svg></g>
+        <path d="M-40 1.4q14-1.3 27 .45m24 0q18-1.4 29-.35M-20 4q8-.7 17 .3m7 .15 10-.4" fill="none" stroke-width="1.35" stroke-linecap="round" stroke="#FFFFF7" opacity=".78"></path>
+        <path d="M-14 3Q-3 6 15 3L7 6H-5Z" fill="#F8A875" opacity=".47"></path>
+      </g>
+      <g>      <g transform="translate(0 3)">
+        <path d="M-1 85C94 108 174 111 252 96S336 70 391 79V119H-1Z" fill="url(#foldsDay-tide)"></path>
+        <path d="M-1 85C94 108 174 111 252 96S336 70 391 79" fill="none" stroke-width="1" stroke="#FFFFF7" opacity=".55"></path>
+        <path d="M221 115C296 102 332 68 390 76L390 97C328 87 292 106 221 115Z" fill="#3D69B6" opacity=".16" filter="url(#foldsDay-sh)"></path>
+        <path d="M209 117C266 113 340 66 391 76L391 94Q338 87 209 117Z" fill="url(#foldsDay-hem)"></path>
+        <path d="M123 117C201 110 259 87 321 88Q365 87 391 82V119Z" fill="url(#foldsDay-lip)"></path>
+        <path d="M123 117C201 110 259 87 321 88Q365 87 391 82" fill="none" stroke="#FFFFF7" opacity=".55" stroke-width=".85"></path>
+        <path d="M0 95Q30 99 68 101C137 104 169 111 235 117H0Z" fill="url(#foldsDay-lip)" opacity=".65"></path>
+      </g>
+      </g>
+      <rect x="0" y="0" width="390" height="117" fill="#3D69B6" filter="url(#foldsDay-paper)" opacity=".12" style="mix-blend-mode:soft-light;mask-image:linear-gradient(transparent,#000 70%)"></rect>
+    </svg>
+<svg viewBox="0 0 390 117" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="402" y="0" width="390" height="117" overflow="hidden">
+      <defs>
+        <linearGradient id="foldsNight-water" x1="0" x2="1" y1="0" y2=".19">
+          <stop stop-color="#39598C"></stop>
+          <stop offset=".46" stop-color="#506DA3"></stop>
+          <stop offset=".76" stop-color="#FFE6BB"></stop>
+          <stop offset="1" stop-color="#39598C"></stop>
+        </linearGradient>
+        <linearGradient id="foldsNight-tide" x1="0" y1="0" x2=".95" y2=".32">
+          <stop stop-color="#294879"></stop><stop offset=".65" stop-color="#39598C"></stop><stop offset="1" stop-color="#506DA3"></stop>
+        </linearGradient>
+        <linearGradient id="foldsNight-lip" x1=".3" y1="1" x2=".2" y2="0">
+          <stop stop-color="#18345E"></stop><stop offset=".88" stop-color="#294879"></stop>
+        </linearGradient>
+        <linearGradient id="foldsNight-hem" x1=".85" y1="0" x2=".9" y2="1">
+          <stop stop-color="#FFE6BB"></stop><stop offset="1" stop-color="#F3A278"></stop>
+        </linearGradient>
+        <radialGradient id="foldsNight-halo">
+          <stop stop-color="#FFE6BB" stop-opacity=".65"></stop><stop offset="1" stop-color="#FFE6BB" stop-opacity="0"></stop>
+        </radialGradient>
+        <filter id="foldsNight-sh" x="-35%" y="-200%" width="170%" height="500%"><feGaussianBlur stdDeviation="1.65"></feGaussianBlur></filter>
+        <filter id="foldsNight-paper" x="0%" y="0%" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency=".94" numOctaves="3" stitchTiles="stitch" seed="41"></feTurbulence>
+          <feColorMatrix type="saturate" values="0"></feColorMatrix>
+        </filter>
+        <linearGradient id="foldsNight-glass" x1="0" x2="0" y1="0" y2="1">
+          <stop stop-color="#30466B"></stop><stop offset=".29" stop-color="#506DA3"></stop><stop offset=".68" stop-color="#39598C"></stop><stop offset="1" stop-color="#294879"></stop>
+        </linearGradient>
+        <linearGradient id="foldsNight-light" x1="0" x2="0" y1="0" y2="1">
+          <stop stop-color="#FFE6BB"></stop><stop offset=".55" stop-color="#F3A278" stop-opacity=".5"></stop><stop offset="1" stop-color="#FFE6BB" stop-opacity="0"></stop>
+        </linearGradient>
+        <linearGradient id="foldsNight-dissolve" x1="0" x2="0" y1="0" y2="1">
+          <stop stop-color="white"></stop><stop offset="1" stop-color="white" stop-opacity="0"></stop>
+        </linearGradient>
+        <mask id="foldsNight-mirror" maskUnits="userSpaceOnUse" x="-80" y="0" width="160" height="32">
+          <rect x="-80" y="2" width="160" height="30" fill="url(#foldsNight-dissolve)"></rect>
+          <path d="M-78 6h156M-78 11h156M-78 18h156M-78 23h156" stroke="black" stroke-width="1.45"></path>
+        </mask>
+        <filter id="foldsNight-wet" x="-10%" y="-30%" width="120%" height="160%">
+          <feTurbulence type="fractalNoise" baseFrequency=".025 .28" numOctaves="2" seed="3" result="wave"></feTurbulence>
+          <feDisplacementMap in="SourceGraphic" in2="wave" scale="4" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+          <feGaussianBlur stdDeviation=".65 .25"></feGaussianBlur>
+        </filter>
+      <linearGradient id="foldsNightSky" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="-41.76" y2="117"><stop stop-color="#172949"></stop><stop offset="1" stop-color="#30466B"></stop></linearGradient><radialGradient id="foldsNightWarm" gradientUnits="userSpaceOnUse" cx="0" cy="0" r=".97" gradientTransform="translate(292.5 117) scale(257.4 100.8)"><stop stop-color="#895D69" stop-opacity="0.2196078431372549"></stop><stop offset="1" stop-color="#895D69" stop-opacity="0"></stop></radialGradient></defs><rect width="390" height="117" fill="url(#foldsNightSky)"></rect><rect width="390" height="117" fill="url(#foldsNightWarm)"></rect>
+      <g fill="#FFE6BB">
+        <circle cx="302" cy="42" r="41" fill="url(#foldsNight-halo)" opacity=".15"></circle>
+        <path d="M308 30a13.6 13.6 0 1 0 6 20.5A14.3 14.3 0 0 1 308 30Z"></path>
+        <path d="m252 35 1.05 3.8 3.45 1.05-3.45 1.05L252 45l-.95-4.1-3.5-1.05 3.5-1.05Z" opacity=".8"></path>
+        <circle cx="342" cy="22" r="1.15"></circle><circle cx="361" cy="48" r=".85"></circle>
+        <circle cx="214" cy="56" r="1.15"></circle><circle cx="74" cy="34" r=".95"></circle><circle cx="49" cy="48" r="1.2" opacity=".68"></circle>
+      </g>
+      <g>
+      <g>
+        <path d="M0 68C66 65 96 81 173 79S301 62 390 70V117H0Z" fill="url(#foldsNight-water)" opacity=".58"></path>
+        <path d="M0 68C66 65 96 81 173 79S301 62 390 70" fill="none" stroke="#BCD7FF" stroke-width=".8" opacity=".45"></path>
+      </g>
+      <path d="M0 75C73 83 105 71 181 76S300 88 390 59V117H0Z" fill="url(#foldsNight-water)"></path>
+      <path d="M0 75C73 83 105 71 181 76S300 88 390 59" fill="none" stroke="#BCD7FF" stroke-width=".85" opacity=".71"></path>
+      <path d="M0 75C73 83 105 71 181 76S300 88 390 59V117H0Z" fill="url(#foldsNight-glass)" opacity=".42"></path>
+      <g opacity=".87"><g style="opacity: 0.55;">
+        <ellipse cx="296" cy="75" rx="69" ry="34" fill="url(#foldsNight-halo)" opacity=".83"></ellipse>
+        <path d="M277 70Q270 74 315 74L310 76H278L285 80H309L313 83H274L285 86H307L304 89H284L279 92H315L301 94H285L292 98H308L284 101L300 105L291 110L315 115L296 118L275 114L301 109L280 104L287 101L275 99L301 96L290 89L272 87L307 81L283 80L311 71Z" fill="url(#foldsNight-light)" opacity=".66"></path>
+        <path d="M274 72h42m-55 3h7m9 0h22m4 0h21M288 78h17m-36 4h27m18 0h5m-38 4h28m-19 5h16m-26 4h21m-5 5h12m-25 6h7" fill="none" stroke="#FFE6BB" stroke-linecap="round" stroke-width="1.5"></path>
+      </g></g>
+      <g opacity=".66">
+      <g fill="none" stroke-linecap="round">
+        <path d="M-2 78q29 1 63 0m-24 7h17m129-7h62m-33 3h26m102-5h48M60 96h33m120-5h32m76-1h43M8 106h46m12 0h7m77 3h26m5 0h29m127-5h63" stroke="#BCD7FF" stroke-opacity=".41" stroke-width="1.05"></path>
+        <path d="M-8 92q26-1 49 1m169 7h46m-111 13h63M312 98h41m7 0h20M82 103h15" stroke="#18345E" opacity=".24" stroke-width="1.2"></path>
+      </g>
+</g>
+      </g>
+      <g mask="url(#foldsNight-mirror)" transform="translate(125 85)" style="opacity: 0.46; display: inline;">
+        <g filter="url(#foldsNight-wet)"><g transform="translate(-1 2) scale(1 -.60) rotate(-3) translate(-39 -37.596) scale(0.0975)"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="100 266 800 420"><defs><clipPath id="foldsNightEchoclip"><path d="M129.26 410.31Q112 387 140.57 391.99L293.37 418.7Q318 423 342.79 426.27L378.87 431.03Q388.65 432.32 394.44 424.34L488.41 294.96Q500 279 511.59 294.96L605.56 424.34Q611.35 432.32 621.13 431.03L657.21 426.27Q682 423 706.63 418.7L859.43 391.99Q888 387 870.74 410.31L706.77 631.75Q694 649 672.66 651.31L546.13 665.01Q500 670 453.87 665.01L327.34 651.31Q306 649 293.23 631.75Z"></path></clipPath><linearGradient id="foldsNightEchoback" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#BE99C0"></stop><stop offset="1" stop-color="#886694"></stop></linearGradient><linearGradient id="foldsNightEchopeak" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#FFD598"></stop><stop offset="1" stop-color="#F39A60"></stop></linearGradient><linearGradient id="foldsNightEchopeakL" x1="22%" y1="0%" x2="72%" y2="100%"><stop stop-color="#FFF3D1"></stop><stop offset="1" stop-color="#FFBC86"></stop></linearGradient><linearGradient id="foldsNightEcholeft" x1="22%" y1="0%" x2="72%" y2="100%"><stop stop-color="#FFE6D1"></stop><stop offset="1" stop-color="#F6B492"></stop></linearGradient><linearGradient id="foldsNightEchoright" x1="80%" y1="10%" x2="15%" y2="100%"><stop stop-color="#FFFEF6"></stop><stop offset="1" stop-color="#FFEBD4"></stop></linearGradient><linearGradient id="foldsNightEchobaseL" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#E1BBCA"></stop><stop offset="1" stop-color="#B89ACA"></stop></linearGradient><linearGradient id="foldsNightEchobaseR" x1="80%" y1="10%" x2="15%" y2="100%"><stop stop-color="#FFE2C9"></stop><stop offset="1" stop-color="#E5B8C2"></stop></linearGradient></defs><g clip-path="url(#foldsNightEchoclip)"><rect x="100" y="256" width="800" height="440" rx="0" fill="url(#foldsNightEchoback)"></rect><path d="M500 279 699 553 500 584 301 553Z" fill="url(#foldsNightEchopeak)" fill-rule="evenodd"></path><path d="M500 279 500 584 301 553Z" fill="url(#foldsNightEchopeakL)" fill-rule="evenodd"></path><path d="M112 387 500 545 600 610 550 720 280 720Z" fill="url(#foldsNightEcholeft)" fill-rule="evenodd"></path><path d="M500 545L528.29 533.51Q532 532 535.94 532.69L561.5 537.15Q565.44 537.84 567.78 534.6L582.99 513.57Q585.33 510.33 589.27 511.02L614.83 515.49Q618.77 516.18 621.11 512.94L636.33 491.91Q638.67 488.67 642.61 489.36L668.17 493.82Q672.11 494.51 674.45 491.27L689.66 470.24Q692 467 695.94 467.69L721.5 472.15Q725.44 472.84 727.78 469.6L742.99 448.57Q745.33 445.33 749.27 446.02L774.83 450.49Q778.77 451.18 781.11 447.94L796.33 426.91Q798.67 423.67 802.61 424.36L828.17 428.82Q832.11 429.51 834.45 426.27L849.66 405.24Q852 402 855.69 400.46L888 387L735 720H500Z" fill="url(#foldsNightEchoright)" fill-rule="evenodd"></path><path d="M306 649 500 545 500 700 280 700Z" fill="url(#foldsNightEchobaseL)" fill-rule="evenodd"></path><path d="M500 545 694 649 720 700 500 700Z" fill="url(#foldsNightEchobaseR)" fill-rule="evenodd"></path><g transform="translate(660 544) rotate(-22.1)"><g opacity=".63"><rect x="-51" y="-6" width="115" height="7" rx="1.8" fill="#AB8496"></rect><rect x="-51" y="17" width="75" height="7" rx="1.8" fill="#AB8496"></rect></g></g><path d="M112 387 500 545 M500 545L528.29 533.51Q532 532 535.94 532.69L561.5 537.15Q565.44 537.84 567.78 534.6L582.99 513.57Q585.33 510.33 589.27 511.02L614.83 515.49Q618.77 516.18 621.11 512.94L636.33 491.91Q638.67 488.67 642.61 489.36L668.17 493.82Q672.11 494.51 674.45 491.27L689.66 470.24Q692 467 695.94 467.69L721.5 472.15Q725.44 472.84 727.78 469.6L742.99 448.57Q745.33 445.33 749.27 446.02L774.83 450.49Q778.77 451.18 781.11 447.94L796.33 426.91Q798.67 423.67 802.61 424.36L828.17 428.82Q832.11 429.51 834.45 426.27L849.66 405.24Q852 402 855.69 400.46L888 387 M500 279V545" stroke="#FFFDF1" stroke-width="4" opacity="0.72" stroke-linecap="round" stroke-linejoin="round" fill="none"></path></g></svg></g></g>
+      </g>
+      <g transform="translate(125 85)">
+        <ellipse cx="0" cy="1" rx="32" ry="2.75" fill="#18345E" opacity=".55" filter="url(#foldsNight-sh)"></ellipse>
+        <path d="M-25 1Q-9 0 24 1Q9 4-25 1Z" fill="#18345E" opacity=".6"></path>
+        <g transform="rotate(-3) translate(-39 -37.596) scale(0.0975)"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="100 266 800 420"><defs><clipPath id="foldsNightMarkclip"><path d="M129.26 410.31Q112 387 140.57 391.99L293.37 418.7Q318 423 342.79 426.27L378.87 431.03Q388.65 432.32 394.44 424.34L488.41 294.96Q500 279 511.59 294.96L605.56 424.34Q611.35 432.32 621.13 431.03L657.21 426.27Q682 423 706.63 418.7L859.43 391.99Q888 387 870.74 410.31L706.77 631.75Q694 649 672.66 651.31L546.13 665.01Q500 670 453.87 665.01L327.34 651.31Q306 649 293.23 631.75Z"></path></clipPath><linearGradient id="foldsNightMarkback" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#BE99C0"></stop><stop offset="1" stop-color="#886694"></stop></linearGradient><linearGradient id="foldsNightMarkpeak" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#FFD598"></stop><stop offset="1" stop-color="#F39A60"></stop></linearGradient><linearGradient id="foldsNightMarkpeakL" x1="22%" y1="0%" x2="72%" y2="100%"><stop stop-color="#FFF3D1"></stop><stop offset="1" stop-color="#FFBC86"></stop></linearGradient><linearGradient id="foldsNightMarkleft" x1="22%" y1="0%" x2="72%" y2="100%"><stop stop-color="#FFE6D1"></stop><stop offset="1" stop-color="#F6B492"></stop></linearGradient><linearGradient id="foldsNightMarkright" x1="80%" y1="10%" x2="15%" y2="100%"><stop stop-color="#FFFEF6"></stop><stop offset="1" stop-color="#FFEBD4"></stop></linearGradient><linearGradient id="foldsNightMarkbaseL" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#E1BBCA"></stop><stop offset="1" stop-color="#B89ACA"></stop></linearGradient><linearGradient id="foldsNightMarkbaseR" x1="80%" y1="10%" x2="15%" y2="100%"><stop stop-color="#FFE2C9"></stop><stop offset="1" stop-color="#E5B8C2"></stop></linearGradient></defs><g clip-path="url(#foldsNightMarkclip)"><rect x="100" y="256" width="800" height="440" rx="0" fill="url(#foldsNightMarkback)"></rect><path d="M500 279 699 553 500 584 301 553Z" fill="url(#foldsNightMarkpeak)" fill-rule="evenodd"></path><path d="M500 279 500 584 301 553Z" fill="url(#foldsNightMarkpeakL)" fill-rule="evenodd"></path><path d="M112 387 500 545 600 610 550 720 280 720Z" fill="url(#foldsNightMarkleft)" fill-rule="evenodd"></path><path d="M500 545L528.29 533.51Q532 532 535.94 532.69L561.5 537.15Q565.44 537.84 567.78 534.6L582.99 513.57Q585.33 510.33 589.27 511.02L614.83 515.49Q618.77 516.18 621.11 512.94L636.33 491.91Q638.67 488.67 642.61 489.36L668.17 493.82Q672.11 494.51 674.45 491.27L689.66 470.24Q692 467 695.94 467.69L721.5 472.15Q725.44 472.84 727.78 469.6L742.99 448.57Q745.33 445.33 749.27 446.02L774.83 450.49Q778.77 451.18 781.11 447.94L796.33 426.91Q798.67 423.67 802.61 424.36L828.17 428.82Q832.11 429.51 834.45 426.27L849.66 405.24Q852 402 855.69 400.46L888 387L735 720H500Z" fill="url(#foldsNightMarkright)" fill-rule="evenodd"></path><path d="M306 649 500 545 500 700 280 700Z" fill="url(#foldsNightMarkbaseL)" fill-rule="evenodd"></path><path d="M500 545 694 649 720 700 500 700Z" fill="url(#foldsNightMarkbaseR)" fill-rule="evenodd"></path><g transform="translate(660 544) rotate(-22.1)"><g opacity=".63"><rect x="-51" y="-6" width="115" height="7" rx="1.8" fill="#AB8496"></rect><rect x="-51" y="17" width="75" height="7" rx="1.8" fill="#AB8496"></rect></g></g><path d="M112 387 500 545 M500 545L528.29 533.51Q532 532 535.94 532.69L561.5 537.15Q565.44 537.84 567.78 534.6L582.99 513.57Q585.33 510.33 589.27 511.02L614.83 515.49Q618.77 516.18 621.11 512.94L636.33 491.91Q638.67 488.67 642.61 489.36L668.17 493.82Q672.11 494.51 674.45 491.27L689.66 470.24Q692 467 695.94 467.69L721.5 472.15Q725.44 472.84 727.78 469.6L742.99 448.57Q745.33 445.33 749.27 446.02L774.83 450.49Q778.77 451.18 781.11 447.94L796.33 426.91Q798.67 423.67 802.61 424.36L828.17 428.82Q832.11 429.51 834.45 426.27L849.66 405.24Q852 402 855.69 400.46L888 387 M500 279V545" stroke="#FFFDF1" stroke-width="4" opacity="0.72" stroke-linecap="round" stroke-linejoin="round" fill="none"></path></g></svg></g>
+        <path d="M-40 1.4q14-1.3 27 .45m24 0q18-1.4 29-.35M-20 4q8-.7 17 .3m7 .15 10-.4" fill="none" stroke-width="1.35" stroke-linecap="round" stroke="#BCD7FF" opacity=".78"></path>
+        <path d="M-14 3Q-3 6 15 3L7 6H-5Z" fill="#F3A278" opacity=".47"></path>
+      </g>
+      <g>      <g transform="translate(0 3)">
+        <path d="M-1 85C94 108 174 111 252 96S336 70 391 79V119H-1Z" fill="url(#foldsNight-tide)"></path>
+        <path d="M-1 85C94 108 174 111 252 96S336 70 391 79" fill="none" stroke-width="1" stroke="#BCD7FF" opacity=".55"></path>
+        <path d="M221 115C296 102 332 68 390 76L390 97C328 87 292 106 221 115Z" fill="#18345E" opacity=".16" filter="url(#foldsNight-sh)"></path>
+        <path d="M209 117C266 113 340 66 391 76L391 94Q338 87 209 117Z" fill="url(#foldsNight-hem)"></path>
+        <path d="M123 117C201 110 259 87 321 88Q365 87 391 82V119Z" fill="url(#foldsNight-lip)"></path>
+        <path d="M123 117C201 110 259 87 321 88Q365 87 391 82" fill="none" stroke="#BCD7FF" opacity=".55" stroke-width=".85"></path>
+        <path d="M0 95Q30 99 68 101C137 104 169 111 235 117H0Z" fill="url(#foldsNight-lip)" opacity=".65"></path>
+      </g>
+      </g>
+      <rect x="0" y="0" width="390" height="117" fill="#18345E" filter="url(#foldsNight-paper)" opacity=".12" style="mix-blend-mode:soft-light;mask-image:linear-gradient(transparent,#000 70%)"></rect>
+    </svg>
+<svg viewBox="0 0 390 117" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="0" y="129" width="390" height="117" overflow="hidden">
+      <defs>
+        <linearGradient id="mirrorDay-water" x1="0" x2="1" y1="0" y2=".19">
+          <stop stop-color="#9FBFEB"></stop>
+          <stop offset=".46" stop-color="#C3D6F1"></stop>
+          <stop offset=".76" stop-color="#FFF1C9"></stop>
+          <stop offset="1" stop-color="#9FBFEB"></stop>
+        </linearGradient>
+        <linearGradient id="mirrorDay-sun" x1=".5" y1="0" x2=".5" y2="1">
+          <stop stop-color="#F8A875"></stop><stop offset="1" stop-color="#FFF1C9"></stop>
+        </linearGradient>
+        <radialGradient id="mirrorDay-halo">
+          <stop stop-color="#FFF1C9" stop-opacity=".65"></stop><stop offset="1" stop-color="#FFF1C9" stop-opacity="0"></stop>
+        </radialGradient>
+        <filter id="mirrorDay-sh" x="-35%" y="-200%" width="170%" height="500%"><feGaussianBlur stdDeviation="1.65"></feGaussianBlur></filter>
+        <filter id="mirrorDay-paper" x="0%" y="0%" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency=".94" numOctaves="3" stitchTiles="stitch" seed="41"></feTurbulence>
+          <feColorMatrix type="saturate" values="0"></feColorMatrix>
+        </filter>
+        <linearGradient id="mirrorDay-glass" x1="0" x2="0" y1="0" y2="1">
+          <stop stop-color="#FFF0DF"></stop><stop offset=".29" stop-color="#C3D6F1"></stop><stop offset=".68" stop-color="#9FBFEB"></stop><stop offset="1" stop-color="#719BD9"></stop>
+        </linearGradient>
+        <linearGradient id="mirrorDay-light" x1="0" x2="0" y1="0" y2="1">
+          <stop stop-color="#FFF1C9"></stop><stop offset=".55" stop-color="#F8A875" stop-opacity=".5"></stop><stop offset="1" stop-color="#FFF1C9" stop-opacity="0"></stop>
+        </linearGradient>
+        <linearGradient id="mirrorDay-dissolve" x1="0" x2="0" y1="0" y2="1">
+          <stop stop-color="white"></stop><stop offset="1" stop-color="white" stop-opacity="0"></stop>
+        </linearGradient>
+        <mask id="mirrorDay-mirror" maskUnits="userSpaceOnUse" x="-80" y="0" width="160" height="32">
+          <rect x="-80" y="2" width="160" height="30" fill="url(#mirrorDay-dissolve)"></rect>
+          <path d="M-78 6h156M-78 11h156M-78 18h156M-78 23h156" stroke="black" stroke-width="1.45"></path>
+        </mask>
+        <filter id="mirrorDay-wet" x="-10%" y="-30%" width="120%" height="160%">
+          <feTurbulence type="fractalNoise" baseFrequency=".025 .28" numOctaves="2" seed="3" result="wave"></feTurbulence>
+          <feDisplacementMap in="SourceGraphic" in2="wave" scale="4" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+          <feGaussianBlur stdDeviation=".65 .25"></feGaussianBlur>
+        </filter>
+      <linearGradient id="mirrorDaySky" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="-41.76" y2="117"><stop stop-color="#D7E8FC"></stop><stop offset="1" stop-color="#FFF0DF"></stop></linearGradient><radialGradient id="mirrorDayWarm" gradientUnits="userSpaceOnUse" cx="0" cy="0" r=".97" gradientTransform="translate(292.5 117) scale(257.4 100.8)"><stop stop-color="#FFDEBA" stop-opacity="1"></stop><stop offset="1" stop-color="#FFDEBA" stop-opacity="0"></stop></radialGradient></defs><rect width="390" height="117" fill="url(#mirrorDaySky)"></rect><rect width="390" height="117" fill="url(#mirrorDayWarm)"></rect>
+      <g>
+        <ellipse cx="296" cy="68" rx="81" ry="43" fill="url(#mirrorDay-halo)"></ellipse>
+        <circle cx="296" cy="69" r="20" fill="url(#mirrorDay-sun)"></circle>
+      </g>
+      <g>
+      <path d="M0 70Q86 68 174 70T390 69V118H0Z" fill="url(#mirrorDay-glass)"></path>
+      <path d="M0 70Q86 68 174 70T390 69" fill="none" stroke="#FFFFF7" stroke-opacity=".72"></path>
+      <path d="M0 70Q86 68 174 70T390 69V118H0Z" fill="url(#mirrorDay-water)" opacity=".16"></path>
+      <g style="opacity: 1;">
+        <ellipse cx="296" cy="75" rx="69" ry="34" fill="url(#mirrorDay-halo)" opacity=".83"></ellipse>
+        <path d="M277 70Q270 74 315 74L310 76H278L285 80H309L313 83H274L285 86H307L304 89H284L279 92H315L301 94H285L292 98H308L284 101L300 105L291 110L315 115L296 118L275 114L301 109L280 104L287 101L275 99L301 96L290 89L272 87L307 81L283 80L311 71Z" fill="url(#mirrorDay-light)" opacity=".66"></path>
+        <path d="M274 72h42m-55 3h7m9 0h22m4 0h21M288 78h17m-36 4h27m18 0h5m-38 4h28m-19 5h16m-26 4h21m-5 5h12m-25 6h7" fill="none" stroke="#FFF1C9" stroke-linecap="round" stroke-width="1.5"></path>
+      </g>
+      </g>
+      <g mask="url(#mirrorDay-mirror)" transform="translate(186 86)" style="opacity: 0.62; display: inline;">
+        <g filter="url(#mirrorDay-wet)"><g transform="translate(-1 2) scale(1 -.60) rotate(-3) translate(-66 -63.623999999999995) scale(0.165)"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="100 266 800 420"><defs><clipPath id="mirrorDayEchoclip"><path d="M129.26 410.31Q112 387 140.57 391.99L293.37 418.7Q318 423 342.79 426.27L378.87 431.03Q388.65 432.32 394.44 424.34L488.41 294.96Q500 279 511.59 294.96L605.56 424.34Q611.35 432.32 621.13 431.03L657.21 426.27Q682 423 706.63 418.7L859.43 391.99Q888 387 870.74 410.31L706.77 631.75Q694 649 672.66 651.31L546.13 665.01Q500 670 453.87 665.01L327.34 651.31Q306 649 293.23 631.75Z"></path></clipPath><linearGradient id="mirrorDayEchoback" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#BE99C0"></stop><stop offset="1" stop-color="#886694"></stop></linearGradient><linearGradient id="mirrorDayEchopeak" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#FFD598"></stop><stop offset="1" stop-color="#F39A60"></stop></linearGradient><linearGradient id="mirrorDayEchopeakL" x1="22%" y1="0%" x2="72%" y2="100%"><stop stop-color="#FFF3D1"></stop><stop offset="1" stop-color="#FFBC86"></stop></linearGradient><linearGradient id="mirrorDayEcholeft" x1="22%" y1="0%" x2="72%" y2="100%"><stop stop-color="#FFE6D1"></stop><stop offset="1" stop-color="#F6B492"></stop></linearGradient><linearGradient id="mirrorDayEchoright" x1="80%" y1="10%" x2="15%" y2="100%"><stop stop-color="#FFFEF6"></stop><stop offset="1" stop-color="#FFEBD4"></stop></linearGradient><linearGradient id="mirrorDayEchobaseL" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#E1BBCA"></stop><stop offset="1" stop-color="#B89ACA"></stop></linearGradient><linearGradient id="mirrorDayEchobaseR" x1="80%" y1="10%" x2="15%" y2="100%"><stop stop-color="#FFE2C9"></stop><stop offset="1" stop-color="#E5B8C2"></stop></linearGradient></defs><g clip-path="url(#mirrorDayEchoclip)"><rect x="100" y="256" width="800" height="440" rx="0" fill="url(#mirrorDayEchoback)"></rect><path d="M500 279 699 553 500 584 301 553Z" fill="url(#mirrorDayEchopeak)" fill-rule="evenodd"></path><path d="M500 279 500 584 301 553Z" fill="url(#mirrorDayEchopeakL)" fill-rule="evenodd"></path><path d="M112 387 500 545 600 610 550 720 280 720Z" fill="url(#mirrorDayEcholeft)" fill-rule="evenodd"></path><path d="M500 545L528.29 533.51Q532 532 535.94 532.69L561.5 537.15Q565.44 537.84 567.78 534.6L582.99 513.57Q585.33 510.33 589.27 511.02L614.83 515.49Q618.77 516.18 621.11 512.94L636.33 491.91Q638.67 488.67 642.61 489.36L668.17 493.82Q672.11 494.51 674.45 491.27L689.66 470.24Q692 467 695.94 467.69L721.5 472.15Q725.44 472.84 727.78 469.6L742.99 448.57Q745.33 445.33 749.27 446.02L774.83 450.49Q778.77 451.18 781.11 447.94L796.33 426.91Q798.67 423.67 802.61 424.36L828.17 428.82Q832.11 429.51 834.45 426.27L849.66 405.24Q852 402 855.69 400.46L888 387L735 720H500Z" fill="url(#mirrorDayEchoright)" fill-rule="evenodd"></path><path d="M306 649 500 545 500 700 280 700Z" fill="url(#mirrorDayEchobaseL)" fill-rule="evenodd"></path><path d="M500 545 694 649 720 700 500 700Z" fill="url(#mirrorDayEchobaseR)" fill-rule="evenodd"></path><g transform="translate(660 544) rotate(-22.1)"><g opacity=".63"><rect x="-51" y="-6" width="115" height="7" rx="1.8" fill="#AB8496"></rect><rect x="-51" y="17" width="75" height="7" rx="1.8" fill="#AB8496"></rect></g></g><path d="M112 387 500 545 M500 545L528.29 533.51Q532 532 535.94 532.69L561.5 537.15Q565.44 537.84 567.78 534.6L582.99 513.57Q585.33 510.33 589.27 511.02L614.83 515.49Q618.77 516.18 621.11 512.94L636.33 491.91Q638.67 488.67 642.61 489.36L668.17 493.82Q672.11 494.51 674.45 491.27L689.66 470.24Q692 467 695.94 467.69L721.5 472.15Q725.44 472.84 727.78 469.6L742.99 448.57Q745.33 445.33 749.27 446.02L774.83 450.49Q778.77 451.18 781.11 447.94L796.33 426.91Q798.67 423.67 802.61 424.36L828.17 428.82Q832.11 429.51 834.45 426.27L849.66 405.24Q852 402 855.69 400.46L888 387 M500 279V545" stroke="#FFFDF1" stroke-width="4" opacity="0.72" stroke-linecap="round" stroke-linejoin="round" fill="none"></path></g></svg></g></g>
+      </g>
+      <g transform="translate(186 86)">
+        <ellipse cx="0" cy="1" rx="32" ry="2.75" fill="#3D69B6" opacity=".55" filter="url(#mirrorDay-sh)"></ellipse>
+        <path d="M-25 1Q-9 0 24 1Q9 4-25 1Z" fill="#3D69B6" opacity=".6"></path>
+        <g transform="rotate(-3) translate(-66 -63.623999999999995) scale(0.165)"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="100 266 800 420"><defs><clipPath id="mirrorDayMarkclip"><path d="M129.26 410.31Q112 387 140.57 391.99L293.37 418.7Q318 423 342.79 426.27L378.87 431.03Q388.65 432.32 394.44 424.34L488.41 294.96Q500 279 511.59 294.96L605.56 424.34Q611.35 432.32 621.13 431.03L657.21 426.27Q682 423 706.63 418.7L859.43 391.99Q888 387 870.74 410.31L706.77 631.75Q694 649 672.66 651.31L546.13 665.01Q500 670 453.87 665.01L327.34 651.31Q306 649 293.23 631.75Z"></path></clipPath><linearGradient id="mirrorDayMarkback" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#BE99C0"></stop><stop offset="1" stop-color="#886694"></stop></linearGradient><linearGradient id="mirrorDayMarkpeak" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#FFD598"></stop><stop offset="1" stop-color="#F39A60"></stop></linearGradient><linearGradient id="mirrorDayMarkpeakL" x1="22%" y1="0%" x2="72%" y2="100%"><stop stop-color="#FFF3D1"></stop><stop offset="1" stop-color="#FFBC86"></stop></linearGradient><linearGradient id="mirrorDayMarkleft" x1="22%" y1="0%" x2="72%" y2="100%"><stop stop-color="#FFE6D1"></stop><stop offset="1" stop-color="#F6B492"></stop></linearGradient><linearGradient id="mirrorDayMarkright" x1="80%" y1="10%" x2="15%" y2="100%"><stop stop-color="#FFFEF6"></stop><stop offset="1" stop-color="#FFEBD4"></stop></linearGradient><linearGradient id="mirrorDayMarkbaseL" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#E1BBCA"></stop><stop offset="1" stop-color="#B89ACA"></stop></linearGradient><linearGradient id="mirrorDayMarkbaseR" x1="80%" y1="10%" x2="15%" y2="100%"><stop stop-color="#FFE2C9"></stop><stop offset="1" stop-color="#E5B8C2"></stop></linearGradient></defs><g clip-path="url(#mirrorDayMarkclip)"><rect x="100" y="256" width="800" height="440" rx="0" fill="url(#mirrorDayMarkback)"></rect><path d="M500 279 699 553 500 584 301 553Z" fill="url(#mirrorDayMarkpeak)" fill-rule="evenodd"></path><path d="M500 279 500 584 301 553Z" fill="url(#mirrorDayMarkpeakL)" fill-rule="evenodd"></path><path d="M112 387 500 545 600 610 550 720 280 720Z" fill="url(#mirrorDayMarkleft)" fill-rule="evenodd"></path><path d="M500 545L528.29 533.51Q532 532 535.94 532.69L561.5 537.15Q565.44 537.84 567.78 534.6L582.99 513.57Q585.33 510.33 589.27 511.02L614.83 515.49Q618.77 516.18 621.11 512.94L636.33 491.91Q638.67 488.67 642.61 489.36L668.17 493.82Q672.11 494.51 674.45 491.27L689.66 470.24Q692 467 695.94 467.69L721.5 472.15Q725.44 472.84 727.78 469.6L742.99 448.57Q745.33 445.33 749.27 446.02L774.83 450.49Q778.77 451.18 781.11 447.94L796.33 426.91Q798.67 423.67 802.61 424.36L828.17 428.82Q832.11 429.51 834.45 426.27L849.66 405.24Q852 402 855.69 400.46L888 387L735 720H500Z" fill="url(#mirrorDayMarkright)" fill-rule="evenodd"></path><path d="M306 649 500 545 500 700 280 700Z" fill="url(#mirrorDayMarkbaseL)" fill-rule="evenodd"></path><path d="M500 545 694 649 720 700 500 700Z" fill="url(#mirrorDayMarkbaseR)" fill-rule="evenodd"></path><g transform="translate(660 544) rotate(-22.1)"><g opacity=".63"><rect x="-51" y="-6" width="115" height="7" rx="1.8" fill="#AB8496"></rect><rect x="-51" y="17" width="75" height="7" rx="1.8" fill="#AB8496"></rect></g></g><path d="M112 387 500 545 M500 545L528.29 533.51Q532 532 535.94 532.69L561.5 537.15Q565.44 537.84 567.78 534.6L582.99 513.57Q585.33 510.33 589.27 511.02L614.83 515.49Q618.77 516.18 621.11 512.94L636.33 491.91Q638.67 488.67 642.61 489.36L668.17 493.82Q672.11 494.51 674.45 491.27L689.66 470.24Q692 467 695.94 467.69L721.5 472.15Q725.44 472.84 727.78 469.6L742.99 448.57Q745.33 445.33 749.27 446.02L774.83 450.49Q778.77 451.18 781.11 447.94L796.33 426.91Q798.67 423.67 802.61 424.36L828.17 428.82Q832.11 429.51 834.45 426.27L849.66 405.24Q852 402 855.69 400.46L888 387 M500 279V545" stroke="#FFFDF1" stroke-width="4" opacity="0.72" stroke-linecap="round" stroke-linejoin="round" fill="none"></path></g></svg></g>
+        <path d="M-40 1.4q14-1.3 27 .45m24 0q18-1.4 29-.35M-20 4q8-.7 17 .3m7 .15 10-.4" fill="none" stroke-width="1.35" stroke-linecap="round" stroke="#FFFFF7" opacity=".78"></path>
+        <path d="M-14 3Q-3 6 15 3L7 6H-5Z" fill="#F8A875" opacity=".47"></path>
+      </g>
+      <g>
+      <g fill="none" stroke-linecap="round">
+        <path d="M-2 78q29 1 63 0m-24 7h17m129-7h62m-33 3h26m102-5h48M60 96h33m120-5h32m76-1h43M8 106h46m12 0h7m77 3h26m5 0h29m127-5h63" stroke="#FFFFF7" stroke-opacity=".41" stroke-width="1.05"></path>
+        <path d="M-8 92q26-1 49 1m169 7h46m-111 13h63M312 98h41m7 0h20M82 103h15" stroke="#3D69B6" opacity=".24" stroke-width="1.2"></path>
+      </g>
+      <path d="M0 113C85 106 207 120 390 109V119H0Z" fill="#3D69B6" opacity=".18"></path>
+      </g>
+      <rect x="0" y="0" width="390" height="117" fill="#3D69B6" filter="url(#mirrorDay-paper)" opacity=".12" style="mix-blend-mode:soft-light;mask-image:linear-gradient(transparent,#000 70%)"></rect>
+    </svg>
+<svg viewBox="0 0 390 117" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" x="402" y="129" width="390" height="117" overflow="hidden">
+      <defs>
+        <linearGradient id="mirrorNight-water" x1="0" x2="1" y1="0" y2=".19">
+          <stop stop-color="#39598C"></stop>
+          <stop offset=".46" stop-color="#506DA3"></stop>
+          <stop offset=".76" stop-color="#FFE6BB"></stop>
+          <stop offset="1" stop-color="#39598C"></stop>
+        </linearGradient>
+        <radialGradient id="mirrorNight-halo">
+          <stop stop-color="#FFE6BB" stop-opacity=".65"></stop><stop offset="1" stop-color="#FFE6BB" stop-opacity="0"></stop>
+        </radialGradient>
+        <filter id="mirrorNight-sh" x="-35%" y="-200%" width="170%" height="500%"><feGaussianBlur stdDeviation="1.65"></feGaussianBlur></filter>
+        <filter id="mirrorNight-paper" x="0%" y="0%" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency=".94" numOctaves="3" stitchTiles="stitch" seed="41"></feTurbulence>
+          <feColorMatrix type="saturate" values="0"></feColorMatrix>
+        </filter>
+        <linearGradient id="mirrorNight-glass" x1="0" x2="0" y1="0" y2="1">
+          <stop stop-color="#30466B"></stop><stop offset=".29" stop-color="#506DA3"></stop><stop offset=".68" stop-color="#39598C"></stop><stop offset="1" stop-color="#294879"></stop>
+        </linearGradient>
+        <linearGradient id="mirrorNight-light" x1="0" x2="0" y1="0" y2="1">
+          <stop stop-color="#FFE6BB"></stop><stop offset=".55" stop-color="#F3A278" stop-opacity=".5"></stop><stop offset="1" stop-color="#FFE6BB" stop-opacity="0"></stop>
+        </linearGradient>
+        <linearGradient id="mirrorNight-dissolve" x1="0" x2="0" y1="0" y2="1">
+          <stop stop-color="white"></stop><stop offset="1" stop-color="white" stop-opacity="0"></stop>
+        </linearGradient>
+        <mask id="mirrorNight-mirror" maskUnits="userSpaceOnUse" x="-80" y="0" width="160" height="32">
+          <rect x="-80" y="2" width="160" height="30" fill="url(#mirrorNight-dissolve)"></rect>
+          <path d="M-78 6h156M-78 11h156M-78 18h156M-78 23h156" stroke="black" stroke-width="1.45"></path>
+        </mask>
+        <filter id="mirrorNight-wet" x="-10%" y="-30%" width="120%" height="160%">
+          <feTurbulence type="fractalNoise" baseFrequency=".025 .28" numOctaves="2" seed="3" result="wave"></feTurbulence>
+          <feDisplacementMap in="SourceGraphic" in2="wave" scale="4" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+          <feGaussianBlur stdDeviation=".65 .25"></feGaussianBlur>
+        </filter>
+      <linearGradient id="mirrorNightSky" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="-41.76" y2="117"><stop stop-color="#172949"></stop><stop offset="1" stop-color="#30466B"></stop></linearGradient><radialGradient id="mirrorNightWarm" gradientUnits="userSpaceOnUse" cx="0" cy="0" r=".97" gradientTransform="translate(292.5 117) scale(257.4 100.8)"><stop stop-color="#895D69" stop-opacity="0.2196078431372549"></stop><stop offset="1" stop-color="#895D69" stop-opacity="0"></stop></radialGradient></defs><rect width="390" height="117" fill="url(#mirrorNightSky)"></rect><rect width="390" height="117" fill="url(#mirrorNightWarm)"></rect>
+      <g fill="#FFE6BB">
+        <circle cx="302" cy="42" r="41" fill="url(#mirrorNight-halo)" opacity=".15"></circle>
+        <path d="M308 30a13.6 13.6 0 1 0 6 20.5A14.3 14.3 0 0 1 308 30Z"></path>
+        <path d="m252 35 1.05 3.8 3.45 1.05-3.45 1.05L252 45l-.95-4.1-3.5-1.05 3.5-1.05Z" opacity=".8"></path>
+        <circle cx="342" cy="22" r="1.15"></circle><circle cx="361" cy="48" r=".85"></circle>
+        <circle cx="214" cy="56" r="1.15"></circle><circle cx="74" cy="34" r=".95"></circle><circle cx="49" cy="48" r="1.2" opacity=".68"></circle>
+      </g>
+      <g>
+      <path d="M0 70Q86 68 174 70T390 69V118H0Z" fill="url(#mirrorNight-glass)"></path>
+      <path d="M0 70Q86 68 174 70T390 69" fill="none" stroke="#BCD7FF" stroke-opacity=".72"></path>
+      <path d="M0 70Q86 68 174 70T390 69V118H0Z" fill="url(#mirrorNight-water)" opacity=".16"></path>
+      <g style="opacity: 0.55;">
+        <ellipse cx="296" cy="75" rx="69" ry="34" fill="url(#mirrorNight-halo)" opacity=".83"></ellipse>
+        <path d="M277 70Q270 74 315 74L310 76H278L285 80H309L313 83H274L285 86H307L304 89H284L279 92H315L301 94H285L292 98H308L284 101L300 105L291 110L315 115L296 118L275 114L301 109L280 104L287 101L275 99L301 96L290 89L272 87L307 81L283 80L311 71Z" fill="url(#mirrorNight-light)" opacity=".66"></path>
+        <path d="M274 72h42m-55 3h7m9 0h22m4 0h21M288 78h17m-36 4h27m18 0h5m-38 4h28m-19 5h16m-26 4h21m-5 5h12m-25 6h7" fill="none" stroke="#FFE6BB" stroke-linecap="round" stroke-width="1.5"></path>
+      </g>
+      </g>
+      <g mask="url(#mirrorNight-mirror)" transform="translate(186 86)" style="opacity: 0.62; display: inline;">
+        <g filter="url(#mirrorNight-wet)"><g transform="translate(-1 2) scale(1 -.60) rotate(-3) translate(-66 -63.623999999999995) scale(0.165)"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="100 266 800 420"><defs><clipPath id="mirrorNightEchoclip"><path d="M129.26 410.31Q112 387 140.57 391.99L293.37 418.7Q318 423 342.79 426.27L378.87 431.03Q388.65 432.32 394.44 424.34L488.41 294.96Q500 279 511.59 294.96L605.56 424.34Q611.35 432.32 621.13 431.03L657.21 426.27Q682 423 706.63 418.7L859.43 391.99Q888 387 870.74 410.31L706.77 631.75Q694 649 672.66 651.31L546.13 665.01Q500 670 453.87 665.01L327.34 651.31Q306 649 293.23 631.75Z"></path></clipPath><linearGradient id="mirrorNightEchoback" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#BE99C0"></stop><stop offset="1" stop-color="#886694"></stop></linearGradient><linearGradient id="mirrorNightEchopeak" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#FFD598"></stop><stop offset="1" stop-color="#F39A60"></stop></linearGradient><linearGradient id="mirrorNightEchopeakL" x1="22%" y1="0%" x2="72%" y2="100%"><stop stop-color="#FFF3D1"></stop><stop offset="1" stop-color="#FFBC86"></stop></linearGradient><linearGradient id="mirrorNightEcholeft" x1="22%" y1="0%" x2="72%" y2="100%"><stop stop-color="#FFE6D1"></stop><stop offset="1" stop-color="#F6B492"></stop></linearGradient><linearGradient id="mirrorNightEchoright" x1="80%" y1="10%" x2="15%" y2="100%"><stop stop-color="#FFFEF6"></stop><stop offset="1" stop-color="#FFEBD4"></stop></linearGradient><linearGradient id="mirrorNightEchobaseL" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#E1BBCA"></stop><stop offset="1" stop-color="#B89ACA"></stop></linearGradient><linearGradient id="mirrorNightEchobaseR" x1="80%" y1="10%" x2="15%" y2="100%"><stop stop-color="#FFE2C9"></stop><stop offset="1" stop-color="#E5B8C2"></stop></linearGradient></defs><g clip-path="url(#mirrorNightEchoclip)"><rect x="100" y="256" width="800" height="440" rx="0" fill="url(#mirrorNightEchoback)"></rect><path d="M500 279 699 553 500 584 301 553Z" fill="url(#mirrorNightEchopeak)" fill-rule="evenodd"></path><path d="M500 279 500 584 301 553Z" fill="url(#mirrorNightEchopeakL)" fill-rule="evenodd"></path><path d="M112 387 500 545 600 610 550 720 280 720Z" fill="url(#mirrorNightEcholeft)" fill-rule="evenodd"></path><path d="M500 545L528.29 533.51Q532 532 535.94 532.69L561.5 537.15Q565.44 537.84 567.78 534.6L582.99 513.57Q585.33 510.33 589.27 511.02L614.83 515.49Q618.77 516.18 621.11 512.94L636.33 491.91Q638.67 488.67 642.61 489.36L668.17 493.82Q672.11 494.51 674.45 491.27L689.66 470.24Q692 467 695.94 467.69L721.5 472.15Q725.44 472.84 727.78 469.6L742.99 448.57Q745.33 445.33 749.27 446.02L774.83 450.49Q778.77 451.18 781.11 447.94L796.33 426.91Q798.67 423.67 802.61 424.36L828.17 428.82Q832.11 429.51 834.45 426.27L849.66 405.24Q852 402 855.69 400.46L888 387L735 720H500Z" fill="url(#mirrorNightEchoright)" fill-rule="evenodd"></path><path d="M306 649 500 545 500 700 280 700Z" fill="url(#mirrorNightEchobaseL)" fill-rule="evenodd"></path><path d="M500 545 694 649 720 700 500 700Z" fill="url(#mirrorNightEchobaseR)" fill-rule="evenodd"></path><g transform="translate(660 544) rotate(-22.1)"><g opacity=".63"><rect x="-51" y="-6" width="115" height="7" rx="1.8" fill="#AB8496"></rect><rect x="-51" y="17" width="75" height="7" rx="1.8" fill="#AB8496"></rect></g></g><path d="M112 387 500 545 M500 545L528.29 533.51Q532 532 535.94 532.69L561.5 537.15Q565.44 537.84 567.78 534.6L582.99 513.57Q585.33 510.33 589.27 511.02L614.83 515.49Q618.77 516.18 621.11 512.94L636.33 491.91Q638.67 488.67 642.61 489.36L668.17 493.82Q672.11 494.51 674.45 491.27L689.66 470.24Q692 467 695.94 467.69L721.5 472.15Q725.44 472.84 727.78 469.6L742.99 448.57Q745.33 445.33 749.27 446.02L774.83 450.49Q778.77 451.18 781.11 447.94L796.33 426.91Q798.67 423.67 802.61 424.36L828.17 428.82Q832.11 429.51 834.45 426.27L849.66 405.24Q852 402 855.69 400.46L888 387 M500 279V545" stroke="#FFFDF1" stroke-width="4" opacity="0.72" stroke-linecap="round" stroke-linejoin="round" fill="none"></path></g></svg></g></g>
+      </g>
+      <g transform="translate(186 86)">
+        <ellipse cx="0" cy="1" rx="32" ry="2.75" fill="#18345E" opacity=".55" filter="url(#mirrorNight-sh)"></ellipse>
+        <path d="M-25 1Q-9 0 24 1Q9 4-25 1Z" fill="#18345E" opacity=".6"></path>
+        <g transform="rotate(-3) translate(-66 -63.623999999999995) scale(0.165)"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="100 266 800 420"><defs><clipPath id="mirrorNightMarkclip"><path d="M129.26 410.31Q112 387 140.57 391.99L293.37 418.7Q318 423 342.79 426.27L378.87 431.03Q388.65 432.32 394.44 424.34L488.41 294.96Q500 279 511.59 294.96L605.56 424.34Q611.35 432.32 621.13 431.03L657.21 426.27Q682 423 706.63 418.7L859.43 391.99Q888 387 870.74 410.31L706.77 631.75Q694 649 672.66 651.31L546.13 665.01Q500 670 453.87 665.01L327.34 651.31Q306 649 293.23 631.75Z"></path></clipPath><linearGradient id="mirrorNightMarkback" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#BE99C0"></stop><stop offset="1" stop-color="#886694"></stop></linearGradient><linearGradient id="mirrorNightMarkpeak" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#FFD598"></stop><stop offset="1" stop-color="#F39A60"></stop></linearGradient><linearGradient id="mirrorNightMarkpeakL" x1="22%" y1="0%" x2="72%" y2="100%"><stop stop-color="#FFF3D1"></stop><stop offset="1" stop-color="#FFBC86"></stop></linearGradient><linearGradient id="mirrorNightMarkleft" x1="22%" y1="0%" x2="72%" y2="100%"><stop stop-color="#FFE6D1"></stop><stop offset="1" stop-color="#F6B492"></stop></linearGradient><linearGradient id="mirrorNightMarkright" x1="80%" y1="10%" x2="15%" y2="100%"><stop stop-color="#FFFEF6"></stop><stop offset="1" stop-color="#FFEBD4"></stop></linearGradient><linearGradient id="mirrorNightMarkbaseL" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#E1BBCA"></stop><stop offset="1" stop-color="#B89ACA"></stop></linearGradient><linearGradient id="mirrorNightMarkbaseR" x1="80%" y1="10%" x2="15%" y2="100%"><stop stop-color="#FFE2C9"></stop><stop offset="1" stop-color="#E5B8C2"></stop></linearGradient></defs><g clip-path="url(#mirrorNightMarkclip)"><rect x="100" y="256" width="800" height="440" rx="0" fill="url(#mirrorNightMarkback)"></rect><path d="M500 279 699 553 500 584 301 553Z" fill="url(#mirrorNightMarkpeak)" fill-rule="evenodd"></path><path d="M500 279 500 584 301 553Z" fill="url(#mirrorNightMarkpeakL)" fill-rule="evenodd"></path><path d="M112 387 500 545 600 610 550 720 280 720Z" fill="url(#mirrorNightMarkleft)" fill-rule="evenodd"></path><path d="M500 545L528.29 533.51Q532 532 535.94 532.69L561.5 537.15Q565.44 537.84 567.78 534.6L582.99 513.57Q585.33 510.33 589.27 511.02L614.83 515.49Q618.77 516.18 621.11 512.94L636.33 491.91Q638.67 488.67 642.61 489.36L668.17 493.82Q672.11 494.51 674.45 491.27L689.66 470.24Q692 467 695.94 467.69L721.5 472.15Q725.44 472.84 727.78 469.6L742.99 448.57Q745.33 445.33 749.27 446.02L774.83 450.49Q778.77 451.18 781.11 447.94L796.33 426.91Q798.67 423.67 802.61 424.36L828.17 428.82Q832.11 429.51 834.45 426.27L849.66 405.24Q852 402 855.69 400.46L888 387L735 720H500Z" fill="url(#mirrorNightMarkright)" fill-rule="evenodd"></path><path d="M306 649 500 545 500 700 280 700Z" fill="url(#mirrorNightMarkbaseL)" fill-rule="evenodd"></path><path d="M500 545 694 649 720 700 500 700Z" fill="url(#mirrorNightMarkbaseR)" fill-rule="evenodd"></path><g transform="translate(660 544) rotate(-22.1)"><g opacity=".63"><rect x="-51" y="-6" width="115" height="7" rx="1.8" fill="#AB8496"></rect><rect x="-51" y="17" width="75" height="7" rx="1.8" fill="#AB8496"></rect></g></g><path d="M112 387 500 545 M500 545L528.29 533.51Q532 532 535.94 532.69L561.5 537.15Q565.44 537.84 567.78 534.6L582.99 513.57Q585.33 510.33 589.27 511.02L614.83 515.49Q618.77 516.18 621.11 512.94L636.33 491.91Q638.67 488.67 642.61 489.36L668.17 493.82Q672.11 494.51 674.45 491.27L689.66 470.24Q692 467 695.94 467.69L721.5 472.15Q725.44 472.84 727.78 469.6L742.99 448.57Q745.33 445.33 749.27 446.02L774.83 450.49Q778.77 451.18 781.11 447.94L796.33 426.91Q798.67 423.67 802.61 424.36L828.17 428.82Q832.11 429.51 834.45 426.27L849.66 405.24Q852 402 855.69 400.46L888 387 M500 279V545" stroke="#FFFDF1" stroke-width="4" opacity="0.72" stroke-linecap="round" stroke-linejoin="round" fill="none"></path></g></svg></g>
+        <path d="M-40 1.4q14-1.3 27 .45m24 0q18-1.4 29-.35M-20 4q8-.7 17 .3m7 .15 10-.4" fill="none" stroke-width="1.35" stroke-linecap="round" stroke="#BCD7FF" opacity=".78"></path>
+        <path d="M-14 3Q-3 6 15 3L7 6H-5Z" fill="#F3A278" opacity=".47"></path>
+      </g>
+      <g>
+      <g fill="none" stroke-linecap="round">
+        <path d="M-2 78q29 1 63 0m-24 7h17m129-7h62m-33 3h26m102-5h48M60 96h33m120-5h32m76-1h43M8 106h46m12 0h7m77 3h26m5 0h29m127-5h63" stroke="#BCD7FF" stroke-opacity=".41" stroke-width="1.05"></path>
+        <path d="M-8 92q26-1 49 1m169 7h46m-111 13h63M312 98h41m7 0h20M82 103h15" stroke="#18345E" opacity=".24" stroke-width="1.2"></path>
+      </g>
+      <path d="M0 113C85 106 207 120 390 109V119H0Z" fill="#18345E" opacity=".18"></path>
+      </g>
+      <rect x="0" y="0" width="390" height="117" fill="#18345E" filter="url(#mirrorNight-paper)" opacity=".12" style="mix-blend-mode:soft-light;mask-image:linear-gradient(transparent,#000 70%)"></rect>
+    </svg>
+</svg>
