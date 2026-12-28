@@ -1,0 +1,387 @@
+<div id="harbour-studies">
+  <div class="viz-carousel viz-dotted-background" aria-label="Harbour art directions">
+    <section data-variant="Breakwater"><div class="hs-study" aria-label="Breakwater"></div></section>
+    <section data-variant="Sea Mist" hidden><div class="hs-study" aria-label="Sea Mist"></div></section>
+    <section data-variant="Afterglow" hidden><div class="hs-study" aria-label="Afterglow"></div></section>
+    <section data-variant="Blue Hour" hidden><div class="hs-study" aria-label="Blue Hour"></div></section>
+    <section data-variant="Original Harbour" hidden><div class="hs-study" aria-label="Original Harbour"></div></section>
+  </div>
+  <template id="hs-boat"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="100 266 800 420"><defs><clipPath id="boatAclip"><path d="M129.26 410.31Q112 387 140.57 391.99L293.37 418.7Q318 423 342.79 426.27L378.87 431.03Q388.65 432.32 394.44 424.34L488.41 294.96Q500 279 511.59 294.96L605.56 424.34Q611.35 432.32 621.13 431.03L657.21 426.27Q682 423 706.63 418.7L859.43 391.99Q888 387 870.74 410.31L706.77 631.75Q694 649 672.66 651.31L546.13 665.01Q500 670 453.87 665.01L327.34 651.31Q306 649 293.23 631.75Z"/></clipPath><linearGradient id="boatAback" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#BE99C0"/><stop offset="1" stop-color="#886694"/></linearGradient><linearGradient id="boatApeak" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#FFD598"/><stop offset="1" stop-color="#F39A60"/></linearGradient><linearGradient id="boatApeakL" x1="22%" y1="0%" x2="72%" y2="100%"><stop stop-color="#FFF3D1"/><stop offset="1" stop-color="#FFBC86"/></linearGradient><linearGradient id="boatAleft" x1="22%" y1="0%" x2="72%" y2="100%"><stop stop-color="#FFE6D1"/><stop offset="1" stop-color="#F6B492"/></linearGradient><linearGradient id="boatAright" x1="80%" y1="10%" x2="15%" y2="100%"><stop stop-color="#FFFEF6"/><stop offset="1" stop-color="#FFEBD4"/></linearGradient><linearGradient id="boatAbaseL" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#E1BBCA"/><stop offset="1" stop-color="#B89ACA"/></linearGradient><linearGradient id="boatAbaseR" x1="80%" y1="10%" x2="15%" y2="100%"><stop stop-color="#FFE2C9"/><stop offset="1" stop-color="#E5B8C2"/></linearGradient></defs><g clip-path="url(#boatAclip)"><rect x="100" y="256" width="800" height="440" rx="0" fill="url(#boatAback)"/><path d="M500 279 699 553 500 584 301 553Z" fill="url(#boatApeak)" fill-rule="evenodd"/><path d="M500 279 500 584 301 553Z" fill="url(#boatApeakL)" fill-rule="evenodd"/><path d="M112 387 500 545 600 610 550 720 280 720Z" fill="url(#boatAleft)" fill-rule="evenodd"/><path d="M500 545L528.29 533.51Q532 532 535.94 532.69L561.5 537.15Q565.44 537.84 567.78 534.6L582.99 513.57Q585.33 510.33 589.27 511.02L614.83 515.49Q618.77 516.18 621.11 512.94L636.33 491.91Q638.67 488.67 642.61 489.36L668.17 493.82Q672.11 494.51 674.45 491.27L689.66 470.24Q692 467 695.94 467.69L721.5 472.15Q725.44 472.84 727.78 469.6L742.99 448.57Q745.33 445.33 749.27 446.02L774.83 450.49Q778.77 451.18 781.11 447.94L796.33 426.91Q798.67 423.67 802.61 424.36L828.17 428.82Q832.11 429.51 834.45 426.27L849.66 405.24Q852 402 855.69 400.46L888 387L735 720H500Z" fill="url(#boatAright)" fill-rule="evenodd"/><path d="M306 649 500 545 500 700 280 700Z" fill="url(#boatAbaseL)" fill-rule="evenodd"/><path d="M500 545 694 649 720 700 500 700Z" fill="url(#boatAbaseR)" fill-rule="evenodd"/><g transform="translate(660 544) rotate(-22.1)"><g opacity=".63"><rect x="-51" y="-6" width="115" height="7" rx="1.8" fill="#AB8496"/><rect x="-51" y="17" width="75" height="7" rx="1.8" fill="#AB8496"/></g></g><path d="M112 387 500 545 M500 545L528.29 533.51Q532 532 535.94 532.69L561.5 537.15Q565.44 537.84 567.78 534.6L582.99 513.57Q585.33 510.33 589.27 511.02L614.83 515.49Q618.77 516.18 621.11 512.94L636.33 491.91Q638.67 488.67 642.61 489.36L668.17 493.82Q672.11 494.51 674.45 491.27L689.66 470.24Q692 467 695.94 467.69L721.5 472.15Q725.44 472.84 727.78 469.6L742.99 448.57Q745.33 445.33 749.27 446.02L774.83 450.49Q778.77 451.18 781.11 447.94L796.33 426.91Q798.67 423.67 802.61 424.36L828.17 428.82Q832.11 429.51 834.45 426.27L849.66 405.24Q852 402 855.69 400.46L888 387 M500 279V545" stroke="#FFFDF1" stroke-width="4" opacity="0.72" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></svg></template>
+  <template id="hs-surface">
+    <div class="hs-proof">
+      <div class="hs-caption"><span class="hs-mode"></span><span class="hs-colours"></span></div>
+      <article class="hs-phone">
+        <div class="hs-hero">
+          <div class="hs-brandline">
+            <div class="hs-name"><span class="hs-mark" aria-hidden="true"></span>Debtulator</div>
+            <button type="button" class="hs-switch cursor-interaction" aria-label="Open inbox" aria-expanded="false">
+              <svg class="hs-bell" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 6-2.5 6-2.5 8a1 1 0 0 0 1 1h15a1 1 0 0 0 1-1C20.5 14 18 14 18 8 M10 20.5q2 2 4 0"/></svg>
+              <svg class="hs-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg>
+            </button>
+          </div>
+          <div class="hs-balance">
+            <div><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>You owe</span><strong>420<small> kr</small></strong></div>
+            <div><span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 3 3 13M12 13H3V4"/></svg>You’re owed</span><strong>630<small> kr</small></strong></div>
+          </div>
+          <div class="hs-scene" aria-hidden="true"></div>
+          <div class="hs-sail" aria-hidden="true"></div>
+        </div>
+        <div class="hs-body">
+          <h2>Coming up</h2>
+          <div class="hs-row">
+            <time datetime="2026-12-18"><b>18</b>Dec</time>
+            <div><strong>Dinner</strong><small>Maya Chen</small></div>
+            <div><strong>240 kr</strong><small>You owe</small></div>
+          </div>
+          <div class="hs-row">
+            <time datetime="2026-12-19"><b>19</b>Dec</time>
+            <div><strong>Train tickets</strong><small>Nora Berg</small></div>
+            <div><strong>450 kr</strong><small>Owes you</small></div>
+          </div>
+        </div>
+        <div class="hs-empty">
+          <h2>You’re all caught up</h2>
+          <p>New requests will appear here.</p>
+        </div>
+      </article>
+    </div>
+  </template>
+  <template id="hs-art">
+    <svg viewBox="0 0 390 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="KEY-sky" x2="1" y2="1">
+          <stop stop-color="var(--ridge)"/><stop offset="1" stop-color="var(--deep)"/>
+        </linearGradient>
+        <linearGradient id="KEY-face" x1="0" y1="0" x2=".8" y2="1">
+          <stop stop-color="var(--shine)"/><stop offset="1" stop-color="var(--ridge)"/>
+        </linearGradient>
+        <linearGradient id="KEY-shade" x1=".85" y1="0" x2="0" y2=".75">
+          <stop stop-color="var(--ridge)"/><stop offset=".94" stop-color="var(--deep)"/>
+        </linearGradient>
+        <linearGradient id="KEY-side" x1="1" y1=".1" x2=".15" y2=".9">
+          <stop stop-color="var(--deep)"/><stop offset="1" stop-color="var(--hero)"/>
+        </linearGradient>
+        <linearGradient id="KEY-edge" x1=".1" y1="0" x2=".9" y2=".8">
+          <stop stop-color="var(--glow)"/><stop offset="1" stop-color="var(--peach)"/>
+        </linearGradient>
+        <linearGradient id="KEY-burn" x1="1" y1="1" x2=".3" y2="0">
+          <stop stop-color="var(--peach)"/><stop offset="1" stop-color="var(--burn)"/>
+        </linearGradient>
+        <linearGradient id="KEY-sun" x2="0" y2="1">
+          <stop stop-color="var(--glow)"/><stop offset=".9" stop-color="var(--peach)"/>
+        </linearGradient>
+        <linearGradient id="KEY-spine" x1=".2" y1="0" x2=".48" y2=".98">
+          <stop stop-color="var(--shine)" stop-opacity=".8"/><stop offset="1" stop-color="var(--deep)" stop-opacity="0"/>
+        </linearGradient>
+        <filter id="KEY-texture" x="0%" y="0%" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency=".94" numOctaves="3" stitchTiles="stitch" seed="41"/>
+          <feColorMatrix type="saturate" values="0"/>
+        </filter>
+        <filter id="KEY-shadow" x="-35%" y="-70%" width="170%" height="260%">
+          <feGaussianBlur stdDeviation="3"/>
+        </filter>
+      </defs>
+      <g class="hs-folds"></g>
+      <rect x="0" y="0" width="390" height="100" filter="url(#KEY-texture)" fill="var(--deep)" opacity=".15" style="mix-blend-mode:soft-light" class="hs-grain"/>
+    </svg>
+  </template>
+  <template id="hs-ribbon">
+    <svg>
+      <path d="M0 25 153 65 222 48 320 79 390 35V100H0Z" fill="url(#KEY-spine)" opacity=".55"/>
+      <path d="M0 46 107 29 221 82 0 94Z" fill="url(#KEY-sky)"/>
+      <path d="M0 46 107 29 58 61Z" fill="url(#KEY-face)" opacity=".8"/>
+      <path d="M107 29 119 100 58 61Z" fill="url(#KEY-side)"/>
+      <path d="M57 64 107 29 213 80" fill="none" stroke="var(--shine)" stroke-opacity=".46" stroke-width=".7"/>
+      <path d="M134 77 310 18 390 59 390 100H102Z" fill="url(#KEY-shade)"/>
+      <path d="M134 77 310 18 237 88Z" fill="url(#KEY-face)"/>
+      <path d="M310 18 321 75 237 88Z" fill="url(#KEY-side)"/>
+      <path d="M310 18 390 59 321 75Z" fill="url(#KEY-sky)"/>
+      <path d="M145 73 310 18 371 49M310 18 237 88" fill="none" stroke="var(--shine)" stroke-width=".75" opacity=".65"/>
+      <path d="M0 31 182 78 390 52V100H0Z" fill="#060d22" opacity=".42" filter="url(#KEY-shadow)"/>
+      <path d="M0 34 220 87 95 100H0Z" fill="url(#KEY-face)"/>
+      <path d="M0 34 96 100H0Z" fill="url(#KEY-shade)"/>
+      <path d="M0 34 216 86M0 34 96 100" fill="none" stroke="#fff" opacity=".22" stroke-width=".85"/>
+      <path d="M52 100 390 48V100Z" fill="url(#KEY-sky)"/>
+      <path d="M52 100 264 67 178 100Z" fill="url(#KEY-face)"/>
+      <path d="M178 100 264 67 308 100Z" fill="url(#KEY-side)"/>
+      <path d="M52 100 264 67 390 48" fill="none" stroke="var(--shine)" opacity=".9" stroke-width=".75"/>
+      <path d="M217 103 390 37V100Z" fill="#10132b" opacity=".52" filter="url(#KEY-shadow)"/>
+      <path d="M214 100 390 34 338 100Z" fill="url(#KEY-edge)"/>
+      <path d="M338 100 390 34 390 100Z" fill="url(#KEY-burn)"/>
+      <path d="M214 100 390 34 338 100" stroke="var(--glow)" opacity=".72" stroke-width="1" fill="none"/>
+      <path d="M285 100 390 79V100Z" fill="url(#KEY-side)"/>
+    </svg>
+  </template>
+  <template id="hs-surf">
+    <svg>
+      <path d="M0 42 110 64 160 39 230 62 390 18V100H0Z" fill="url(#KEY-sky)" opacity=".65"/>
+      <path d="M0 100V14L171 68 221 56 303 92 390 72V100Z" fill="url(#KEY-face)"/>
+      <path d="M0 14 84 100H0Z" fill="url(#KEY-side)"/>
+      <path d="M0 14 171 68 84 100Z" fill="url(#KEY-sky)"/>
+      <path d="M0 14 171 68" stroke="var(--shine)" stroke-width="1" fill="none"/>
+      <path d="M48 100 221 56 190 96Z" fill="url(#KEY-edge)"/>
+      <path d="M190 96 221 56 272 100Z" fill="url(#KEY-burn)"/>
+      <path d="M101 101 309 25 400 103Z" fill="#061c25" filter="url(#KEY-shadow)" opacity=".48"/>
+      <path d="M108 100 316 19 394 58V100Z" fill="url(#KEY-face)"/>
+      <path d="M108 100 316 19 235 91Z" fill="url(#KEY-shade)" opacity=".77"/>
+      <path d="M316 19 235 91 390 58Z" fill="url(#KEY-side)"/>
+      <path d="M316 19 334 70 390 58Z" fill="url(#KEY-sky)"/>
+      <path d="M108 100 316 19 390 58M316 19 235 91" fill="none" stroke="var(--shine)" stroke-width=".9"/>
+      <path d="M0 63 77 54 233 100H0Z" fill="url(#KEY-face)"/>
+      <path d="M0 63 77 54 24 100H0Z" fill="url(#KEY-sky)"/>
+      <path d="M0 63 77 54 153 77" stroke="#fff" opacity=".35" stroke-width=".8" fill="none"/>
+      <path d="M0 100 77 86 230 100Z" fill="url(#KEY-shade)"/>
+      <path d="M120 100 390 53 390 100Z" fill="url(#KEY-face)"/>
+      <path d="M120 100 307 67 241 100Z" fill="url(#KEY-sky)"/>
+      <path d="M241 100 307 67 390 100Z" fill="url(#KEY-side)"/>
+      <path d="M307 67 390 53 390 100Z" fill="url(#KEY-shade)"/>
+      <path d="M120 100 390 53" stroke="#fff" opacity=".45" stroke-width="1"/>
+    </svg>
+  </template>
+  <template id="hs-sunset">
+    <svg>
+      <g class="hs-twilight" fill="var(--glow)">
+        <circle cx="97" cy="31" r="1.25"/><circle cx="150" cy="47" r=".9"/><circle cx="339" cy="12" r="1"/><circle cx="221" cy="14" r=".8"/>
+        <path d="m254 19 1.1 3.8 3.9 1.1-3.9 1-1.1 4-1-4-4-1 4-1.1Z"/>
+      </g>
+      <circle cx="295" cy="43" r="30" fill="url(#KEY-sun)"/>
+      <path d="M0 62 96 52 172 64 231 42 331 74 390 44V100H0Z" fill="url(#KEY-face)"/>
+      <path d="M231 42 172 64 300 88Z" fill="url(#KEY-sky)"/>
+      <path d="M0 26 162 71 303 52 390 68V100H0Z" fill="url(#KEY-sky)"/>
+      <path d="M0 26 73 81 162 71Z" fill="url(#KEY-face)"/>
+      <path d="M0 26 73 81 0 75Z" fill="url(#KEY-side)"/>
+      <path d="M0 26 161 71" stroke="#fff" fill="none" stroke-width=".8" opacity=".35"/>
+      <path d="M165 72 390 20V100Z" fill="url(#KEY-burn)"/>
+      <path d="M165 72 390 20 307 62Z" fill="url(#KEY-edge)"/>
+      <path d="M174 70 390 20" fill="none" stroke="var(--glow)" stroke-width="1"/>
+      <path d="M400 40 158 85 0 58V100H400Z" fill="#090820" filter="url(#KEY-shadow)" opacity=".32"/>
+      <path d="M0 56 141 81 390 38V100H0Z" fill="url(#KEY-shade)"/>
+      <path d="M141 81 390 38 274 98Z" fill="url(#KEY-face)"/>
+      <path d="M390 38 356 100 274 98Z" fill="url(#KEY-side)"/>
+      <path d="M141 81 390 38" fill="none" stroke="#fff" stroke-width=".9" opacity=".44"/>
+      <path d="M0 56 265 100H0Z" fill="url(#KEY-side)"/>
+      <path d="M0 56 57 100H0Z" fill="url(#KEY-face)"/>
+      <path d="M186 100 390 71V100Z" fill="url(#KEY-sky)"/>
+      <path d="M186 100 318 81 390 100Z" fill="url(#KEY-side)"/>
+    </svg>
+  </template>
+  <template id="hs-receipt">
+    <svg>
+      <path d="M0 35 212 92 390 39V100H0Z" fill="url(#KEY-spine)"/>
+      <path d="M0 79 265 32 390 73V100H0Z" fill="url(#KEY-face)"/>
+      <path d="M265 32 214 83 390 73Z" fill="url(#KEY-shade)"/>
+      <path d="M265 32 300 87 214 83Z" fill="url(#KEY-side)"/>
+      <path d="M0 73 283 47 371 81 390 88V100H0Z" fill="#0b183b" opacity=".34" filter="url(#KEY-shadow)"/>
+      <path d="M0 56 390 95V100H0Z" fill="url(#KEY-shade)"/>
+      <path d="M0 56 128 100H0Z" fill="url(#KEY-face)"/>
+      <path d="M0 56 390 95" stroke="var(--shine)" fill="none" stroke-width=".8"/>
+      <path d="M75 100 390 5V100Z" filter="url(#KEY-shadow)" opacity=".28" fill="#111736"/>
+      <path d="M75 100 390 1 295 100Z" fill="url(#KEY-edge)"/>
+      <path d="M295 100 390 1V100Z" fill="url(#KEY-burn)"/>
+      <path d="M75 100 390 1 295 100" fill="none" stroke="var(--glow)" stroke-width="1"/>
+      <g transform="translate(294 47) rotate(-17.4)" fill="var(--burn)" opacity=".7">
+        <rect width="47" height="2.7" rx=".8"/><rect y="8" width="30" height="2.7" rx=".8"/>
+      </g>
+      <path d="M134 100 390 54V100Z" fill="url(#KEY-sky)"/>
+      <path d="M134 100 390 54 311 100Z" fill="url(#KEY-face)"/>
+      <path d="M134 100 390 54 311 100" fill="none" stroke="var(--shine)" stroke-width=".8"/>
+    </svg>
+  </template>
+  <template id="hs-original">
+<svg class="db-fold" viewBox="0 0 390 42" preserveAspectRatio="none" aria-hidden="true">
+          <path fill="#fff" opacity=".055" d="M0 4 216 42H0Z"/>
+          <path fill="#fff" opacity=".085" d="m0 29 104-10 99 23H0Z"/>
+          <path fill="#0b1532" opacity=".28" d="M0 19 103 42H0Z"/>
+          <path fill="#fff" opacity=".12" d="M132 42 307 9 390 37V42Z"/>
+          <path fill="#fff" opacity=".07" d="m223 42 167-41v41Z"/>
+          <path fill="#0b1532" opacity=".28" d="m242 42 65-33 83 33Z"/>
+          <path fill="#ffb88e" opacity=".85" d="m309 42 81-18v18Z"/>
+        </svg>
+  </template>
+</div>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;500;600;700;800&family=Source+Serif+4:wght@400;500;550;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+#harbour-studies .hs-study {
+  --regular:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --type:var(--regular);--display:var(--type);--weight:550;--bold:650;--track:-.045em;
+  padding:15px 9px 13px;width:100%;max-width:776px;margin:auto;
+}
+#harbour-studies .hs-study * {box-sizing:border-box}
+#harbour-studies .hs-study[data-font="Manrope"] {--type:Manrope,"Avenir Next",var(--regular);--weight:600;--bold:700;--track:-.05em}
+#harbour-studies .hs-study[data-font="Source Serif 4"] {--display:"Source Serif 4",Georgia,serif;--weight:500;--bold:550;--track:-.04em}
+#harbour-studies .hs-study[data-font="Space Grotesk"] {--display:"Space Grotesk","Avenir Next",var(--regular);--weight:500;--bold:600;--track:-.05em}
+#harbour-studies .hs-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#harbour-studies .hs-key {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 11px;font-size:13px;font-weight:500;line-height:1.55;padding:4px 0 11px}
+#harbour-studies .hs-key span+span:before {content:"·";display:inline-block;margin-right:11px;opacity:.65}
+#harbour-studies .hs-caption {display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:500;padding:0 6px 10px}
+#harbour-studies .hs-colours {display:flex;gap:4px;align-items:center}
+#harbour-studies .hs-colours span {width:23px;height:17px;border-radius:4px;display:block;box-shadow:inset 0 0 0 1px #80808028}
+#harbour-studies .hs-phone {container-type:inline-size;overflow:hidden;border-radius:26px;box-shadow:0 4px 18px #131c3212,0 0 0 1px #80808026;position:relative;background:var(--paper);color:var(--ink);font:500 15px/1.35 var(--type);letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums;-webkit-font-smoothing:antialiased}
+#harbour-studies .hs-hero {background:var(--hero);color:var(--white);isolation:isolate;position:relative;height:241px;overflow:hidden;padding:15px clamp(15px,6cqw,24px) 0}
+#harbour-studies .hs-brandline,#harbour-studies .hs-name {display:flex;align-items:center}
+#harbour-studies .hs-brandline {justify-content:space-between}
+#harbour-studies .hs-name {font:var(--bold) 21px/1.1 var(--display);letter-spacing:var(--track);gap:8px}
+#harbour-studies [data-font="Source Serif 4"] .hs-name {font-size:23px}
+#harbour-studies .hs-mark {display:block;width:43px;line-height:0}
+#harbour-studies .hs-mark svg,#harbour-studies .hs-sail svg {width:100%;height:auto;display:block;filter:drop-shadow(0 2px 2px #100f251a)}
+#harbour-studies .hs-switch {border:none;background:none;display:grid;place-items:center;color:inherit;width:44px;height:44px;padding:0;margin-right:-9px;border-radius:22px}
+#harbour-studies .hs-switch:hover {background:color-mix(in srgb,currentColor 8%,transparent)}
+#harbour-studies .hs-switch svg,#harbour-studies .hs-balance svg {fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;width:21px;height:21px}
+#harbour-studies .hs-balance {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:19px}
+#harbour-studies .hs-balance div+div {border-left:1px solid color-mix(in srgb,var(--white) 22%,transparent);padding-left:clamp(13px,5.6cqw,24px)}
+#harbour-studies .hs-balance span {display:flex;align-items:center;gap:5px;font-weight:500;font-size:14px;letter-spacing:-.015em}
+#harbour-studies .hs-balance svg {width:15px;height:15px;color:var(--out);stroke-width:1.85}
+#harbour-studies .hs-balance div+div svg {color:var(--in)}
+#harbour-studies .hs-balance strong {display:block;margin-top:5px;letter-spacing:var(--track);font:var(--weight) clamp(30px,10.5cqw,39px)/1.1 var(--display);font-variant-numeric:lining-nums tabular-nums}
+#harbour-studies .hs-balance strong small {font-size:.64em;opacity:.91;letter-spacing:-.025em;font-weight:500}
+#harbour-studies .hs-scene {height:var(--depth);position:absolute;inset:auto 0 0;pointer-events:none;transform-origin:bottom}
+#harbour-studies .hs-scene>svg {width:100%;display:block;height:100%;overflow:visible}
+#harbour-studies .hs-grain {mask-image:linear-gradient(transparent,#000 45%)}
+#harbour-studies .hs-day .hs-twilight,#harbour-studies .hs-switch .hs-x,#harbour-studies .hs-sail,#harbour-studies .hs-empty {display:none}
+#harbour-studies .hs-body,#harbour-studies .hs-empty {height:226px;padding:0 clamp(15px,6cqw,24px)}
+#harbour-studies .hs-phone h2 {margin:0;color:var(--ink);font:var(--bold) 22px/1.2 var(--display);letter-spacing:var(--track)}
+#harbour-studies .hs-body h2 {display:flex;align-items:center;height:60px;padding-top:7px}
+#harbour-studies .hs-row {position:relative;display:flex;align-items:center;gap:clamp(10px,3.8cqw,15px);height:77px;line-height:1.22}
+#harbour-studies .hs-row+.hs-row:before {content:"";position:absolute;top:0;left:calc(44px + clamp(10px,3.8cqw,15px));right:0;background:color-mix(in srgb,var(--ink) 12%,transparent);height:1px}
+#harbour-studies .hs-row time {display:grid;place-content:center;text-align:center;flex:none;width:44px;height:48px;border-radius:12px;color:var(--date);background:color-mix(in srgb,var(--date) 8%,var(--paper));font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:11px;line-height:1.15}
+#harbour-studies .hs-row time b {font-weight:600;font-size:18px;letter-spacing:-.035em}
+#harbour-studies .hs-row strong {display:block;font-weight:600;font-size:clamp(14px,4.7cqw,16px);letter-spacing:-.027em}
+#harbour-studies .hs-row small {display:block;font-size:13px;letter-spacing:-.01em;color:var(--muted);margin-top:4px;font-weight:450}
+#harbour-studies .hs-row div:last-child {margin-left:auto;text-align:right}
+#harbour-studies .hs-row div:last-child strong {font:var(--bold) 17px/1.1 var(--display);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.025em}
+#harbour-studies .hs-sail {position:absolute;width:37%;left:31%;bottom:calc(var(--depth) * .54);transform:rotate(-5deg);filter:drop-shadow(0 9px 8px #11163038)}
+#harbour-studies .hs-sail:after {content:"";position:absolute;top:103%;left:15%;width:86%;height:4px;transform:rotate(5deg);background:linear-gradient(95deg,transparent,#ffffff48,transparent);clip-path:polygon(0 56%,67% 0,100% 80%,46% 100%)}
+#harbour-studies .hs-empty {text-align:center;padding-top:48px}
+#harbour-studies .hs-empty p {font-size:14px;line-height:1.5;color:var(--muted);margin:8px 0 0}
+#harbour-studies[data-inbox] .hs-empty,#harbour-studies[data-inbox] .hs-sail,#harbour-studies[data-inbox] .hs-x {display:block}
+#harbour-studies[data-inbox] .hs-balance,#harbour-studies[data-inbox] .hs-body,#harbour-studies[data-inbox] .hs-bell,#harbour-studies[data-inbox] .hs-mark {display:none}
+#harbour-studies[data-inbox] .hs-name {font-size:0}
+#harbour-studies[data-inbox] .hs-name:after {content:"Inbox";font-size:21px}
+@media(max-width:610px){
+ #harbour-studies .hs-pair {grid-template-columns:minmax(0,1fr);gap:20px;max-width:380px;margin:auto}
+ #harbour-studies .hs-key {font-size:12px;gap:4px 7px}
+ #harbour-studies .hs-key span+span:before {margin-right:7px}
+ #harbour-studies .hs-hero {height:222px;padding-top:10px}
+ #harbour-studies .hs-balance {margin-top:11px}
+ #harbour-studies .hs-scene {max-height:85px}
+}
+</style>
+<script>
+(()=>{
+const root=document.getElementById("harbour-studies");
+const find=(node,selector)=>node.querySelector(selector);
+const original=find(root,"#hs-boat").innerHTML;
+const colours={
+ "Navy & apricot":[
+  "2E3857 465888 788FC3 202C4B F7AB7D FFE4BA C47459 FFFFFF FFFDF8 20293E 606979 334769 FFBF91 A7DFCE",
+  "202A46 374B75 657EB1 121B32 E38C66 FFCC9B 93485B F5F6FF 131A29 F5F7FF ADB8D0 C1D3FC FFB58C 9AD8C9"
+ ],
+ "Petrol & seafoam":[
+  "164B53 28747C 99DAC9 113D4D FFC68E FFF0C9 D88458 F2FFFA F6FAF6 15343B 51686C 1B5F60 FFC69A ACEBD8",
+  "10353F 185968 5CB3AA 0C2433 F5AE79 FFF0C8 B75343 EDFFF9 0B2026 E7F7F1 ABC6C5 93D8C8 FFBE8F 92EDCC"
+ ],
+ "Indigo & rose":[
+  "514773 8B7199 E4A4AB 3C365C F69778 FFE6BB B35873 FFFBF3 FFF9F2 3A304A 736175 6B4866 FFC3A5 CED6FF",
+  "2B294D 554A80 AC8CAD 211D3C E58992 FFD6A6 9F527F FFF5EA 19182B FEF3F2 C6B4CF FCB6A0 FFBBA1 D8C8FF"
+ ],
+ "Ice & cobalt":[
+  "D7E5F8 4368B5 91B7F2 223F7A F5A465 FFEBC7 C16A49 182E56 FBFCFF 162641 59697E 2E519B A14220 1E5CB5",
+  "182B50 2A4F9B 6E9FF8 0E1F44 F39E5B FFE0B2 BD6049 F1F7FF 101828 EDF5FF A5B5D2 A4C6FF FFBD8F A1C8FF"
+ ],
+ "Harbour navy":[
+  "2E3857 45506D 657390 202943 FFB88E FFDEBB D08265 FFFFFF FFFEFA 20293E 647083 2E3857 FFBF91 A7DFCE",
+  "2E3857 45506D 657390 202943 FFB88E FFDEBB D08265 FFFFFF 171D2B F6F7FF B0BACD C6D6FF FFBF91 A7DFCE"
+ ]
+};
+const roles="hero ridge shine deep peach glow burn white paper ink muted date out in".split(" ");
+const patterns={"Layered folds":"ribbon","Crossing waves":"surf","Paper sunset":"sunset","Receipt fold":"receipt","Low folds":"original"};
+const typefaces=["DM Sans","Manrope","Source Serif 4","Space Grotesk"];
+const profiles=[
+ ["Navy & apricot","DM Sans","Layered folds",86],
+ ["Petrol & seafoam","Manrope","Crossing waves",78],
+ ["Indigo & rose","Source Serif 4","Paper sunset",92],
+ ["Ice & cobalt","Space Grotesk","Receipt fold",80],
+ ["Harbour navy","DM Sans","Low folds",39]
+];
+const ns="http://www.w3.org/2000/svg";
+const add=(el,cls,txt)=>{
+ const s=document.createElement("span");s.className=cls;s.textContent=txt;el.append(s);return s;
+};
+function artwork(node,id,key,grain){
+ const source=find(root,"#hs-"+id).content.querySelector("svg");
+ if(id==="original"){node.replaceChildren(source.cloneNode(true));return}
+ const copy=find(root,"#hs-art").content.cloneNode(true);
+ const parts=find(copy,".hs-folds");
+ for(const child of source.children)parts.append(child.cloneNode(true));
+ if(!grain)find(copy,".hs-grain").remove();
+ for(const el of copy.querySelectorAll("*")){
+  for(const a of Array.from(el.attributes)){
+   if(a.value.includes("KEY"))el.setAttribute(a.name,a.value.replaceAll("KEY",key));
+  }
+ }
+ node.replaceChildren(copy);
+}
+function setInbox(on,save){
+ root.toggleAttribute("data-inbox",on);
+ root.querySelectorAll(".hs-switch").forEach(button=>{
+  button.setAttribute("aria-expanded",String(on));
+  button.setAttribute("aria-label",on?"Return to balances":"Open inbox");
+ });
+ if(save)window.openai?.setWidgetState?.({modelContent:null,privateContent:{inbox:on}})?.catch(()=>{});
+}
+root.querySelectorAll(".hs-study").forEach((study,index)=>{
+ const [palette,font,pattern,depth]=profiles[index];
+ const settings={palette,font,pattern,depth,grain:true};
+ const key=document.createElement("div");key.className="hs-key";study.append(key);
+ const pair=document.createElement("div");pair.className="hs-pair";study.append(pair);
+ const panes=["Light","Dark"].map((mode,m)=>{
+  const fragment=find(root,"#hs-surface").content.cloneNode(true);
+  const holder=find(fragment,".hs-proof"),uid="harbour"+index+"v"+m;
+  holder.classList.add(m?"hs-night":"hs-day");
+  find(holder,".hs-mode").textContent=mode;
+  const phone=find(holder,".hs-phone");
+  phone.style.colorScheme=mode.toLowerCase();
+  phone.setAttribute("aria-label",study.getAttribute("aria-label")+" in "+mode.toLowerCase()+" mode");
+  find(holder,".hs-mark").innerHTML=original.replaceAll("boatA",uid+"Mark");
+  find(holder,".hs-sail").innerHTML=original.replaceAll("boatA",uid+"Sail");
+  find(holder,".hs-switch").addEventListener("click",()=>setInbox(!root.hasAttribute("data-inbox"),true));
+  pair.append(fragment);
+  return {holder,uid};
+ });
+ function paint(){
+  study.dataset.font=settings.font;
+  key.replaceChildren();
+  add(key,"",settings.palette);
+  add(key,"",["DM Sans","Manrope"].includes(settings.font)?settings.font:settings.font+" + DM Sans");
+  add(key,"",settings.pattern);
+  const pattern=patterns[settings.pattern];
+  panes.forEach(({holder,uid},m)=>{
+   const vals=colours[settings.palette][m].split(" ");
+   const theme=Object.fromEntries(roles.map((name,i)=>[name,"#"+vals[i]]));
+   roles.forEach(role=>holder.style.setProperty("--"+role,theme[role]));
+   holder.style.setProperty("--depth",settings.depth+"px");
+   const chips=find(holder,".hs-colours");chips.replaceChildren();
+   for(const role of ["hero","ridge","shine","peach","paper"]){
+    const swatch=add(chips,"","");
+    swatch.style.backgroundColor=theme[role];swatch.dataset.tooltip=theme[role];
+    swatch.setAttribute("role","img");swatch.setAttribute("aria-label",theme[role]);
+   }
+   artwork(find(holder,".hs-scene"),pattern,uid,settings.grain);
+  });
+ }
+ paint();
+ if(globalThis.Tweak){
+  const t=new Tweak({container:study,onChange:paint});
+  t.addSelect(settings,"palette",{label:"Palette",options:Object.keys(colours)});
+  t.addSelect(settings,"font",{label:"Typography",options:typefaces});
+  t.addSelect(settings,"pattern",{label:"Paper artwork",options:Object.keys(patterns)});
+  t.addSlider(settings,"depth",{label:"Artwork height",min:35,max:96,unit:"px"});
+  t.addToggle(settings,"grain",{label:"Paper grain"});
+ }
+});
+setInbox(window.openai?.widgetState?.privateContent?.inbox===true,false);
+window.addEventListener("openai:set_globals",e=>{
+ if(e.detail?.globals&&"widgetState" in e.detail.globals)setInbox(e.detail.globals.widgetState?.privateContent?.inbox===true,false);
+});
+})();
+</script>

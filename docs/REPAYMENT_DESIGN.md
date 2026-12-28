@@ -14,6 +14,8 @@ Keep the debt amount, payments, credits, forgiveness and corrections distinguish
 
 ## One payment form
 
+**Design update.** The [Morning Light debt details shortcut](design/morning-light.md#compact-balance-and-note) starts Record payment with the editable remainder selected. The blank amount below describes the general form. The earlier two-button arrangement in this draft remains exploratory. See [debt cards](design/morning-light.md#debt-cards) for inline entry, agreement and Undo.
+
 Record exactly what changed hands, in the currency and on the date it happened. Settlement shortcuts suggest an editable amount. The user confirms the actual amount paid or received. Changing the split never changes that amount.
 
 | Start from | Initial amount | Initial distribution |

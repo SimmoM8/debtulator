@@ -1,0 +1,416 @@
+<div id="ml-size" aria-label="Turned corner">
+ <div class="statePicker">
+  <div class="nav nav-pills" role="tablist" aria-label="Payment state">
+   <button type="button" class="nav-link" role="tab" id="tc-none" aria-selected="false" aria-controls="tc-show">Unpaid</button>
+   <button type="button" class="nav-link active" role="tab" id="tc-part" aria-selected="true" aria-controls="tc-show">Partly paid</button>
+   <button type="button" class="nav-link" role="tab" id="tc-full" aria-selected="false" aria-controls="tc-show">Paid in full</button>
+  </div>
+ </div>
+ <div id="tc-show" role="tabpanel" aria-labelledby="tc-part">
+  <div class="viz-carousel viz-dotted-background" aria-label="Turned corner layouts">
+   <section data-variant="Compact"><div class="sample" aria-label="Compact"></div></section>
+   <section data-variant="Compare heights" hidden><div class="sample" aria-label="Compare heights"></div></section>
+   <section data-variant="Original" hidden><div class="sample" aria-label="Original"></div></section>
+  </div>
+ </div>
+ <div class="sr-only" aria-live="polite" id="tc-summary"></div>
+  <template id="calm-boat"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="100 266 800 420"><defs><clipPath id="boatAclip"><path d="M129.26 410.31Q112 387 140.57 391.99L293.37 418.7Q318 423 342.79 426.27L378.87 431.03Q388.65 432.32 394.44 424.34L488.41 294.96Q500 279 511.59 294.96L605.56 424.34Q611.35 432.32 621.13 431.03L657.21 426.27Q682 423 706.63 418.7L859.43 391.99Q888 387 870.74 410.31L706.77 631.75Q694 649 672.66 651.31L546.13 665.01Q500 670 453.87 665.01L327.34 651.31Q306 649 293.23 631.75Z"/></clipPath><linearGradient id="boatAback" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#BE99C0"/><stop offset="1" stop-color="#886694"/></linearGradient><linearGradient id="boatApeak" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#FFD598"/><stop offset="1" stop-color="#F39A60"/></linearGradient><linearGradient id="boatApeakL" x1="22%" y1="0%" x2="72%" y2="100%"><stop stop-color="#FFF3D1"/><stop offset="1" stop-color="#FFBC86"/></linearGradient><linearGradient id="boatAleft" x1="22%" y1="0%" x2="72%" y2="100%"><stop stop-color="#FFE6D1"/><stop offset="1" stop-color="#F6B492"/></linearGradient><linearGradient id="boatAright" x1="80%" y1="10%" x2="15%" y2="100%"><stop stop-color="#FFFEF6"/><stop offset="1" stop-color="#FFEBD4"/></linearGradient><linearGradient id="boatAbaseL" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#E1BBCA"/><stop offset="1" stop-color="#B89ACA"/></linearGradient><linearGradient id="boatAbaseR" x1="80%" y1="10%" x2="15%" y2="100%"><stop stop-color="#FFE2C9"/><stop offset="1" stop-color="#E5B8C2"/></linearGradient></defs><g clip-path="url(#boatAclip)"><rect x="100" y="256" width="800" height="440" rx="0" fill="url(#boatAback)"/><path d="M500 279 699 553 500 584 301 553Z" fill="url(#boatApeak)" fill-rule="evenodd"/><path d="M500 279 500 584 301 553Z" fill="url(#boatApeakL)" fill-rule="evenodd"/><path d="M112 387 500 545 600 610 550 720 280 720Z" fill="url(#boatAleft)" fill-rule="evenodd"/><path d="M500 545L528.29 533.51Q532 532 535.94 532.69L561.5 537.15Q565.44 537.84 567.78 534.6L582.99 513.57Q585.33 510.33 589.27 511.02L614.83 515.49Q618.77 516.18 621.11 512.94L636.33 491.91Q638.67 488.67 642.61 489.36L668.17 493.82Q672.11 494.51 674.45 491.27L689.66 470.24Q692 467 695.94 467.69L721.5 472.15Q725.44 472.84 727.78 469.6L742.99 448.57Q745.33 445.33 749.27 446.02L774.83 450.49Q778.77 451.18 781.11 447.94L796.33 426.91Q798.67 423.67 802.61 424.36L828.17 428.82Q832.11 429.51 834.45 426.27L849.66 405.24Q852 402 855.69 400.46L888 387L735 720H500Z" fill="url(#boatAright)" fill-rule="evenodd"/><path d="M306 649 500 545 500 700 280 700Z" fill="url(#boatAbaseL)" fill-rule="evenodd"/><path d="M500 545 694 649 720 700 500 700Z" fill="url(#boatAbaseR)" fill-rule="evenodd"/><g transform="translate(660 544) rotate(-22.1)"><g opacity=".63"><rect x="-51" y="-6" width="115" height="7" rx="1.8" fill="#AB8496"/><rect x="-51" y="17" width="75" height="7" rx="1.8" fill="#AB8496"/></g></g><path d="M112 387 500 545 M500 545L528.29 533.51Q532 532 535.94 532.69L561.5 537.15Q565.44 537.84 567.78 534.6L582.99 513.57Q585.33 510.33 589.27 511.02L614.83 515.49Q618.77 516.18 621.11 512.94L636.33 491.91Q638.67 488.67 642.61 489.36L668.17 493.82Q672.11 494.51 674.45 491.27L689.66 470.24Q692 467 695.94 467.69L721.5 472.15Q725.44 472.84 727.78 469.6L742.99 448.57Q745.33 445.33 749.27 446.02L774.83 450.49Q778.77 451.18 781.11 447.94L796.33 426.91Q798.67 423.67 802.61 424.36L828.17 428.82Q832.11 429.51 834.45 426.27L849.66 405.24Q852 402 855.69 400.46L888 387 M500 279V545" stroke="#FFFDF1" stroke-width="4" opacity="0.72" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></svg></template>
+  <template id="calm-shore">
+    <svg viewBox="0 0 390 117" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="KEY-water" x1="0" x2="1" y1="0" y2=".19">
+          <stop stop-color="var(--sea)"/>
+          <stop offset=".46" stop-color="var(--wash)"/>
+          <stop offset=".76" stop-color="var(--glint)"/>
+          <stop offset="1" stop-color="var(--sea)"/>
+        </linearGradient>
+        <linearGradient id="KEY-tide" x1="0" y1="0" x2=".95" y2=".32">
+          <stop stop-color="var(--ridge)"/><stop offset=".65" stop-color="var(--sea)"/><stop offset="1" stop-color="var(--wash)"/>
+        </linearGradient>
+        <linearGradient id="KEY-lip" x1=".3" y1="1" x2=".2" y2="0">
+          <stop stop-color="var(--deep)"/><stop offset=".88" stop-color="var(--ridge)"/>
+        </linearGradient>
+        <linearGradient id="KEY-hem" x1=".85" y1="0" x2=".9" y2="1">
+          <stop stop-color="var(--glint)"/><stop offset="1" stop-color="var(--peach)"/>
+        </linearGradient>
+        <linearGradient id="KEY-sun" x1=".5" y1="0" x2=".5" y2="1">
+          <stop stop-color="var(--peach)"/><stop offset="1" stop-color="var(--glint)"/>
+        </linearGradient>
+        <radialGradient id="KEY-halo">
+          <stop stop-color="var(--glint)" stop-opacity=".65"/><stop offset="1" stop-color="var(--glint)" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="KEY-sh" x="-35%" y="-200%" width="170%" height="500%"><feGaussianBlur stdDeviation="1.65"/></filter>
+        <filter id="KEY-paper" x="0%" y="0%" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency=".94" numOctaves="3" stitchTiles="stitch" seed="41"/>
+          <feColorMatrix type="saturate" values="0"/>
+        </filter>
+        <linearGradient id="KEY-depth" x1="0" x2="0" y1="0" y2="1">
+          <stop stop-color="var(--wash)"/><stop offset=".47" stop-color="var(--sea)"/><stop offset="1" stop-color="var(--ridge)"/>
+        </linearGradient>
+        <linearGradient id="KEY-glass" x1="0" x2="0" y1="0" y2="1">
+          <stop stop-color="var(--base)"/><stop offset=".29" stop-color="var(--wash)"/><stop offset=".68" stop-color="var(--sea)"/><stop offset="1" stop-color="var(--ridge)"/>
+        </linearGradient>
+        <linearGradient id="KEY-pool" x1="0" x2="1" y1="0" y2=".08">
+          <stop stop-color="var(--sea)"/><stop offset=".36" stop-color="var(--ridge)"/><stop offset="1" stop-color="var(--deep)"/>
+        </linearGradient>
+        <linearGradient id="KEY-roll" x1=".03" x2="1" y1="0" y2=".15">
+          <stop stop-color="var(--deep)"/><stop offset=".43" stop-color="var(--ridge)"/><stop offset=".8" stop-color="var(--sea)"/><stop offset="1" stop-color="var(--wash)"/>
+        </linearGradient>
+        <linearGradient id="KEY-reverse" x1="0" x2="1" y1=".1" y2=".2">
+          <stop stop-color="var(--wash)"/><stop offset=".43" stop-color="var(--sea)"/><stop offset="1" stop-color="var(--deep)"/>
+        </linearGradient>
+        <linearGradient id="KEY-satin" x1=".05" x2=".95" y1="0" y2="0">
+          <stop stop-color="var(--peach)" stop-opacity=".15"/><stop offset=".48" stop-color="var(--glint)"/><stop offset="1" stop-color="var(--peach)"/>
+        </linearGradient>
+        <linearGradient id="KEY-light" x1="0" x2="0" y1="0" y2="1">
+          <stop stop-color="var(--glint)"/><stop offset=".55" stop-color="var(--peach)" stop-opacity=".5"/><stop offset="1" stop-color="var(--glint)" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="KEY-dissolve" x1="0" x2="0" y1="0" y2="1">
+          <stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+        </linearGradient>
+        <mask id="KEY-mirror" maskUnits="userSpaceOnUse" x="-80" y="0" width="160" height="32">
+          <rect x="-80" y="2" width="160" height="30" fill="url(#KEY-dissolve)"/>
+          <path d="M-78 6h156M-78 11h156M-78 18h156M-78 23h156" stroke="black" stroke-width="1.45"/>
+        </mask>
+        <filter id="KEY-wet" x="-10%" y="-30%" width="120%" height="160%">
+          <feTurbulence type="fractalNoise" baseFrequency=".025 .28" numOctaves="2" seed="3" result="wave"/>
+          <feDisplacementMap in="SourceGraphic" in2="wave" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+          <feGaussianBlur stdDeviation=".65 .25"/>
+        </filter>
+      </defs>
+      <g class="calm-day">
+        <ellipse cx="296" cy="68" rx="81" ry="43" fill="url(#KEY-halo)"/>
+        <circle cx="296" cy="69" r="20" fill="url(#KEY-sun)"/>
+      </g>
+      <g class="calm-night" fill="var(--glint)">
+        <circle cx="302" cy="42" r="41" fill="url(#KEY-halo)" opacity=".15"/>
+        <path d="M308 30a13.6 13.6 0 1 0 6 20.5A14.3 14.3 0 0 1 308 30Z"/>
+        <path d="m252 35 1.05 3.8 3.45 1.05-3.45 1.05L252 45l-.95-4.1-3.5-1.05 3.5-1.05Z" opacity=".8"/>
+        <circle cx="342" cy="22" r="1.15"/><circle cx="361" cy="48" r=".85"/>
+        <circle cx="214" cy="56" r="1.15"/><circle cx="74" cy="34" r=".95"/><circle cx="49" cy="48" r="1.2" opacity=".68"/>
+      </g>
+      <g class="ml-lake"></g>
+      <g class="ml-echo" mask="url(#KEY-mirror)">
+        <g filter="url(#KEY-wet)"><g class="ml-image"></g></g>
+      </g>
+      <g class="calm-ship">
+        <ellipse cx="0" cy="1" rx="32" ry="2.75" fill="var(--deep)" opacity=".55" filter="url(#KEY-sh)"/>
+        <path d="M-25 1Q-9 0 24 1Q9 4-25 1Z" fill="var(--deep)" opacity=".6"/>
+        <g class="calm-hull"></g>
+        <path d="M-40 1.4q14-1.3 27 .45m24 0q18-1.4 29-.35M-20 4q8-.7 17 .3m7 .15 10-.4" fill="none" stroke-width="1.35" stroke-linecap="round" stroke="var(--line)" opacity=".78"/>
+        <path d="M-14 3Q-3 6 15 3L7 6H-5Z" fill="var(--peach)" opacity=".47"/>
+      </g>
+      <g class="ml-front"></g>
+      <rect x="0" y="0" width="390" height="117" fill="var(--deep)" filter="url(#KEY-paper)" opacity=".12" style="mix-blend-mode:soft-light;mask-image:linear-gradient(transparent,#000 70%)"/>
+    </svg>
+  </template>
+  <template id="ml-pattern-0">
+    <svg xmlns="http://www.w3.org/2000/svg"><g class="back">
+      <g class="calm-back">
+        <path d="M0 68C66 65 96 81 173 79S301 62 390 70V117H0Z" fill="url(#KEY-water)" opacity=".58"/>
+        <path d="M0 68C66 65 96 81 173 79S301 62 390 70" fill="none" stroke="var(--line)" stroke-width=".8" opacity=".45"/>
+      </g>
+      <path d="M0 75C73 83 105 71 181 76S300 88 390 59V117H0Z" fill="url(#KEY-water)"/>
+      <path d="M0 75C73 83 105 71 181 76S300 88 390 59" fill="none" stroke="var(--line)" stroke-width=".85" opacity=".71"/>
+      <path d="M0 75C73 83 105 71 181 76S300 88 390 59V117H0Z" fill="url(#KEY-glass)" opacity=".42"/>
+      <g opacity=".87"><g class="calm-gleam">
+        <ellipse cx="296" cy="75" rx="69" ry="34" fill="url(#KEY-halo)" opacity=".83"/>
+        <path d="M277 70Q270 74 315 74L310 76H278L285 80H309L313 83H274L285 86H307L304 89H284L279 92H315L301 94H285L292 98H308L284 101L300 105L291 110L315 115L296 118L275 114L301 109L280 104L287 101L275 99L301 96L290 89L272 87L307 81L283 80L311 71Z" fill="url(#KEY-light)" opacity=".66"/>
+        <path d="M274 72h42m-55 3h7m9 0h22m4 0h21M288 78h17m-36 4h27m18 0h5m-38 4h28m-19 5h16m-26 4h21m-5 5h12m-25 6h7" fill="none" stroke="var(--glint)" stroke-linecap="round" stroke-width="1.5"/>
+      </g></g>
+      <g opacity=".66">
+      <g fill="none" stroke-linecap="round">
+        <path d="M-2 78q29 1 63 0m-24 7h17m129-7h62m-33 3h26m102-5h48M60 96h33m120-5h32m76-1h43M8 106h46m12 0h7m77 3h26m5 0h29m127-5h63" stroke="var(--line)" stroke-opacity=".41" stroke-width="1.05"/>
+        <path d="M-8 92q26-1 49 1m169 7h46m-111 13h63M312 98h41m7 0h20M82 103h15" stroke="var(--deep)" opacity=".24" stroke-width="1.2"/>
+      </g>
+</g>
+      </g>
+      <g class="front">      <g transform="translate(0 3)">
+        <path d="M-1 85C94 108 174 111 252 96S336 70 391 79V119H-1Z" fill="url(#KEY-tide)"/>
+        <path d="M-1 85C94 108 174 111 252 96S336 70 391 79" fill="none" stroke-width="1" stroke="var(--line)" opacity=".55"/>
+        <path d="M221 115C296 102 332 68 390 76L390 97C328 87 292 106 221 115Z" fill="var(--deep)" opacity=".16" filter="url(#KEY-sh)"/>
+        <path d="M209 117C266 113 340 66 391 76L391 94Q338 87 209 117Z" fill="url(#KEY-hem)"/>
+        <path d="M123 117C201 110 259 87 321 88Q365 87 391 82V119Z" fill="url(#KEY-lip)"/>
+        <path d="M123 117C201 110 259 87 321 88Q365 87 391 82" fill="none" stroke="var(--line)" opacity=".55" stroke-width=".85"/>
+        
+        <path d="M0 95Q30 99 68 101C137 104 169 111 235 117H0Z" fill="url(#KEY-lip)" opacity=".65"/>
+      </g>
+      </g></svg>
+  </template>
+</div>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Source+Serif+4:wght@400;500;550;600&display=swap');
+#ml-size .mn {
+ --hero:light-dark(#D7E8FC,#172949);--base:light-dark(#FFF0DF,#30466B);--haze:light-dark(#FFDEBA,#895D6938);--sea:light-dark(#9FBFEB,#39598C);
+ --ridge:light-dark(#719BD9,#294879);--deep:light-dark(#3D69B6,#18345E);--wash:light-dark(#C3D6F1,#506DA3);--peach:light-dark(#F8A875,#F3A278);
+ --glint:light-dark(#FFF1C9,#FFE6BB);--line:light-dark(#FFFFF7,#BCD7FF);--white:light-dark(#172E53,#F8F5F0);--paper:light-dark(#FFFDF9,#111B2E);
+ --ink:light-dark(#202C43,#F2F4FF);--quiet:light-dark(#5F687B,#AFBACD);--blue:light-dark(#2D5591,#B8D6FF);--out:light-dark(#A24C2A,#FFBD94);--in:light-dark(#2559AF,#A1C5FF);
+ --rule:color-mix(in srgb,var(--ink) 12%,var(--paper));--ice:color-mix(in srgb,var(--blue) 8%,var(--paper));
+ --serif:"Source Serif 4",Georgia,serif;--sans:"DM Sans",-apple-system,BlinkMacSystemFont,sans-serif;
+ --pad:clamp(16px,5.7cqw,23px);--add:72px;
+ width:min(calc(100% - 10px),392px);margin:14px auto 16px;container-type:inline-size;
+ background:var(--paper);color:var(--ink);font:500 15px/1.3 var(--sans);letter-spacing:-.02em;
+ font-variant-numeric:lining-nums tabular-nums;position:relative;overflow:hidden;isolation:isolate;border-radius:33px;
+ box-shadow:0 12px 32px #141f3715,0 0 0 1px #80808037;-webkit-font-smoothing:antialiased
+}
+#ml-size .mn * {box-sizing:border-box}
+#ml-size .mn [hidden] {display:none!important}
+#ml-size .mn .icon {height:21px;width:21px;flex:none;stroke-width:1.75;display:block}
+#ml-size .mn h1,#ml-size .mn h2,#ml-size .mn p {margin:0;color:inherit}
+#ml-size .mn h2 {font:550 22px/1.2 var(--serif);letter-spacing:-.04em}
+#ml-size .mn .end b {font-size:17px;letter-spacing:-.035em}
+#ml-size .mn .item {position:relative;overflow-wrap:anywhere;--tone:var(--in);--tint:light-dark(#e5efff,#233c5d);--fill:light-dark(#4376c5,#9fc8ff)}
+#ml-size .mn .item.out {--tone:var(--out);--tint:light-dark(#fff0e4,#41313a);--fill:light-dark(#d98350,#ffbc8f)}
+#ml-size .mn .item.done {--tone:var(--quiet);--tint:light-dark(#eef1f5,#26334a);--fill:light-dark(#8996a9,#8796af)}
+#ml-size .mn .track {width:54px;height:4px;display:block;background:var(--fine);border-radius:5px;overflow:hidden}
+#ml-size .mn .track i {display:block;background:var(--fill);height:100%;border-radius:5px}
+#ml-size .sample .mn {margin:0;flex:1 1 314px;max-width:392px;min-width:0;width:100%;--page:light-dark(#f5f6f8,#111b2e);--sheet:light-dark(#fffefa,#1b2840);--pressed:light-dark(#315ea7,#365f9d);--pressedText:#fff;--soft:light-dark(#edf0f5,#283750);--softText:light-dark(#394960,#d7e1ef);--field:light-dark(#f3f5f8,#132037);--hint:light-dark(#637084,#b0bed3);--edge:0 2px 6px light-dark(#152a4810,#0a14222b),0 0 0 1px light-dark(#152a480e,#e9f4ff06);--outline:light-dark(#719bd9,#9fbfeb);--fine:color-mix(in srgb,var(--ink) 10%,var(--sheet))}
+#ml-size .mn .book .item {--fill:light-dark(#4777c1,#91b7ef)}
+#ml-size .mn .book .item.out {--fill:light-dark(#ce7848,#eca97e)}
+#ml-size .mn .book .item.done {--fill:var(--quiet)}
+#ml-size .mn .subject small {font-size:14px;margin-top:3px}
+#ml-size .mn .bignum {font:600 36px/1.1 var(--sans);letter-spacing:-.05em;display:flex;gap:6px;align-items:baseline}
+#ml-size .mn .bignum em {font-size:.62em;font-style:normal;font-weight:520;letter-spacing:-.02em}
+#ml-size .mn .status {color:var(--quiet);display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500;line-height:1.3}
+#ml-size .mn .status .icon {width:15px;height:15px}
+#ml-size .mn .surface .direction {color:var(--tone);font-weight:600;display:flex;align-items:center;gap:4px;font-size:13px}
+#ml-size .mn .direction .icon {width:15px;height:15px;stroke-width:2.1}
+#ml-size .mn .groupTitle {display:flex;align-items:center;justify-content:space-between;margin:16px 0 2px;gap:8px;min-height:32px}
+#ml-size .mn .surface h3 {font:550 21px/1.24 var(--serif);letter-spacing:-.038em;color:var(--ink);margin:0}
+#ml-size .mn .event {display:flex;gap:10px;align-items:center;padding:11px 0;position:relative;border-bottom:1px solid var(--fine);min-height:56px}
+#ml-size .mn .event:last-child {border-bottom:0}
+#ml-size .mn .event .story {min-width:0;flex:1;overflow-wrap:anywhere}
+#ml-size .mn .event .story b {font-weight:590;font-size:14px;letter-spacing:-.02em}
+#ml-size .mn .event strong {font-weight:620;font-size:14px;white-space:nowrap;letter-spacing:-.025em}
+#ml-size .mn .event small {font-size:12px}
+#ml-size .mn .token {display:grid;place-items:center;background:var(--soft);color:var(--softText);height:32px;width:32px;flex:none;border-radius:50%}
+#ml-size .mn .token .icon {height:16px;width:16px}
+#ml-size .mn .trail .event {border:0;min-height:60px;padding:9px 0;gap:12px}
+#ml-size .mn .trail .event:before {position:absolute;content:"";left:15px;top:0;bottom:0;width:1px;background:var(--rule)}
+#ml-size .mn .trail .event:first-child:before {top:50%}
+#ml-size .mn .trail .event:last-child:before {bottom:50%}
+#ml-size .mn .trail .event .token {position:relative;box-shadow:0 0 0 4px var(--paper)}
+#ml-size .mn .trail .event:only-child:before {display:none}
+#ml-size .mn .water>svg {width:100%;height:100%;display:block}
+#ml-size .mn .sky {position:relative;isolation:isolate;margin:0 calc(-1 * var(--pad));color:var(--white);background:linear-gradient(to bottom,var(--hero),var(--base) 94%);padding:5px var(--pad) 14px}
+#ml-size .mn .sky .title {font-size:clamp(27px,8cqw,32px);line-height:1.13}
+#ml-size .mn .sky small {color:color-mix(in srgb,var(--white) 84%,transparent);font-size:13px;font-weight:470;margin-top:6px}
+#ml-size .mn .sky .water {position:absolute;inset:auto 0 0;aspect-ratio:390/117;z-index:-1;pointer-events:none}
+#ml-size .mn .sky+.heroLine {position:relative;margin:0;box-shadow:var(--edge),0 5px 16px #13284908;padding:15px 17px}
+#ml-size .mn .sky:has(.water)+.heroLine {margin-top:-4.7cqw}
+#ml-size .mn .sky {padding-bottom:14cqw;min-height:30cqw}
+#ml-size .mn .caption {max-width:68%}
+#ml-size .mn .sky .calm-day,#ml-size .mn .sky .calm-gleam {transform:translate(48px,-6px)}
+#ml-size .mn .sky .calm-night {transform:translate(41px,-11px)}
+#ml-size .mn .sky .calm-night circle:nth-last-child(-n+3) {display:none}
+#ml-size .mn[data-mode=light] .calm-night,#ml-size .mn[data-mode=dark] .calm-day {display:none}
+#ml-size .mn[data-mode=dark] .calm-gleam {opacity:.55}
+#ml-size .mn .surface .heroLine {--groove:color-mix(in srgb,var(--fill) 18%,var(--sheet));padding:17px 18px;font-variant-numeric:tabular-nums}
+#ml-size .mn .heroLine .bignum {line-height:1.04;letter-spacing:-.05em;font-weight:625;font-size:clamp(30px,9cqw,36px);margin:0;gap:5px;white-space:nowrap}
+#ml-size .mn .heroLine .bignum em {font-weight:550;font-size:.57em}
+#ml-size .mn .heroLine .direction {font-size:14px;letter-spacing:-.02em;gap:5px;font-weight:610}
+#ml-size .mn .heroLine .direction .icon {width:17px;height:17px}
+#ml-size .mn .surface .sky+.heroLine {padding:18px 19px;border-radius:19px;background:var(--sheet)}
+#ml-size .mn .heroLine .bignum {font-size:clamp(38px,11cqw,44px);margin-top:8px;line-height:1.13}
+#ml-size .mn .heroLine .bignum.finished {font:550 32px/1.16 var(--serif);letter-spacing:-.04em}
+#ml-size .mn .heroLine .paidLine {color:var(--quiet);font-size:13px;font-weight:450;margin-top:6px;line-height:1.4}
+#ml-size .mn .heroLine .note {color:var(--softText);font-size:14px;letter-spacing:-.012em;font-weight:450;margin:16px 0 0;padding-top:12px;border-top:1px solid var(--fine)}
+#ml-size .mn .heroLine .status {font-size:12px;gap:5px}
+#ml-size .mn .heroLine .direction .icon {stroke-width:2}
+#ml-size .mn .surface .heroLine .track {height:5px;margin:0;background:var(--groove);position:relative;overflow:hidden}
+#ml-size .mn .surface .heroLine .track i {transition:width 150ms ease-out}
+#ml-size .mn .heroLine .track .estimate {position:absolute;top:0;bottom:0;opacity:.42}
+#ml-size .mn .heroLine .crease {position:absolute;top:0;right:0;width:var(--size);height:var(--size);pointer-events:none;display:block;--face:color-mix(in srgb,var(--fill) var(--depth),var(--sheet));--back:color-mix(in srgb,var(--face) 47%,var(--sheet));--seam:color-mix(in srgb,var(--ink) var(--depth),var(--sheet))}
+#ml-size .mn .surface .sky+.folded {border-top-right-radius:0;clip-path:polygon(0 0,calc(100% - var(--size)) 0,100% var(--size),100% 100%,0 100%)}
+#ml-size .mn .folded .crease .facet {fill:var(--face)}
+#ml-size .mn .heroLine .paidLine b {color:var(--softText);font-weight:600}
+#ml-size .mn .heroLine .status {line-height:1.4;font-weight:475}
+#ml-size .mn .heroLine .bignum {font-variant-numeric:tabular-nums}
+#ml-size .mn .heroLine .bignum em {color:var(--softText)}
+#ml-size .mn .surface .sky+.folded {overflow:hidden;isolation:isolate;text-align:center;padding:20px 19px 19px;background:var(--sheet);box-shadow:0 1px 0 var(--fine)}
+#ml-size .mn .heroLine.folded .bignum,#ml-size .mn .folded .direction {justify-content:center}
+#ml-size .mn .heroLine.folded .bignum {font-size:clamp(39px,11.8cqw,47px);margin-top:5px}
+#ml-size .mn .heroLine.folded .finished {font-size:32px}
+#ml-size .mn .heroLine.folded .note {border:none;margin:5px 0 0;padding:0;color:var(--quiet);font-size:13px}
+#ml-size .mn .heroLine.folded .foot {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;margin-top:15px;padding-top:12px;border-top:1px dashed color-mix(in srgb,var(--ink) 16%,transparent)}
+#ml-size .mn .heroLine.folded .foot .paidLine {margin:0;font-size:12px}
+#ml-size .mn .heroLine.folded .status:only-child {margin:auto}
+#ml-size .mn .surface .heroLine.folded .track {position:absolute;bottom:0;left:0;width:100%;height:4px;border-radius:0}
+#ml-size .mn .surface .heroLine.folded .track i {border-radius:0}
+@container(max-width:355px){
+ #ml-size .mn .surface .sky+.folded {padding:15px 13px}
+ #ml-size .mn .heroLine .status {font-size:11.5px;gap:4px}
+ #ml-size .mn .heroLine .direction {font-size:12.5px;gap:3px}
+}
+@media(prefers-reduced-motion:reduce){#ml-size .mn .surface .heroLine .track i,#ml-size .mn .surface .track i{transition:none}}
+#ml-size .statePicker {display:flex;justify-content:center;flex-wrap:wrap;margin:0 auto 10px}
+#ml-size .sample {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,302px),1fr));gap:16px;max-width:808px;margin:auto;padding:6px 4px;box-sizing:border-box}
+#ml-size .sample figure {margin:0;min-width:0;max-width:392px;width:100%;justify-self:center;display:flex;flex-direction:column;gap:6px}
+#ml-size .sample figcaption {display:flex;align-items:center;justify-content:space-between;margin:0 6px}
+#ml-size .sample .mn {flex:1 0 auto;--pad:clamp(14px,5.5cqw,22px);background:var(--page);border-radius:22px;box-shadow:0 0 0 1px #80808033}
+#ml-size .sample .mn[data-mode=light]{color-scheme:light}
+#ml-size .sample .mn[data-mode=dark]{color-scheme:dark}
+#ml-size .mn .surface {padding:0 var(--pad) 10px;min-height:calc(349px + 21cqw)}
+#ml-size .mn .sky {padding-top:15px}
+#ml-size .mn small {display:block;color:var(--quiet);font-weight:450;margin-top:3px;letter-spacing:-.012em;line-height:1.32}
+#ml-size .mn .sky small {margin-top:5px;color:color-mix(in srgb,var(--white) 84%,transparent)}
+#ml-size .mn .heroLine .note {line-height:1.45}
+#ml-size .mn .trail .event .token {box-shadow:0 0 0 4px var(--page)}
+#ml-size .mn .surface .sky+.folded {--size:var(--flap,21px);--depth:var(--contrast,16%)}
+#ml-size .mn.short .surface .sky+.folded {padding:var(--inset-y,14px) 17px calc(var(--inset-y,14px) + 2px)}
+#ml-size .mn.short .heroLine.folded .bignum {font-size:clamp(36px,10.7cqw,42px);margin-top:2px}
+#ml-size .mn.short .heroLine.folded .bignum.finished {font-size:clamp(26px,8cqw,30px)}
+#ml-size .mn.short .heroLine.folded .foot {margin-top:10px;padding:0;border:0}
+#ml-size .mn .heroLine.folded .paidLine,#ml-size .mn .heroLine.folded .status {white-space:nowrap;letter-spacing:-.02em}
+#ml-size .mn .heroLine.folded .track i {transition:width 240ms ease-out}
+#ml-size .mn .trail .event {gap:10px}
+#ml-size .mn .event .undo {display:block;border:0;background:transparent;min-height:44px;min-width:44px;padding:0;text-align:right;font:600 13px var(--sans);color:var(--tone)}
+#ml-size .mn .event:has(.undo) .story b {font-size:13px}
+#ml-size .mn .trail .event b {display:block;line-height:1.3}
+#ml-size .mn .event .memo {font-size:12px;line-height:1.35;color:var(--quiet)}
+@container(max-width:350px){
+ #ml-size .mn .surface {--pad:14px}
+ #ml-size .mn.short .surface .sky+.folded {padding-inline:13px}
+ #ml-size .mn .heroLine.folded .foot {column-gap:4px}
+ #ml-size .mn .heroLine.folded .foot .paidLine,#ml-size .mn .heroLine.folded .foot .status {font-size:11.5px}
+ #ml-size .mn .event .story b {font-size:13px}
+ #ml-size .mn .sky small {font-size:12px}
+ #ml-size .mn .event:has(.undo) {gap:6px}
+ #ml-size .mn .event .token {width:27px;height:27px}
+ #ml-size .mn .trail .event:before {left:13px}
+}
+@media(prefers-reduced-motion:reduce){#ml-size .mn .heroLine.folded .track i {transition:none}}
+</style>
+<script>
+(()=>{
+const root=document.getElementById("ml-size");
+const one=(p,s)=>p.querySelector(s),all=(p,s)=>Array.from(p.querySelectorAll(s));
+const paths={
+ clock:"M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 6.7V12l3.5 2",
+ agreed:"M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l2.8 2.8L16 9.5",
+ lock:"M7 10V7a5 5 0 0 1 10 0v3M5 10h14q1 0 1 1v9q0 1-1 1H5q-1 0-1-1v-9q0-1 1-1M12 14v3",
+ edit:"M3 7h3m5 0h10M3 17h10m5 0h3 M11 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0 M18 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0",
+ paid:"M20.5 8.5a9.1 9.1 0 1 0 .4 5.8 M8 11.6l3.4 3.3L21.2 4.7",
+ debts:"M5 3l2.4 1.6L9.7 3 12 4.6 14.3 3l2.3 1.6L19 3v18l-2.4-1.6-2.3 1.6-2.3-1.6L9.7 21l-2.3-1.6L5 21z M9 10h6M9 14h4",
+ up:"M5 19 19 5M6 5h13v13",down:"M19 5 5 19M18 19H5V6",
+ search:"M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6",tick:"M4 12l5 5L20 6",
+};
+const icon=n=>'<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[n]+'"/></svg>';
+const mark=one(root,"#calm-boat").innerHTML;
+function scenery(target,empty,index){
+ const uid="sizeBoat"+index+(empty?"Empty":"Full");
+ target.innerHTML=one(root,"#calm-shore").innerHTML.replaceAll("KEY",uid);
+ const pattern=one(root,empty?"#ml-pattern-4":"#ml-pattern-0").content;
+ one(target,".ml-lake").innerHTML=one(pattern,".back").innerHTML.replaceAll("KEY",uid);
+ one(target,".ml-front").innerHTML=one(pattern,".front").innerHTML.replaceAll("KEY",uid);
+ const w=66,shape="rotate(-3) translate("+(-w/2)+" "+(-w*.482)+") scale("+(w/800)+")";
+ for(const g of all(target,".calm-ship,.ml-echo"))g.setAttribute("transform","translate(288 82)");
+ one(target,".calm-hull").innerHTML=mark.replaceAll("boatA",uid+"Mark");
+ one(target,".calm-hull").setAttribute("transform",shape);
+ one(target,".ml-image").innerHTML=mark.replaceAll("boatA",uid+"Echo");
+ one(target,".ml-image").setAttribute("transform","translate(-1 2) scale(1 -.60) "+shape);
+ one(target,".ml-echo").style.opacity=empty ? .62 : .46;
+}
+const views=[], settings={flap:21,contrast:16,padding:14,paid:25,note:true};
+const stages=["none","part","full"];
+const tabs=all(root,'[role="tab"]');
+const panel=one(root,"#tc-show");
+const valid=k=>stages.includes(k)?k:"part";
+let state=valid(window.openai?.widgetState?.modelContent?.payment);
+const fold='<svg class="crease" aria-hidden="true" viewBox="0 0 60 60"><path class="facet" d="M0 0L60 60H14Q0 60 0 46Z"/></svg>';
+const note="Return trip to Gothenburg";
+const money=v=>v+" kr";
+const watch=new ResizeObserver(entries=>{
+ for(const {target} of entries){
+  const h=target.getBoundingClientRect().height;
+  if(h)one(target.closest("figure"),"output").textContent=Math.round(h)+" px";
+ }
+});
+all(root,".sample").forEach((group,page)=>{
+ for(let i=0;i<4;i++){
+  const side=i<2?"in":"out";
+  const mode=(page===1?i>1:i%2)?"dark":"light";
+  const compact=page===0||(page===1&&i%2===1);
+  const kind=compact?"Compact":"Original";
+  const caption=page===1?kind:(side==="in"?"You’re owed":"You owe")+" · "+(mode==="dark"?"Dark":"Light");
+  const fig=document.createElement("figure");
+  fig.innerHTML='<figcaption class="text-small"><span>'+caption+'</span><output aria-label="Balance card height" class="tabular-nums text-muted"></output></figcaption>'+
+   '<article class="mn '+(compact?"short":"tall")+'" data-mode="'+mode+'"><div class="book"><div class="surface item">'+
+    '<header class="sky"><div class="water" aria-hidden="true"></div><div class="caption"><h2 class="title">Train tickets</h2><small>Maya Chen · Added 12 Nov</small></div></header>'+
+    '<div class="heroLine folded">'+fold+'<span class="direction"></span><div class="bignum"></div><p class="note">'+note+'</p><div class="foot"></div><span class="track" role="progressbar" aria-label="Paid" aria-valuemin="0" aria-valuemax="100"><i></i></span></div>'+
+    '<div class="groupTitle"><h3>Activity</h3></div><div class="trail"></div></div></div></article>';
+  group.append(fig);
+  scenery(one(fig,".water"),false,views.length);
+  watch.observe(one(fig,".heroLine"));
+  views.push({fig,side,compact});
+ }
+});
+function row(symbol,title,meta,value,addNote,canUndo=false){
+ const undo=canUndo?'<button type="button" class="undo cursor-interaction" aria-label="Undo '+money(value)+' payment">Undo</button>':"";
+ return '<div class="event"><span aria-hidden="true" class="token">'+icon(symbol)+'</span><span class="story"><b>'+title+'</b><small>'+meta+'</small>'+(addNote?'<span class="memo">'+note+'</span>':'')+'</span><strong>'+money(value)+'</strong>'+undo+'</div>';
+}
+function render(){
+ root.style.setProperty("--flap",settings.flap+"px");
+ root.style.setProperty("--contrast",settings.contrast+"%");
+ root.style.setProperty("--inset-y",settings.padding+"px");
+ const paid=state==="none"?0:state==="part"?6*settings.paid:600;
+ const left=600-paid,done=!left;
+ const amount=done?"Paid in full":left+'<em>kr</em>';
+ const breakdown=done?"600 kr · Today":paid?"<b>"+money(paid)+"</b> of 600 kr paid":"";
+ const waiting=state==="part";
+ const status=waiting?icon("clock")+"Waiting for Maya":icon("agreed")+"All agreed";
+ for(const {fig,side,compact} of views){
+  const inward=side==="in";
+  const direction=done?(inward?"Maya paid you":"You paid Maya"):(inward?"Maya owes you":"You owe Maya");
+  one(fig,".surface").className="surface item "+(done?"done":side);
+  one(fig,".direction").innerHTML=icon(done?"tick":inward?"down":"up")+direction;
+  const hero=one(fig,".bignum");
+  hero.classList.toggle("finished",done);
+  hero.innerHTML=amount;
+  one(fig,".note").hidden=compact||!settings.note;
+  one(fig,".foot").innerHTML=(breakdown?'<span class="paidLine">'+breakdown+'</span>':"")+'<span class="status">'+status+'</span>';
+  one(fig,".track i").style.width=(paid/6)+"%";
+  one(fig,".track").setAttribute("aria-valuenow",paid/6);
+  const latest=paid?row("paid",waiting?"Payment recorded":"You recorded a payment",waiting?"Today · Sent to Maya":"Today · Maya approved",paid,false,waiting):"";
+  const origin=row("debts","You added the debt","12 Nov · Maya approved",600,compact&&settings.note);
+  one(fig,".trail").innerHTML=latest+(compact||!paid?origin:"");
+ }
+ one(root,"#tc-summary").textContent=money(paid)+" of 600 kr paid. "+money(left)+" left.";
+}
+function choose(next,save){
+ state=valid(next);
+ tabs.forEach((b,i)=>{
+  const active=state===stages[i];
+  b.classList.toggle("active",active);
+  b.setAttribute("aria-selected",String(active));
+  if(active)panel.setAttribute("aria-labelledby",b.id);
+ });
+ render();
+ if(save)window.openai?.setWidgetState?.({modelContent:{payment:state},privateContent:null})?.catch(()=>{});
+}
+tabs.forEach((b,i)=>b.addEventListener("click",()=>choose(stages[i],true)));
+root.addEventListener("click",e=>{
+ if(e.target.closest(".undo")&&state==="part"){
+  choose("none",true);
+  tabs[0].focus({preventScroll:true});
+ }
+});
+new MutationObserver(()=>{
+ const active=tabs.findIndex(b=>b.getAttribute("aria-selected")==="true");
+ if(active!==-1&&stages[active]!==state)choose(stages[active],true);
+}).observe(one(root,'[role="tablist"]'),{subtree:true,attributes:true,attributeFilter:["aria-selected"]});
+window.addEventListener("openai:set_globals",e=>{
+ const g=e.detail?.globals;
+ if(g&&"widgetState" in g)choose(g.widgetState?.modelContent?.payment,false);
+});
+choose(state,false);
+if(globalThis.Tweak){
+ const t=new Tweak({container:root,onChange:render});
+ t.addSlider(settings,"flap",{label:"Fold size",min:14,max:30,unit:"px"});
+ t.addSlider(settings,"contrast",{label:"Fold contrast",min:8,max:32,step:2,unit:"%"});
+ t.addSlider(settings,"padding",{label:"Compact padding",min:10,max:20,unit:"px"});
+ t.addSlider(settings,"paid",{label:"Partly paid",min:5,max:95,step:5,unit:"%"});
+ t.addToggle(settings,"note",{label:"Include note"});
+}
+})();
+</script>

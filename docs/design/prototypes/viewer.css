@@ -1,0 +1,18 @@
+:root { color-scheme:light dark; font:15px/1.45 system-ui,sans-serif }
+body { margin:0 auto; padding:12px; max-width:860px }
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+button,select,summary { cursor:pointer }
+button,input,select { font:inherit }
+button { color:inherit }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.viz-dotted-background { display:flow-root; background:radial-gradient(circle,#8996aa42 1px,transparent 1px) 0 0/14px 14px }
+#study-tools,.viz-row,.form-check,.btn,#study-tools label {
+ display:flex; flex-wrap:wrap; gap:8px; align-items:center
+}
+#study-tools { margin-bottom:16px; gap:14px; align-items:baseline }
+#study-tools label { margin-block:8px; justify-content:space-between }
+#study-tools select,.form-select,.btn { padding:6px 10px; border:1px solid #8996aa80; border-radius:8px; background:Canvas; color:CanvasText }
+.form-label { display:grid; gap:4px; font-size:14px }
+.viz-row { padding-block:8px }
+li { margin-block:5px }

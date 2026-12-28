@@ -4,6 +4,8 @@ Debtulator is a local-first ledger for personal debts. The iOS and Android app (
 
 The phone calls the Spring API. It does not read or write Postgres through the Supabase Data API.
 
+For UI and UX work, start with the [living design index](docs/design/README.md). It links the current decision, approved guide, open screen questions and runnable studies. Maintain these records with each design milestone.
+
 ## Run locally
 
 Requirements: Node 20.19.4 or newer (`.nvmrc` pins 20.20.2), Java 21, and a Mac with Xcode to install the app on an iPhone. Backend and app run against the hosted Supabase project `Debtulator` (`ftnucfwlzmqxqpuwbmri`, eu-west-1).
