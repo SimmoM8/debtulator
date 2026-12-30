@@ -2,9 +2,9 @@
 
 ## Apple App Store
 
-Last observed in Safari on 30 December 2026, the Apple Account was not enabled for App Store Connect. The in-app browser connection was unavailable, so recheck there after enrollment.
+Owner reports Apple Developer enrollment and the 999 kr payment completed. Confirm membership is active and App Store Connect access works. The previous console check showed the account was not yet enabled.
 
-- [ ] Enroll in the [Apple Developer Program](https://developer.apple.com/programs/enroll/) or sign in with the Apple Account already enrolled. Membership is generally US$99 per year or local equivalent.
+- [x] Enroll in the [Apple Developer Program](https://developer.apple.com/programs/enroll/) or sign in with the Apple Account already enrolled. Membership is generally US$99 per year or local equivalent.
 - [ ] Complete identity verification, membership payment and any pending agreements.
 - [ ] In [App Store Connect](https://appstoreconnect.apple.com/apps), create a new iOS app named Debtulator using bundle ID `com.debtulator.app`. Suggested SKU `debtulator-ios`.
 - [ ] Configure EAS signing and App Store Connect submission access.
@@ -17,6 +17,7 @@ Last observed in Safari on 30 December 2026, the Apple Account was not enabled f
 
 Last observed in Safari on 30 December 2026, Play Console reported the developer account closed for inactivity. Check the [Policy status](https://play.google.com/console/) message. Google directs the owner to create a new account for this closure.
 
+- [ ] Check whether the owner’s main Google Account is different from the one attached to the closed developer account. If it is, try registering with the main account. If it is the closed one, contact support or use a different Google Account for a new registration.
 - [ ] Register an eligible [Play Console developer account](https://play.google.com/console/signup). Review the agreement, pay the US$25 registration fee and complete identity/contact verification.
 - [ ] Create Debtulator in Play Console with package `com.debtulator.app`.
 - [ ] Set up Play App Signing and EAS submission credentials. Upload the first Android App Bundle manually if required.
