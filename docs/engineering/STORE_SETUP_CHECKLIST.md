@@ -17,7 +17,7 @@ Owner reports Apple Developer enrollment and the 999 kr payment completed. Confi
 
 Last observed in Safari on 30 December 2026, Play Console reported the developer account closed for inactivity. Check the [Policy status](https://play.google.com/console/) message. Google directs the owner to create a new account for this closure.
 
-- [ ] Check whether the owner’s main Google Account is different from the one attached to the closed developer account. If it is, try registering with the main account. If it is the closed one, contact support or use a different Google Account for a new registration.
+- [ ] The owner confirmed the closed Play account uses their main Gmail. Check whether their existing Outlook address already has a Google Account. If not, create a Google Account using that existing email without creating a Gmail inbox, then register for Play Console. See [Google Account setup](https://support.google.com/accounts/answer/27441).
 - [ ] Register an eligible [Play Console developer account](https://play.google.com/console/signup). Review the agreement, pay the US$25 registration fee and complete identity/contact verification.
 - [ ] Create Debtulator in Play Console with package `com.debtulator.app`.
 - [ ] Set up Play App Signing and EAS submission credentials. Upload the first Android App Bundle manually if required.
