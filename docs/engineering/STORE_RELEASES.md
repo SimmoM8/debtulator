@@ -2,6 +2,8 @@
 
 The [listing draft](STORE_LISTING_DRAFT.md) contains proposed store text and asset guidance.
 
+Use the [store setup checklist](STORE_SETUP_CHECKLIST.md) to track the owner actions for each console.
+
 ## First release
 
 Target the first submission or release action before 1 January 2027. Store review and production access are controlled by Apple and Google. A successful upload alone does not publish an app.
