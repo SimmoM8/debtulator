@@ -1,5 +1,7 @@
 # Store releases
 
+The [listing draft](STORE_LISTING_DRAFT.md) contains proposed store text and asset guidance.
+
 ## First release
 
 Target the first submission or release action before 1 January 2027. Store review and production access are controlled by Apple and Google. A successful upload alone does not publish an app.
