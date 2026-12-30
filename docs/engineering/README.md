@@ -22,6 +22,7 @@ The Mobile and Local backend ship together as one mobile binary. The Remote envi
 - [NAMING_CONVENTIONS.md](NAMING_CONVENTIONS.md) — Git, source-code, database, API, configuration, and migration naming.
 - [GIT_WORKFLOW.md](GIT_WORKFLOW.md) — trunk-based workflow, branch lifecycle, commits, pull requests, rebasing, backports, and worktrees.
 - [VERSIONING.md](VERSIONING.md) — Mobile, Local backend, Remote, API, build-number, schema, migration, and tag versioning.
+- [STORE_RELEASES.md](STORE_RELEASES.md) — operational store setup and tagged release procedure.
 - [RELEASE_WORKFLOW.md](RELEASE_WORKFLOW.md) — release preparation, mobile store releases, Remote deployments, hotfixes, rollback, and support lines.
 - [CI_CD.md](CI_CD.md) — required CI/CD pipelines, status checks, path ownership, secrets, artifacts, and deployment gates.
 - [TESTING_AND_QUALITY.md](TESTING_AND_QUALITY.md) — automated tests, migration validation, manual QA, and merge/release quality gates.

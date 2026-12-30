@@ -178,7 +178,7 @@ Merge CI MUST remain separate from release and deployment automation.
 
 ### Mobile
 
-Later Mobile release automation will cover:
+The manually triggered Mobile release workflow builds tagged source and optionally submits to internal testing with environment approval. See [Store releases](STORE_RELEASES.md). Remaining acceptance requires live store and device evidence. The release flow covers:
 
 1. release-candidate validation;
 2. separate Android/iOS native builds;

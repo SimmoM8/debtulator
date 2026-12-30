@@ -16,6 +16,8 @@ The release flow below is the agreed future operating model. Release-specific CI
 - Database migrations are forward-only once deployed.
 - Production promotion requires evidence, not memory.
 
+The [store release runbook](STORE_RELEASES.md) describes the GitHub Actions and EAS implementation and outstanding first-release steps.
+
 ## Mobile release flow
 
 ### 1. Prepare on trunk
@@ -170,7 +172,7 @@ Urgency does not justify moving an existing release tag or editing an applied mi
 Debtulator is not yet production-release-ready. The current known gaps include:
 
 - the root `README.md` still contains legacy architecture/setup material and must be reconciled before it is used as release guidance;
-- release-specific Android/iOS build validation and EAS/store automation are not yet established;
+- signed iOS builds, store submission and device acceptance still need live verification through the release workflow;
 - a current release-specific manual QA plan must exist before the first candidate; and
 - Remote semantic-version/deployment automation is not yet established.
 
