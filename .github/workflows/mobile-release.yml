@@ -8,9 +8,14 @@ on:
         required: true
         type: string
       submit:
-        description: Submit completed builds to TestFlight and Play internal testing
+        description: Submit completed builds to selected store testing tracks
         type: boolean
         default: false
+      submit_platform:
+        description: Store testing destination
+        type: choice
+        options: [ios, android, both]
+        default: ios
 
 permissions:
   contents: read
@@ -105,7 +110,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        platform: [ios, android]
+        platform: ${{ fromJSON(inputs.submit_platform == 'both' && '["ios","android"]' || inputs.submit_platform == 'android' && '["android"]' || '["ios"]') }}
     steps:
       - uses: actions/checkout@v7
         with:
