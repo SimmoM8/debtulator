@@ -6,7 +6,7 @@ Use the [store setup checklist](STORE_SETUP_CHECKLIST.md) to track the owner act
 
 ## First release
 
-Target the first submission or release action before 1 January 2027. Store review and production access are controlled by Apple and Google. A successful upload alone does not publish an app.
+The first public candidate is 0.9.0 using the existing interface. Morning Light follows in a later update. Build both platforms, submit iOS to TestFlight first, and hold Play submission pending account resolution. Store review and production access are controlled by Apple and Google.
 
 1. Confirm Apple Developer membership, App Store Connect app record for `com.debtulator.app`, agreements and signing credentials. Confirm the Play Console app record for the same package and Play App Signing. Keep signing keys in EAS or an approved secret store.
 2. Check Play Console production access. New personal accounts created after 13 November 2023 require 12 continuously opted-in closed testers for 14 days before applying. If this applies and testing has not started, a 1 January public release is not achievable. Start closed testing immediately.
@@ -21,8 +21,21 @@ Target the first submission or release action before 1 January 2027. Store revie
 1. Merge reviewed changes to `main` with the Integration Gate passing. Align `mobile/package.json` and `mobile/app.json` versions and draft release notes. For a stabilization line use `release/mobile/X.Y` as described in [Release Workflow](RELEASE_WORKFLOW.md).
 2. Tag the approved commit `mobile-vX.Y.Z-rc.N` for internal testing or `mobile-vX.Y.Z` for the final candidate. Never move a tag. Push the tag after reviewing the exact SHA.
 3. In GitHub Actions run **Mobile release** from `main` with that tag. It verifies ancestry and version, runs quality checks, checks production API health and builds both signed store binaries. The run records the exact SHA and EAS build IDs. Leave **submit** off for a build-only run.
-4. For a fresh build and internal submission in one run, enable **submit**. The `mobile-store-submission` environment requires reviewer approval. Submission sends the exact builds from that run to TestFlight and Play internal testing. It does not publish to the public stores. The workflow currently builds again when rerun; to submit a previously tested build, use `eas submit --platform ios|android --profile production --id BUILD_ID --non-interactive --wait` from the matching tag after approval.
+4. For a fresh build and internal submission in one run, enable **submit** and select **ios**, **android**, or **both** in **submit_platform**. The default is **ios**. The `mobile-store-submission` environment requires reviewer approval. Submission sends the selected exact builds to TestFlight or Play internal testing. It does not publish to the public stores. The workflow currently builds again when rerun; to submit a previously tested build, use `eas submit --platform ios|android --profile production --id BUILD_ID --non-interactive --wait` from the matching tag after approval.
 5. Test the exact uploaded builds. Select the approved build in App Store Connect, complete review and choose the desired release option. Promote the tested Android artifact in Play Console after any required closed testing and production access approval. Record store status, IDs and SHA in the release record. Use staged rollout for later updates where available.
 6. For a fix, merge it to `main`, backport to the supported release line if needed, increment the patch version and create a new tag. Remote changes must remain compatible with installed versions. Deploy additive backend changes first and verify health. Roll forward database migrations.
 
 GitHub environment secrets and EAS credentials are intentionally absent from source. Configure store permissions and review gates before the first run. Build success does not establish device acceptance or store approval.
+
+## First candidate device acceptance
+
+Record the build ID, source SHA, device and OS, date, and result for each run. Use fictional test accounts and records.
+
+- Install cleanly, register, confirm email, sign in, reset password and sign out.
+- Create a private debt and member, record a repayment, inspect the balance and history, then correct or delete a debt.
+- Connect two accounts, accept or reject a shared debt request, record a repayment and check both ledgers.
+- Create changes offline, reconnect, retry a failed sync and verify no duplicate or lost records.
+- Upgrade an older installed build with local data and verify the data and sync queue survive.
+- Verify API failure and expired-session recovery.
+- Verify in-app account deletion fulfils the documented policy, including shared history for the other participant and local data cleanup. Use only disposable test accounts.
+- Check privacy and support links, screenshots, reviewer access and iPad layout if iPad remains supported.
