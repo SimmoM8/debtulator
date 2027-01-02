@@ -4,6 +4,14 @@ The [listing draft](STORE_LISTING_DRAFT.md) contains proposed store text and ass
 
 Use the [store setup checklist](STORE_SETUP_CHECKLIST.md) to track the owner actions for each console.
 
+## Family and friends beta
+
+The public release is postponed. Use the store-signed `beta` EAS profile for TestFlight, with the EAS preview environment configured to a verified test API. The profile uses staging settings and increments build numbers. Keep test data isolated from production. Build both platforms when ready; submit only iOS to TestFlight while Play account issues remain open.
+
+Before building, register the iOS bundle ID and app record, configure signing, verify the preview API and check the test database. Use fictional accounts. External family and friends need a TestFlight external group and Apple beta review for the first build. Invite by email. Beta review may still raise account-deletion concerns. TestFlight builds expire after 90 days.
+
+From `mobile/`, after configuration and approval of any build charges, run `eas build --platform all --profile beta`. Submit the matching iOS build with `eas submit --platform ios --profile production --id BUILD_ID`. Keep Android unsubmitted. Record build IDs and use the acceptance checklist below.
+
 ## First release
 
 The first public candidate is 0.9.0 using the existing interface. Morning Light follows in a later update. Build both platforms, submit iOS to TestFlight first, and hold Play submission pending account resolution. Store review and production access are controlled by Apple and Google.
