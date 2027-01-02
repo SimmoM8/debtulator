@@ -1,0 +1,132 @@
+name: Mobile release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Immutable mobile-vX.Y.Z or mobile-vX.Y.Z-rc.N tag
+        required: true
+        type: string
+      submit:
+        description: Submit completed builds to selected store testing tracks
+        type: boolean
+        default: false
+      submit_platform:
+        description: Store testing destination
+        type: choice
+        options: [ios, android, both]
+        default: ios
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobile-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment: mobile-build
+    outputs:
+      ios: ${{ steps.record.outputs.ios }}
+      android: ${{ steps.record.outputs.android }}
+    steps:
+      - name: Validate tag format
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          [[ "$TAG" =~ ^mobile-v[0-9]+\.[0-9]+\.[0-9]+(-rc\.[1-9][0-9]*)?$ ]] || exit 1
+      - uses: actions/checkout@v7
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+          fetch-depth: 0
+      - name: Verify source and version
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          version=$(node -p "require('./mobile/package.json').version")
+          [[ "$TAG" == "mobile-v$version" || "$TAG" == "mobile-v$version"-rc.* ]]
+          line="origin/release/mobile/${version%.*}"
+          git merge-base --is-ancestor HEAD origin/main ||
+            { git rev-parse --verify "$line" >/dev/null && git merge-base --is-ancestor HEAD "$line"; }
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "20.20.2"
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - name: Install and validate
+        working-directory: mobile
+        env:
+          CI: "1"
+        run: |
+          npm ci
+          npx expo customize tsconfig.json
+          npm run quality
+          node --test scripts/release-preflight.test.mjs
+          npx expo install --check
+      - name: Check production configuration and service health
+        working-directory: mobile
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: npx --yes eas-cli@28.5.0 env:exec production 'node scripts/release-preflight.mjs' --non-interactive
+      - name: Build signed store binaries
+        working-directory: mobile
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: npx --yes eas-cli@28.5.0 build --platform all --profile production --non-interactive --freeze-credentials --wait --json > "$RUNNER_TEMP/builds.json"
+      - name: Record build provenance
+        id: record
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const builds = JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP + '/builds.json'));
+          const sha = require('child_process').execSync('git rev-parse HEAD').toString().trim();
+          const record = { tag: process.env.TAG, sha, builds: {} };
+          for (const platform of ['IOS', 'ANDROID']) {
+            const b = builds.find(x => x.platform === platform);
+            if (!b?.id || b.status !== 'FINISHED' || b.gitCommitHash !== sha) {
+              throw new Error('Missing, unfinished or mismatched ' + platform + ' build');
+            }
+            const key = platform.toLowerCase();
+            record.builds[key] = { id: b.id, version: b.appVersion, number: b.appBuildVersion };
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, key + '=' + b.id + '\n');
+          }
+          fs.writeFileSync('release-record.json', JSON.stringify(record, null, 2));
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, '### Store builds\n\n```json\n' + JSON.stringify(record, null, 2) + '\n```\n');
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mobile-release-record
+          path: release-record.json
+
+  submit:
+    if: inputs.submit
+    needs: build
+    runs-on: ubuntu-latest
+    environment: mobile-store-submission
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: ${{ fromJSON(inputs.submit_platform == 'both' && '["ios","android"]' || inputs.submit_platform == 'android' && '["android"]' || '["ios"]') }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "20.20.2"
+      - name: Install dependencies
+        working-directory: mobile
+        run: npm ci
+      - name: Submit the exact approved build
+        working-directory: mobile
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          PLATFORM: ${{ matrix.platform }}
+          BUILD_ID: ${{ matrix.platform == 'ios' && needs.build.outputs.ios || needs.build.outputs.android }}
+        run: |
+          test -n "$BUILD_ID"
+          npx --yes eas-cli@28.5.0 submit --platform "$PLATFORM" --profile production --id "$BUILD_ID" --non-interactive --wait
