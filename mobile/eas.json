@@ -17,6 +17,14 @@
         "APP_ENV": "staging"
       }
     },
+    "beta": {
+      "distribution": "store",
+      "autoIncrement": true,
+      "environment": "preview",
+      "env": {
+        "APP_ENV": "staging"
+      }
+    },
     "production": {
       "autoIncrement": true,
       "env": {
